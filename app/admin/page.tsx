@@ -1775,7 +1775,7 @@ function AdminDashboardContent() {
                         <div className={styles.brandIcon}>
                             <Image src="/logo.png" alt="Barangay Logo" width={32} height={32} />
                         </div>
-                        <div>
+                        <div className={styles.brandCopy}>
                             <div className={styles.brandName}>Admin Panel</div>
                             <div className={styles.brandSub}>Gordon Heights</div>
                         </div>
@@ -1785,26 +1785,29 @@ function AdminDashboardContent() {
                             <button
                                 key={item.id}
                                 className={activeTab === item.id ? styles.active : ''}
+                                aria-label={item.label}
+                                title={item.label}
                                 onClick={() => setActiveTab(item.id)}
                             >
                                 <span className={styles.navIcon}>{item.icon}</span>
-                                {item.label}
+                                <span className={styles.navLabel}>{item.label}</span>
                             </button>
                         ))}
                     </nav>
 
-                    <div style={{ marginTop: 'auto', paddingTop: '1.5rem', borderTop: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                            <div style={{ background: 'var(--primary-100)', color: 'var(--primary-700)', padding: '0.5rem', borderRadius: '50%' }}>
+                    <div className={styles.sidebarFooter}>
+                        <div className={styles.adminProfile}>
+                            <div className={styles.adminAvatar}>
                                 <UserCircle size={20} />
                             </div>
-                            <div style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-                                <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>{profile?.full_name || 'Admin'}</span>
-                                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>System Administrator</span>
+                            <div className={styles.adminIdentity}>
+                                <span className={styles.adminName}>{profile?.full_name || 'Admin'}</span>
+                                <span className={styles.adminRole}>System Administrator</span>
                             </div>
                         </div>
-                        <button className="btn btn-outline" style={{ width: '100%', display: 'flex', justifyContent: 'center', gap: '0.5rem', padding: '0.6rem' }} onClick={signOut}>
-                            <LogOut size={16} /> Sign Out
+                        <button className={styles.sidebarSignOut} onClick={signOut} aria-label="Sign out" title="Sign out">
+                            <LogOut size={16} aria-hidden="true" />
+                            <span className={styles.navLabel}>Sign Out</span>
                         </button>
                     </div>
                 </aside>
