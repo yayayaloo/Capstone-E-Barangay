@@ -103,28 +103,20 @@ function ResidentPortalContent() {
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&apos;')
         const escapedTitle = escapeXml(title)
-        const imageMarkup = `<svg xmlns="http://www.w3.org/2000/svg" width="100vw" height="100vh" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet">
+        const imageMarkup = `<svg xmlns="http://www.w3.org/2000/svg" width="100vw" height="100vh" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" style="background:radial-gradient(circle at 67% 17%, rgba(180,35,58,0.06), transparent 18%),radial-gradient(circle at 8% 82%, rgba(59,130,246,0.08), transparent 20%),linear-gradient(315deg, #e8f2ff 0%, #f8fbff 65%, #fff0f2 100%)">
             <defs>
-                <linearGradient id="page-bg" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#e8f2ff"/>
-                    <stop offset="65%" stop-color="#f8fbff"/>
-                    <stop offset="100%" stop-color="#fff0f2"/>
-                </linearGradient>
                 <linearGradient id="brand-accent" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stop-color="#b4233a"/>
                     <stop offset="100%" stop-color="#30365f"/>
                 </linearGradient>
             </defs>
-            <rect width="1000" height="1000" fill="url(#page-bg)"/>
-            <circle cx="850" cy="170" r="180" fill="#b4233a" opacity="0.05"/>
-            <circle cx="120" cy="850" r="220" fill="#3b82f6" opacity="0.07"/>
             <rect x="100" y="70" width="800" height="860" rx="36" fill="#ffffff"/>
             <path d="M136 70h728a36 36 0 0 1 36 36v8H100v-8a36 36 0 0 1 36-36z" fill="url(#brand-accent)"/>
             <text x="500" y="195" text-anchor="middle" fill="#08234b" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="3">E-BARANGAY</text>
             <text x="500" y="245" text-anchor="middle" fill="#263d5e" font-family="Arial, sans-serif" font-size="27" font-weight="600">${escapedTitle}</text>
             <text x="500" y="286" text-anchor="middle" fill="#65758b" font-family="Arial, sans-serif" font-size="17">Scan to verify securely</text>
             <rect x="220" y="320" width="560" height="560" rx="30" fill="#f8fbff" stroke="#dbe7f6" stroke-width="2"/>
-            <svg x="260" y="360" width="480" height="480" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges">${qrMarkup}</svg>
+            <svg x="280" y="380" width="440" height="440" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges">${qrMarkup}</svg>
             <text x="500" y="910" text-anchor="middle" fill="#8090a5" font-family="Arial, sans-serif" font-size="16">Barangay Gordon Heights • Official Digital Pass</text>
         </svg>`
         const downloadUrl = URL.createObjectURL(new Blob([imageMarkup], {
