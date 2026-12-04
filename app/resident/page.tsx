@@ -21,7 +21,7 @@ import { ServiceRequest, Announcement, Profile, Complaint, ComplaintType, Compla
 import { QRCodeSVG } from 'qrcode.react'
 import { 
     FileCheck, FileBadge, Store, Home, Briefcase, HeartHandshake, MessageSquare, Send, FileText, X, 
-    ClipboardList, Bot, ShieldCheck, ShieldAlert, CheckCircle, Clock, Copy, ArrowRight, UserCheck, Upload, AlertCircle, Check, Paperclip 
+    ClipboardList, Bot, ShieldCheck, ShieldAlert, CheckCircle, Clock, Copy, ArrowRight, UserCheck, Upload, Download, AlertCircle, Check, Paperclip 
 } from 'lucide-react'
 import styles from './resident.module.css'
 import { saveOfflineSubmission, getOfflineSubmissions, deleteOfflineSubmission, OfflineSubmission } from '@/lib/offlineQueue'
@@ -71,6 +71,31 @@ function ResidentPortalContent() {
     const [loadingRequests, setLoadingRequests] = useState(true)
     const [loadingAnnouncements, setLoadingAnnouncements] = useState(true)
     const [selectedQR, setSelectedQR] = useState<{ ref: string, title: string } | null>(null)
+
+    const downloadQRCode = (svgId: string, fileName: string) => {
+        const svg = document.getElementById(svgId)
+        if (!(svg instanceof SVGSVGElement)) {
+            showToast('Could not find the QR code to download. Please try again.', 'error')
+            return
+        }
+
+        const svgCopy = svg.cloneNode(true) as SVGSVGElement
+        svgCopy.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+        const svgBlob = new Blob([new XMLSerializer().serializeToString(svgCopy)], {
+            type: 'image/svg+xml;charset=utf-8'
+        })
+        const downloadUrl = URL.createObjectURL(svgBlob)
+        const link = document.createElement('a')
+        const safeFileName = fileName.replace(/[^a-z0-9_-]+/gi, '-').replace(/^-|-$/g, '') || 'qr-code'
+
+        link.href = downloadUrl
+        link.download = `${safeFileName}.svg`
+        document.body.appendChild(link)
+        link.click()
+        link.remove()
+        window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000)
+        showToast('QR code downloaded as an SVG image.', 'success')
+    }
 
     // Complaint State
     const [complaints, setComplaints] = useState<Complaint[]>([])
@@ -887,12 +912,28 @@ function ResidentPortalContent() {
                                 }
                             </div>
                         </div>
-                        <div className={styles.idCardQR}>
-                            {/* C5 FIX: Only use resident_qr_id for ID card QR — never expose raw user UUID */}
-                            {profile?.resident_qr_id ? (
-                                <QRCodeSVG value={profile.resident_qr_id} size={60} level="M" />
-                            ) : (
-                                <div style={{ width: 60, height: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ccc', fontSize: '0.6rem', textAlign: 'center' }}>QR Pending</div>
+                        <div className={styles.idCardQRGroup}>
+                            <div className={styles.idCardQR}>
+                                {/* C5 FIX: Only use resident_qr_id for ID card QR — never expose raw user UUID */}
+                                {profile?.resident_qr_id ? (
+                                    <QRCodeSVG id="resident-profile-qr" value={profile.resident_qr_id} size={60} level="M" />
+                                ) : (
+                                    <div style={{ width: 60, height: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ccc', fontSize: '0.6rem', textAlign: 'center' }}>QR Pending</div>
+                                )}
+                            </div>
+                            {profile?.resident_qr_id && (
+                                <button
+                                    type="button"
+                                    className={styles.qrDownloadButton}
+                                    aria-label="Download resident ID QR code"
+                                    onClick={event => {
+                                        event.stopPropagation()
+                                        downloadQRCode('resident-profile-qr', 'resident-qr')
+                                    }}
+                                >
+                                    <Download size={13} aria-hidden="true" />
+                                    Download
+                                </button>
                             )}
                         </div>
                     </div>
@@ -2182,7 +2223,7 @@ function ResidentPortalContent() {
                         <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>{selectedQR.title}</p>
 
                         <div style={{ background: '#ffffff', padding: '1rem', borderRadius: '12px', display: 'inline-block', marginBottom: '1.5rem', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow-sm)' }}>
-                            <QRCodeSVG value={selectedQR.ref} size={220} level="H" includeMargin={false} />
+                            <QRCodeSVG id="selected-request-qr" value={selectedQR.ref} size={220} level="H" includeMargin={false} />
                         </div>
 
                         {/* M1 FIX: Show truncated QR ref instead of full UUID to reduce exposure */}
@@ -2190,9 +2231,19 @@ function ResidentPortalContent() {
                             REF: {selectedQR.ref.slice(0, 8).toUpperCase()}…{selectedQR.ref.slice(-4).toUpperCase()}
                         </p>
 
-                        <button className="btn btn-primary" style={{ width: '100%' }} onClick={() => setSelectedQR(null)}>
-                            Close
-                        </button>
+                        <div style={{ display: 'flex', gap: '0.75rem' }}>
+                            <button
+                                className="btn btn-outline"
+                                style={{ flex: 1 }}
+                                onClick={() => downloadQRCode('selected-request-qr', `${selectedQR.title}-qr`)}
+                            >
+                                <Download size={16} aria-hidden="true" />
+                                Download QR
+                            </button>
+                            <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => setSelectedQR(null)}>
+                                Close
+                            </button>
+                        </div>
                     </div>
                 </div>
             )}

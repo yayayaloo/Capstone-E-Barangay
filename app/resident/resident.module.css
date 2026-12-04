@@ -464,6 +464,14 @@
     border: 1px solid rgba(245, 158, 11, 0.3);
 }
 
+.idCardQRGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
 .idCardQR {
     background: #fff;
     padding: 6px;
@@ -478,6 +486,27 @@
 
 .idCard:hover .idCardQR {
     transform: scale(1.05);
+}
+
+.qrDownloadButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.45rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.qrDownloadButton:hover,
+.qrDownloadButton:focus-visible {
+    background: rgba(255, 255, 255, 0.28);
 }
 
 .idCard::after {
