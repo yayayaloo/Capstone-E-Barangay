@@ -21,7 +21,7 @@ import { supabase } from '@/lib/supabase'
 import { ServiceRequest, Announcement, Profile, Complaint, ComplaintType, ComplaintComment } from '@/lib/types'
 import { QRCodeSVG } from 'qrcode.react'
 import { 
-    FileCheck, FileBadge, Store, Home, Briefcase, HeartHandshake, MessageSquare, Send, FileText, X, 
+    FileCheck, FileBadge, Store, Home, Briefcase, HeartHandshake, MessageSquare, Send, FileText, X, CalendarDays,
     ClipboardList, Bot, ShieldCheck, ShieldAlert, CheckCircle, Clock, Copy, ArrowRight, UserCheck, Upload, Download, LogOut, AlertCircle, Check, Paperclip 
 } from 'lucide-react'
 import styles from './resident.module.css'
@@ -39,7 +39,12 @@ function ResidentPortalContent() {
     const { user, profile, signOut, refreshProfile } = useAuth()
     const { showToast, updateToast } = useToast()
     const [activeTab, setActiveTab] = useState('overview')
+    const [today, setToday] = useState<Date | null>(null)
     const [copiedId, setCopiedId] = useState(false)
+
+    useEffect(() => {
+        setToday(new Date())
+    }, [])
 
     const copyUserId = () => {
         const idToCopy = profile?.id || user?.id
@@ -98,7 +103,7 @@ function ResidentPortalContent() {
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&apos;')
         const escapedTitle = escapeXml(title)
-        const imageMarkup = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+        const imageMarkup = `<svg xmlns="http://www.w3.org/2000/svg" width="100vw" height="100vh" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet">
             <defs>
                 <linearGradient id="page-bg" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#e8f2ff"/>
@@ -908,11 +913,24 @@ function ResidentPortalContent() {
     const renderOverview = () => (
         <div className="animate-fadeIn">
             <section className={styles.welcome}>
-                <div>
+                <div className={styles.welcomeCopy}>
                     <span className={styles.welcomeEyebrow}>RESIDENT PORTAL</span>
                     <h1>Welcome back!</h1>
                     <p>Access barangay services, track your requests, and stay updated</p>
                 </div>
+                {today && (
+                    <div className={styles.welcomeDate}>
+                        <CalendarDays size={17} aria-hidden="true" />
+                        <time>
+                            {today.toLocaleDateString('en-US', {
+                                weekday: 'long',
+                                month: 'long',
+                                day: 'numeric',
+                                year: 'numeric'
+                            })}
+                        </time>
+                    </div>
+                )}
             </section>
 
             {/* Account Verification Step-by-Step Prompt */}

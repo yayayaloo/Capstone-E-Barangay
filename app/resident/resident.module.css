@@ -418,9 +418,33 @@
     pointer-events: none;
 }
 
-.welcome > div {
+.welcomeCopy {
     position: relative;
     z-index: 1;
+    padding-right: 17rem;
+}
+
+.welcomeDate {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid rgba(59, 130, 246, 0.16);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 4px 12px rgba(8, 35, 75, 0.06);
+    color: #43536b;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.welcomeDate svg {
+    color: #b4233a;
 }
 
 .welcomeEyebrow {
@@ -437,6 +461,17 @@
     .welcome {
         padding: 1.25rem;
         gap: 1.25rem;
+    }
+
+    .welcomeCopy {
+        padding-right: 0;
+    }
+
+    .welcomeDate {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin-left: auto;
     }
 }
 
