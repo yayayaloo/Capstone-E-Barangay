@@ -15,8 +15,351 @@
     padding-top: 1.5rem;
 }
 
+.residentLayout {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.residentSidebar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 76px;
+    min-width: 76px;
+    height: 100vh;
+    align-self: start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0.55rem;
+    border-right: 1px solid rgba(8, 35, 75, 0.1);
+    background: linear-gradient(180deg, #f9fbff 0%, #edf5ff 78%, #fff5f6 100%);
+    box-shadow: 3px 0 18px rgba(8, 35, 75, 0.04);
+    transition: width 0.24s ease, box-shadow 0.24s ease;
+}
+
+.residentSidebar:hover,
+.residentSidebar:focus-within {
+    width: 320px;
+    box-shadow: 12px 0 32px rgba(8, 35, 75, 0.14);
+}
+
+.residentSidebarBrand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 52px;
+    padding: 0 0.3rem 0.85rem;
+    border-bottom: 1px solid rgba(8, 35, 75, 0.1);
+}
+
+.residentBrandIcon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(8, 35, 75, 0.08);
+}
+
+.residentBrandCopy,
+.residentSidebarUser,
+.residentNavLabel {
+    max-width: 210px;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 1;
+    transition: max-width 0.24s ease, opacity 0.16s ease;
+}
+
+.residentBrandCopy {
+    display: flex;
+    flex-direction: column;
+}
+
+.residentBrandCopy strong {
+    color: #102a50;
+    font-size: 0.95rem;
+}
+
+.residentBrandCopy span {
+    color: #667892;
+    font-size: 0.72rem;
+}
+
+.residentSidebarProfile {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 64px;
+    margin: 0.85rem 0 0.7rem;
+    padding: 0 0.3rem 0.85rem;
+    border-bottom: 1px solid rgba(8, 35, 75, 0.08);
+}
+
+.residentAvatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dbeafe, #fce7eb);
+    box-shadow: 0 2px 8px rgba(8, 35, 75, 0.12);
+    color: #08234b;
+    font-weight: 700;
+}
+
+.residentAvatarImage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+.residentSidebarUser {
+    display: flex;
+    flex-direction: column;
+}
+
+.residentSidebarUser strong {
+    overflow: hidden;
+    color: #102a50;
+    font-size: 0.82rem;
+    text-overflow: ellipsis;
+}
+
+.residentSidebarUser span {
+    margin-top: 0.1rem;
+    color: #667892;
+    font-size: 0.68rem;
+}
+
+.residentSidebarNav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0 0.05rem;
+}
+
+.residentSidebarNav button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.65rem;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #43536b;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.88rem;
+    text-align: left;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.residentSidebarNav button:hover {
+    transform: translateX(2px);
+    background: rgba(96, 165, 250, 0.13);
+    color: #08234b;
+}
+
+.residentSidebarNav button:focus-visible,
+.residentSignOut:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+.residentSidebarNav button.residentNavActive {
+    background: linear-gradient(110deg, rgba(180, 35, 58, 0.1), rgba(96, 165, 250, 0.16));
+    box-shadow: inset 3px 0 0 #b4233a;
+    color: #08234b;
+    font-weight: 700;
+}
+
+.residentNavIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.residentNavLabel {
+    display: inline-block;
+}
+
+.residentQrPanel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    max-height: 360px;
+    margin-top: 0.85rem;
+    padding: 0.85rem 0.65rem;
+    overflow: hidden;
+    border: 1px solid rgba(59, 130, 246, 0.14);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 6px 20px rgba(8, 35, 75, 0.06);
+    opacity: 1;
+    transition: max-height 0.24s ease, opacity 0.16s ease, margin 0.24s ease, padding 0.24s ease;
+}
+
+.residentQrPanel h2 {
+    margin: 0;
+    color: #102a50;
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+.residentQrPanel p {
+    margin: 0;
+    color: #667892;
+    font-size: 0.68rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.residentQrFrame {
+    display: grid;
+    place-items: center;
+    padding: 0.6rem;
+    border: 1px solid #dce8f7;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #f5f9ff, #ffffff);
+    box-shadow: 0 4px 14px rgba(8, 35, 75, 0.09);
+}
+
+.residentQrPending {
+    padding: 0.75rem 0.35rem;
+}
+
+.qrDownloadButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 100%;
+    min-height: 38px;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #b4233a, #30365f);
+    color: #ffffff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.qrDownloadButton:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.residentSidebarFooter {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(8, 35, 75, 0.1);
+}
+
+.residentSignOut {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: 42px;
+    padding: 0.55rem;
+    border: 1px solid rgba(180, 35, 58, 0.3);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #a51f35;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.residentSignOut:hover {
+    border-color: #b4233a;
+    background: linear-gradient(135deg, #b4233a, #30365f);
+    color: #ffffff;
+}
+
+.residentSidebar:not(:hover):not(:focus-within) .residentSidebarBrand,
+.residentSidebar:not(:hover):not(:focus-within) .residentSidebarProfile {
+    justify-content: center;
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.residentSidebar:not(:hover):not(:focus-within) .residentBrandCopy,
+.residentSidebar:not(:hover):not(:focus-within) .residentSidebarUser,
+.residentSidebar:not(:hover):not(:focus-within) .residentNavLabel {
+    max-width: 0;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.residentSidebar:not(:hover):not(:focus-within) .residentSidebarNav button {
+    justify-content: center;
+    gap: 0;
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.residentSidebar:not(:hover):not(:focus-within) .residentSidebarNav button.residentNavActive {
+    box-shadow: none;
+}
+
+.residentSidebar:not(:hover):not(:focus-within) .residentSidebarNav button.residentNavActive::before {
+    position: absolute;
+    top: 50%;
+    left: 3px;
+    width: 3px;
+    height: 22px;
+    border-radius: 3px;
+    background: #b4233a;
+    content: "";
+    transform: translateY(-50%);
+}
+
+.residentSidebar:not(:hover):not(:focus-within) .residentQrPanel {
+    max-height: 0;
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-width: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.residentSidebar:not(:hover):not(:focus-within) .residentSidebarFooter {
+    padding-right: 0;
+    padding-left: 0;
+}
+
 /* Tab Navigation */
 .tabNav {
+    display: none;
     background: var(--bg-primary);
     border-bottom: 1px solid var(--border-color);
     padding: 0.5rem 0;
@@ -50,14 +393,44 @@
 .welcome {
     margin-bottom: 2rem;
     padding: 2rem;
-    background: var(--bg-primary);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-color);
+    border: 1px solid rgba(59, 130, 246, 0.16);
+    border-radius: 20px;
+    background: linear-gradient(120deg, #ffffff 0%, #f5f9ff 72%, #fff4f5 100%);
+    box-shadow: 0 12px 32px rgba(8, 35, 75, 0.07);
     display: flex;
     flex-wrap: wrap;
     gap: 2rem;
     justify-content: space-between;
     align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome::after {
+    position: absolute;
+    top: -90px;
+    right: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(180, 35, 58, 0.08), transparent 70%);
+    content: "";
+    pointer-events: none;
+}
+
+.welcome > div {
+    position: relative;
+    z-index: 1;
+}
+
+.welcomeEyebrow {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    color: #b4233a;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 @media (max-width: 768px) {
@@ -352,175 +725,6 @@
     border-color: var(--accent-500);
 }
 
-/* Progressive Features */
-.idCard {
-    background: linear-gradient(135deg, #1e2937, #111827);
-    color: white;
-    padding: 0;
-    border-radius: 1.5rem;
-    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.3);
-    position: relative;
-    overflow: hidden;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.idCardVerified {
-    background: linear-gradient(135deg, #1e3a8a, #1e40af, #111827);
-    box-shadow: 0 15px 35px -10px rgba(30, 64, 175, 0.3);
-    border: 1px solid rgba(48, 54, 95, 0.3);
-}
-
-.idCardMain {
-    display: flex;
-    padding: 1.5rem;
-    gap: 1.5rem;
-    align-items: center;
-    position: relative;
-    z-index: 1;
-}
-
-.idCardIcon {
-    width: 65px;
-    height: 65px;
-    background: rgba(255, 255, 255, 0.1);
-    
-    border-radius: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    overflow: hidden;
-}
-
-.idCardImage {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.idCardDetails {
-    flex: 1;
-}
-
-.idCardLabel {
-    opacity: 0.85;
-    font-size: 0.7rem;
-    letter-spacing: 1.2px;
-    font-weight: 700;
-}
-
-.idCardName {
-    font-size: 1.25rem;
-    display: block;
-    margin: 0.15rem 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-weight: 800;
-}
-
-.idCardSub {
-    font-size: 0.8rem;
-    opacity: 0.9;
-    font-family: var(--font-inter), sans-serif;
-    display: block;
-}
-
-.idCardFoot {
-    font-size: 0.65rem;
-    margin-top: 0.5rem;
-    opacity: 0.7;
-    font-family: monospace;
-    letter-spacing: 0.5px;
-}
-
-.verifiedBadge {
-    display: inline-flex;
-    align-items: center;
-    background: rgba(48, 54, 95, 0.2);
-    color: #60a5fa;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.65rem;
-    font-weight: 700;
-    margin-left: 0.5rem;
-    text-transform: uppercase;
-    border: 1px solid rgba(48, 54, 95, 0.3);
-}
-
-.pendingBadge {
-    display: inline-flex;
-    align-items: center;
-    background: rgba(245, 158, 11, 0.2);
-    color: #fbbf24;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.65rem;
-    font-weight: 700;
-    margin-left: 0.5rem;
-    text-transform: uppercase;
-    border: 1px solid rgba(245, 158, 11, 0.3);
-}
-
-.idCardQRGroup {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-    flex-shrink: 0;
-}
-
-.idCardQR {
-    background: #fff;
-    padding: 6px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.2s ease;
-}
-
-.idCard:hover .idCardQR {
-    transform: scale(1.05);
-}
-
-.qrDownloadButton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.25rem;
-    padding: 0.25rem 0.45rem;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    font-size: 0.65rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background var(--transition-fast);
-}
-
-.qrDownloadButton:hover,
-.qrDownloadButton:focus-visible {
-    background: rgba(255, 255, 255, 0.28);
-}
-
-.idCard::after {
-    content: '';
-    position: absolute;
-    bottom: -30px;
-    right: -30px;
-    width: 120px;
-    height: 120px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 50%;
-    z-index: 0;
-}
-
 .hotlineList {
     display: flex;
     flex-direction: column;
@@ -781,14 +985,41 @@
     padding: 0 1.5rem;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
+@media (min-width: 769px) {
     .portalContainer {
-        padding-bottom: 5rem;
+        padding-bottom: 0;
+    }
+
+    .residentContent > header,
+    .tabNav {
+        display: none;
     }
 }
 
+/* Responsive */
 @media (max-width: 768px) {
+    .portalContainer {
+        padding-bottom: 5rem;
+    }
+
+    .residentLayout {
+        display: block;
+        min-height: 0;
+    }
+
+    .residentSidebar {
+        display: none;
+    }
+
+    .residentContent {
+        min-width: 0;
+    }
+
+    .residentContent > header,
+    .tabNav {
+        display: block;
+    }
+
     .tabNav {
         overflow-x: auto;
         white-space: nowrap;
@@ -835,25 +1066,6 @@
 @media (max-width: 640px) {
     .welcome {
         padding: 1.5rem;
-    }
-
-    .idCardMain {
-        flex-direction: column;
-        text-align: center;
-        align-items: center;
-        padding: 1.25rem;
-    }
-
-    .idCardIcon {
-        width: 50px;
-        height: 50px;
-        font-size: 1.5rem;
-    }
-
-    .verifiedBadge {
-        display: block;
-        margin: 0.5rem auto 0;
-        width: fit-content;
     }
 }
 

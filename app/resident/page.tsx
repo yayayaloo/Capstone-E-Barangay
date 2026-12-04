@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import dynamic from 'next/dynamic'
 const ChatBot = dynamic(() => import('@/components/ChatBot'), { ssr: false })
 import ProtectedRoute from '@/components/ProtectedRoute'
@@ -21,7 +22,7 @@ import { ServiceRequest, Announcement, Profile, Complaint, ComplaintType, Compla
 import { QRCodeSVG } from 'qrcode.react'
 import { 
     FileCheck, FileBadge, Store, Home, Briefcase, HeartHandshake, MessageSquare, Send, FileText, X, 
-    ClipboardList, Bot, ShieldCheck, ShieldAlert, CheckCircle, Clock, Copy, ArrowRight, UserCheck, Upload, Download, AlertCircle, Check, Paperclip 
+    ClipboardList, Bot, ShieldCheck, ShieldAlert, CheckCircle, Clock, Copy, ArrowRight, UserCheck, Upload, Download, LogOut, AlertCircle, Check, Paperclip 
 } from 'lucide-react'
 import styles from './resident.module.css'
 import { saveOfflineSubmission, getOfflineSubmissions, deleteOfflineSubmission, OfflineSubmission } from '@/lib/offlineQueue'
@@ -71,20 +72,59 @@ function ResidentPortalContent() {
     const [loadingRequests, setLoadingRequests] = useState(true)
     const [loadingAnnouncements, setLoadingAnnouncements] = useState(true)
     const [selectedQR, setSelectedQR] = useState<{ ref: string, title: string } | null>(null)
+    const residentNavItems = [
+        { id: 'overview', label: 'Overview', icon: <Home size={19} /> },
+        { id: 'requests', label: 'My Requests', icon: <FileText size={19} /> },
+        { id: 'complaints', label: 'My Complaints', icon: <MessageSquare size={19} /> },
+        { id: 'profile', label: 'My Profile', icon: <UserCheck size={19} /> },
+    ]
 
-    const downloadQRCode = (svgId: string, fileName: string) => {
+    const downloadQRCode = (svgId: string, fileName: string, title: string) => {
         const svg = document.getElementById(svgId)
         if (!(svg instanceof SVGSVGElement)) {
             showToast('Could not find the QR code to download. Please try again.', 'error')
             return
         }
 
-        const svgCopy = svg.cloneNode(true) as SVGSVGElement
-        svgCopy.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
-        const svgBlob = new Blob([new XMLSerializer().serializeToString(svgCopy)], {
+        const serializer = new XMLSerializer()
+        const qrMarkup = Array.from(svg.childNodes)
+            .map(node => serializer.serializeToString(node))
+            .join('')
+        const viewBox = svg.getAttribute('viewBox') || '0 0 144 144'
+        const escapeXml = (value: string) => value
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&apos;')
+        const escapedTitle = escapeXml(title)
+        const imageMarkup = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+            <defs>
+                <linearGradient id="page-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e8f2ff"/>
+                    <stop offset="65%" stop-color="#f8fbff"/>
+                    <stop offset="100%" stop-color="#fff0f2"/>
+                </linearGradient>
+                <linearGradient id="brand-accent" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#b4233a"/>
+                    <stop offset="100%" stop-color="#30365f"/>
+                </linearGradient>
+            </defs>
+            <rect width="1000" height="1000" fill="url(#page-bg)"/>
+            <circle cx="850" cy="170" r="180" fill="#b4233a" opacity="0.05"/>
+            <circle cx="120" cy="850" r="220" fill="#3b82f6" opacity="0.07"/>
+            <rect x="100" y="70" width="800" height="860" rx="36" fill="#ffffff"/>
+            <path d="M136 70h728a36 36 0 0 1 36 36v8H100v-8a36 36 0 0 1 36-36z" fill="url(#brand-accent)"/>
+            <text x="500" y="195" text-anchor="middle" fill="#08234b" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="3">E-BARANGAY</text>
+            <text x="500" y="245" text-anchor="middle" fill="#263d5e" font-family="Arial, sans-serif" font-size="27" font-weight="600">${escapedTitle}</text>
+            <text x="500" y="286" text-anchor="middle" fill="#65758b" font-family="Arial, sans-serif" font-size="17">Scan to verify securely</text>
+            <rect x="220" y="320" width="560" height="560" rx="30" fill="#f8fbff" stroke="#dbe7f6" stroke-width="2"/>
+            <svg x="260" y="360" width="480" height="480" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges">${qrMarkup}</svg>
+            <text x="500" y="910" text-anchor="middle" fill="#8090a5" font-family="Arial, sans-serif" font-size="16">Barangay Gordon Heights • Official Digital Pass</text>
+        </svg>`
+        const downloadUrl = URL.createObjectURL(new Blob([imageMarkup], {
             type: 'image/svg+xml;charset=utf-8'
-        })
-        const downloadUrl = URL.createObjectURL(svgBlob)
+        }))
         const link = document.createElement('a')
         const safeFileName = fileName.replace(/[^a-z0-9_-]+/gi, '-').replace(/^-|-$/g, '') || 'qr-code'
 
@@ -869,74 +909,9 @@ function ResidentPortalContent() {
         <div className="animate-fadeIn">
             <section className={styles.welcome}>
                 <div>
-                    <h1 style={{ fontSize: '1.8rem' }}>Welcome back, {profile?.full_name?.split(' ')[0] || 'Resident'}!</h1>
+                    <span className={styles.welcomeEyebrow}>RESIDENT PORTAL</span>
+                    <h1>Welcome back!</h1>
                     <p>Access barangay services, track your requests, and stay updated</p>
-                </div>
-                <div
-                    className={`${styles.idCard} ${profile?.is_verified ? styles.idCardVerified : ''}`}
-                    style={{ flex: '1 1 auto', width: '100%', maxWidth: '450px', cursor: 'pointer' }}
-                    onClick={() => setActiveTab('profile')}
-                >
-                    <div className={styles.idCardMain}>
-                        {profile?.profile_picture_url && (
-                            <div className={styles.idCardIcon}>
-                                <img
-                                    src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/resident-profile-pictures/${profile.profile_picture_url}`}
-                                    alt="Profile"
-                                    className={styles.idCardImage}
-                                    onError={(e) => {
-                                        const target = e.target as HTMLImageElement;
-                                        target.onerror = null;
-                                        target.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100%" height="100%" fill="%236366f1"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="50" font-family="sans-serif" font-weight="bold" fill="white">${profile?.full_name?.charAt(0)?.toUpperCase() || '?'}</text></svg>`;
-                                    }}
-                                />
-                            </div>
-                        )}
-                        <div className={styles.idCardDetails}>
-                            <div className={styles.idCardLabel}>E-Barangay Digital ID</div>
-                            <strong className={styles.idCardName}>{profile?.full_name || 'Resident'}</strong>
-                            <div className={styles.idCardSub}>
-                                <span>Gordon Heights Resident</span>
-                                {profile?.is_verified ? (
-                                    <span className={styles.verifiedBadge}><ShieldCheck size={11} style={{ marginRight: '3px' }} /> Verified</span>
-                                ) : profile?.is_rejected ? (
-                                    <span className={styles.rejectedBadge} style={{ background: 'rgba(239, 68, 68, 0.2)', color: '#ef4444', border: '1px solid rgba(239, 68, 68, 0.3)' }}><X size={11} style={{ marginRight: '3px' }} /> Rejected</span>
-                                ) : (
-                                    <span className={styles.pendingBadge}><ShieldAlert size={11} style={{ marginRight: '3px' }} /> Not Verified</span>
-                                )}
-                            </div>
-                            <div className={styles.idCardFoot}>
-                                {profile?.is_verified
-                                    ? `RESIDENT ID: ${profile?.resident_id_number || 'Official Issued'}`
-                                    : `USER ID: ${profile?.id ? profile.id.slice(0, 8).toUpperCase() : 'UNVERIFIED'}`
-                                }
-                            </div>
-                        </div>
-                        <div className={styles.idCardQRGroup}>
-                            <div className={styles.idCardQR}>
-                                {/* C5 FIX: Only use resident_qr_id for ID card QR — never expose raw user UUID */}
-                                {profile?.resident_qr_id ? (
-                                    <QRCodeSVG id="resident-profile-qr" value={profile.resident_qr_id} size={60} level="M" />
-                                ) : (
-                                    <div style={{ width: 60, height: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ccc', fontSize: '0.6rem', textAlign: 'center' }}>QR Pending</div>
-                                )}
-                            </div>
-                            {profile?.resident_qr_id && (
-                                <button
-                                    type="button"
-                                    className={styles.qrDownloadButton}
-                                    aria-label="Download resident ID QR code"
-                                    onClick={event => {
-                                        event.stopPropagation()
-                                        downloadQRCode('resident-profile-qr', 'resident-qr')
-                                    }}
-                                >
-                                    <Download size={13} aria-hidden="true" />
-                                    Download
-                                </button>
-                            )}
-                        </div>
-                    </div>
                 </div>
             </section>
 
@@ -1835,40 +1810,122 @@ function ResidentPortalContent() {
                     <span>Offline Mode: Showing cached information. Unsent requests will be queued locally.</span>
                 </div>
             )}
-            <Header
-                title="E-Barangay"
-                userName={profile?.full_name || 'Resident'}
-                onSignOut={signOut}
-                variant="resident"
-            />
+            <div className={styles.residentLayout}>
+                <aside className={styles.residentSidebar} aria-label="Resident navigation">
+                    <div className={styles.residentSidebarBrand}>
+                        <div className={styles.residentBrandIcon}>
+                            <Image src="/logo.png" alt="Barangay Gordon Heights" width={34} height={34} />
+                        </div>
+                        <div className={styles.residentBrandCopy}>
+                            <strong>E-Barangay</strong>
+                            <span>Resident Portal</span>
+                        </div>
+                    </div>
 
-            <nav className={styles.tabNav}>
-                <div className={styles.tabInner}>
-                    <button className={`${styles.tabBtn} ${activeTab === 'overview' ? styles.activeTab : ''}`} onClick={() => setActiveTab('overview')}>
-                        Overview
-                    </button>
-                    <button className={`${styles.tabBtn} ${activeTab === 'requests' ? styles.activeTab : ''}`} onClick={() => {
-            setActiveTab('requests'); }}>
-                        My Requests
-                    </button>
-                    <button className={`${styles.tabBtn} ${activeTab === 'complaints' ? styles.activeTab : ''}`} onClick={() => {
-            setActiveTab('complaints'); }}>
-                        My Complaints
-                    </button>
-                    <button className={`${styles.tabBtn} ${activeTab === 'profile' ? styles.activeTab : ''}`} onClick={() => setActiveTab('profile')}>
-                        My Profile
-                    </button>
-                </div>
-            </nav>
+                    <div className={styles.residentSidebarProfile}>
+                        <div className={styles.residentAvatar}>
+                            <span>{profile.full_name?.trim().charAt(0).toUpperCase() || 'R'}</span>
+                            {profile.profile_picture_url && (
+                                <img
+                                    src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/resident-profile-pictures/${profile.profile_picture_url}`}
+                                    alt=""
+                                    className={styles.residentAvatarImage}
+                                    onError={event => {
+                                        event.currentTarget.style.display = 'none'
+                                    }}
+                                />
+                            )}
+                        </div>
+                        <div className={styles.residentSidebarUser}>
+                            <strong>{profile.full_name || 'Resident'}</strong>
+                            <span>{profile.is_verified ? 'Verified resident' : 'Resident account'}</span>
+                        </div>
+                    </div>
 
-            <main className={styles.main}>
-                <div className="container">
-                    {activeTab === 'overview' && renderOverview()}
-                    {activeTab === 'profile' && renderProfile()}
-                    {activeTab === 'requests' && renderRequests()}
-                    {activeTab === 'complaints' && renderComplaints()}
+                    <nav className={styles.residentSidebarNav} aria-label="Resident sections">
+                        {residentNavItems.map(item => (
+                            <button
+                                key={item.id}
+                                type="button"
+                                className={activeTab === item.id ? styles.residentNavActive : ''}
+                                aria-label={item.label}
+                                aria-current={activeTab === item.id ? 'page' : undefined}
+                                title={item.label}
+                                onClick={() => setActiveTab(item.id)}
+                            >
+                                <span className={styles.residentNavIcon}>{item.icon}</span>
+                                <span className={styles.residentNavLabel}>{item.label}</span>
+                            </button>
+                        ))}
+                    </nav>
+
+                    <section className={styles.residentQrPanel} aria-label="Resident digital ID QR code">
+                        <h2>Resident QR Code</h2>
+                        {profile.resident_qr_id ? (
+                            <>
+                                <div className={styles.residentQrFrame}>
+                                    <QRCodeSVG id="resident-profile-qr" value={profile.resident_qr_id} size={144} level="H" includeMargin />
+                                </div>
+                                <p>
+                                    {profile.resident_id_number
+                                        ? `Resident ID: ${profile.resident_id_number}`
+                                        : 'Your digital resident pass'}
+                                </p>
+                                <button
+                                    type="button"
+                                    className={styles.qrDownloadButton}
+                                    onClick={() => downloadQRCode('resident-profile-qr', 'resident-qr', 'Resident Digital ID')}
+                                >
+                                    <Download size={15} aria-hidden="true" />
+                                    Download QR
+                                </button>
+                            </>
+                        ) : (
+                            <p className={styles.residentQrPending}>Your QR code will appear after your account is verified.</p>
+                        )}
+                    </section>
+
+                    <div className={styles.residentSidebarFooter}>
+                        <button type="button" className={styles.residentSignOut} onClick={signOut} aria-label="Sign out" title="Sign out">
+                            <LogOut size={17} aria-hidden="true" />
+                            <span className={styles.residentNavLabel}>Sign Out</span>
+                        </button>
+                    </div>
+                </aside>
+
+                <div className={styles.residentContent}>
+                    <Header
+                        title="E-Barangay"
+                        userName={profile.full_name || 'Resident'}
+                        onSignOut={signOut}
+                        variant="resident"
+                    />
+
+                    <nav className={styles.tabNav} aria-label="Resident sections">
+                        <div className={styles.tabInner}>
+                            {residentNavItems.map(item => (
+                                <button
+                                    key={item.id}
+                                    type="button"
+                                    className={`${styles.tabBtn} ${activeTab === item.id ? styles.activeTab : ''}`}
+                                    onClick={() => setActiveTab(item.id)}
+                                >
+                                    {item.label}
+                                </button>
+                            ))}
+                        </div>
+                    </nav>
+
+                    <main className={styles.main}>
+                        <div className="container">
+                            {activeTab === 'overview' && renderOverview()}
+                            {activeTab === 'profile' && renderProfile()}
+                            {activeTab === 'requests' && renderRequests()}
+                            {activeTab === 'complaints' && renderComplaints()}
+                        </div>
+                    </main>
                 </div>
-            </main>
+            </div>
 
             {/* Floating AI Chat Button */}
             <button
@@ -2235,7 +2292,7 @@ function ResidentPortalContent() {
                             <button
                                 className="btn btn-outline"
                                 style={{ flex: 1 }}
-                                onClick={() => downloadQRCode('selected-request-qr', `${selectedQR.title}-qr`)}
+                                onClick={() => downloadQRCode('selected-request-qr', `${selectedQR.title}-qr`, selectedQR.title)}
                             >
                                 <Download size={16} aria-hidden="true" />
                                 Download QR
