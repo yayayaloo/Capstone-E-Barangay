@@ -1311,6 +1311,42 @@ function ResidentPortalContent() {
                         RESIDENT PASS | {profile?.resident_id_number || 'Pending Official ID'}
                     </p>
 
+                    <section className={styles.profileQrCard} aria-label="Resident digital ID QR code">
+                        <div>
+                            <h3>My Digital ID QR</h3>
+                            <p>Show this code to verify your resident account.</p>
+                        </div>
+                        {profile?.resident_qr_id ? (
+                            <>
+                                <div className={styles.residentQrFrame}>
+                                    <QRCodeSVG
+                                        id="resident-profile-tab-qr"
+                                        value={profile.resident_qr_id}
+                                        size={180}
+                                        level="H"
+                                        includeMargin
+                                        aria-label="Resident Digital ID QR code"
+                                    />
+                                </div>
+                                {profile.resident_id_number && (
+                                    <p className={styles.profileQrId}>Resident ID: {profile.resident_id_number}</p>
+                                )}
+                                <button
+                                    type="button"
+                                    className={styles.qrDownloadButton}
+                                    onClick={() => downloadQRCode('resident-profile-tab-qr', 'resident-qr', 'Resident Digital ID')}
+                                >
+                                    <Download size={15} aria-hidden="true" />
+                                    Download QR
+                                </button>
+                            </>
+                        ) : (
+                            <p className={styles.profileQrPending}>
+                                Your QR code will appear after your account is verified.
+                            </p>
+                        )}
+                    </section>
+
                     <div style={{ width: '100%', borderTop: '1px solid var(--border-color)', paddingTop: '1.25rem' }}>
                         {/* User ID / Account ID with Copy Button */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', marginBottom: '1rem' }}>
