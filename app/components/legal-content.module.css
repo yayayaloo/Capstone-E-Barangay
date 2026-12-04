@@ -6,7 +6,8 @@
     padding: 2rem;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #f0fdf4 0%, #f9fafb 40%, #f0fdf4 100%);
+    background: var(--page-gradient);
+    background-attachment: fixed;
 }
 
 .background {
@@ -20,7 +21,7 @@
     width: 600px;
     height: 600px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(34, 197, 94, 0.15), transparent 70%);
+    background: radial-gradient(circle, rgba(48, 54, 95, 0.15), transparent 70%);
     top: -200px;
     left: -200px;
     animation: float 8s ease-in-out infinite;
@@ -63,19 +64,19 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    color: #059669;
+    color: #b4233a;
     text-decoration: none;
     font-size: 0.95rem;
     font-weight: 600;
     margin-bottom: 2rem;
     padding: 0.6rem 1.2rem;
-    background: rgba(34, 197, 94, 0.1);
+    background: rgba(48, 54, 95, 0.1);
     border-radius: 12px;
     transition: all 0.2s;
 }
 
 .backLink:hover {
-    background: rgba(34, 197, 94, 0.2);
+    background: rgba(48, 54, 95, 0.2);
     transform: translateX(-4px);
 }
 
@@ -83,7 +84,7 @@
     font-family: var(--font-poppins, sans-serif);
     font-size: 2.5rem;
     font-weight: 800;
-    background: linear-gradient(135deg, #059669, #14b8a6);
+    background: linear-gradient(135deg, #b4233a, #c53045);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -160,18 +161,18 @@
     justify-content: center;
     width: 60px;
     height: 60px;
-    background: linear-gradient(135deg, #059669, #047857);
+    background: linear-gradient(135deg, #b4233a, #93243a);
     color: white;
     font-size: 1.75rem;
     text-decoration: none;
     border-radius: 50%;
-    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+    box-shadow: 0 4px 15px rgba(48, 54, 95, 0.4);
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .iconBackButton:hover {
     transform: scale(1.1) rotate(-10deg);
-    box-shadow: 0 8px 25px rgba(34, 197, 94, 0.5);
+    box-shadow: 0 8px 25px rgba(48, 54, 95, 0.5);
 }
 
 .iconBackButton span {

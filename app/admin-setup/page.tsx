@@ -51,7 +51,8 @@ export default function AdminSetup() {
     }
 
     return (
-        <div style={{ padding: '4rem', fontFamily: 'sans-serif', maxWidth: '500px', margin: '0 auto' }}>
+        <div style={{ minHeight: '100vh', padding: '4rem', fontFamily: 'sans-serif', background: 'linear-gradient(135deg, #ffffff 0%, #eef6ff 38%, #dbeafe 68%, #ffffff 100%)' }}>
+            <div style={{ maxWidth: '500px', margin: '0 auto' }}>
             <h2>Secret Admin Generator </h2>
             <p>This page will create a new admin account for you automatically.</p>
             
@@ -70,7 +71,7 @@ export default function AdminSetup() {
                 />
                 <button 
                     onClick={handleCreateAdmin}
-                    style={{ padding: '1rem', background: '#16a34a', color: 'white', border: 'none', cursor: 'pointer' }}
+                    style={{ padding: '1rem', background: '#b4233a', color: 'white', border: 'none', cursor: 'pointer' }}
                 >
                     Create Admin Account
                 </button>
@@ -81,6 +82,7 @@ export default function AdminSetup() {
                     {status}
                 </div>
             )}
+            </div>
         </div>
     )
 }

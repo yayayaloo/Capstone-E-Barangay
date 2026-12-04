@@ -412,7 +412,7 @@ export default function RequestPage() {
                 <div className={styles.successWrapper}>
                     <div className={styles.successCard}>
                         <div className={styles.successIcon}>
-                            <CheckCircle2 size={40} style={{ color: '#059669' }} />
+                            <CheckCircle2 size={40} style={{ color: '#b4233a' }} />
                         </div>
                         <h2 className={styles.successTitle}>Request Submitted!</h2>
                         <p className={styles.successMsg}>
@@ -662,7 +662,7 @@ export default function RequestPage() {
 
                 <div className={styles.authPrompt}>
                     <div className={styles.authCard}>
-                        <div className={styles.alertIconWrapper} style={{ color: docEligibility.reason === 'ready' ? '#16a34a' : '#d97706' }}>
+                        <div className={styles.alertIconWrapper} style={{ color: docEligibility.reason === 'ready' ? '#b4233a' : '#d97706' }}>
                             {docEligibility.reason === 'ready' ? (
                                 <CheckCircle2 size={56} />
                             ) : docEligibility.reason === 'cooldown' ? (

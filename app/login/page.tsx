@@ -214,7 +214,7 @@ function LoginContent() {
 
             <div className={styles.slidingCard}>
                 {/* ------------------------------------------------------------- */}
-                {/* LEFT PANEL: Deep Green Showcase with Unified Text Box         */}
+                {/* LEFT PANEL: Navy and red brand panel */}
                 {/* ------------------------------------------------------------- */}
                 <div 
                     className={styles.showcasePanel}
@@ -308,15 +308,15 @@ function LoginContent() {
                         >
                             <path 
                                 d="M0,80 C150,120 320,30 500,75 L500,120 L0,120 Z" 
-                                fill="rgba(16, 185, 129, 0.12)" 
+                                fill="rgba(197, 48, 69, 0.12)" 
                             />
                             <path 
                                 d="M0,50 C130,15 300,105 500,40 L500,120 L0,120 Z" 
-                                fill="rgba(5, 150, 105, 0.18)" 
+                                fill="rgba(180, 35, 58, 0.18)" 
                             />
                             <path 
                                 d="M0,70 C160,35 340,110 500,60 L500,120 L0,120 Z" 
-                                fill="rgba(4, 120, 87, 0.22)" 
+                                fill="rgba(48, 54, 95, 0.22)" 
                             />
                         </svg>
                     </div>
@@ -487,7 +487,7 @@ export default function LoginPage() {
             <div className={styles.pageWrapper}>
                 <div className={styles.slidingCard} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '450px' }}>
                     <div style={{ textAlign: 'center', padding: '2rem' }}>
-                        <span className={styles.spinnerIcon} style={{ borderColor: 'rgba(5, 150, 105, 0.2)', borderTopColor: '#059669', width: '2rem', height: '2rem', margin: '0 auto 1rem' }} />
+                        <span className={styles.spinnerIcon} style={{ borderColor: 'rgba(180, 35, 58, 0.2)', borderTopColor: '#b4233a', width: '2rem', height: '2rem', margin: '0 auto 1rem' }} />
                         <p style={{ color: '#6b7280', fontSize: '0.9rem', fontWeight: 500 }}>Loading E-Barangay Portal...</p>
                     </div>
                 </div>

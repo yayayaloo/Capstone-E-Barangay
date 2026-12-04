@@ -114,7 +114,8 @@ export default function InstallPWAButton() {
                     gap: '0.75rem', 
                     padding: '0.875rem 2rem', 
                     fontSize: '1.05rem', 
-                    boxShadow: '0 4px 14px rgba(16, 185, 129, 0.4)',
+                    borderRadius: '9999px',
+                    boxShadow: '0 4px 14px rgba(197, 48, 69, 0.4)',
                     border: '1.5px solid transparent'
                 }}
             >

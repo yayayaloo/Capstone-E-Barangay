@@ -231,8 +231,8 @@ function ResetPasswordContent() {
 
         if (points <= 1) return { score: 1, label: 'Weak', color: '#ef4444' }
         if (points === 2) return { score: 2, label: 'Fair', color: '#f59e0b' }
-        if (points === 3 || points === 4) return { score: 3, label: 'Good', color: '#10b981' }
-        return { score: 4, label: 'Very Strong', color: '#047857' }
+        if (points === 3 || points === 4) return { score: 3, label: 'Good', color: '#c53045' }
+        return { score: 4, label: 'Very Strong', color: '#93243a' }
     }
 
     const strength = calculateStrength()
@@ -442,9 +442,9 @@ function ResetPasswordContent() {
 
                     <div className={styles.bottomWaveGraphic}>
                         <svg className={styles.bottomWaveSvg} viewBox="0 0 500 120" preserveAspectRatio="none" fill="none">
-                            <path d="M0,80 C150,120 320,30 500,75 L500,120 L0,120 Z" fill="rgba(16, 185, 129, 0.12)" />
-                            <path d="M0,50 C130,15 300,105 500,40 L500,120 L0,120 Z" fill="rgba(5, 150, 105, 0.18)" />
-                            <path d="M0,70 C160,35 340,110 500,60 L500,120 L0,120 Z" fill="rgba(4, 120, 87, 0.22)" />
+                            <path d="M0,80 C150,120 320,30 500,75 L500,120 L0,120 Z" fill="rgba(197, 48, 69, 0.12)" />
+                            <path d="M0,50 C130,15 300,105 500,40 L500,120 L0,120 Z" fill="rgba(180, 35, 58, 0.18)" />
+                            <path d="M0,70 C160,35 340,110 500,60 L500,120 L0,120 Z" fill="rgba(48, 54, 95, 0.22)" />
                         </svg>
                     </div>
                 </div>
@@ -665,13 +665,13 @@ function ResetPasswordContent() {
 export default function ResetPasswordPage() {
     return (
         <Suspense fallback={
-            <div style={{ display: 'flex', minHeight: '100vh', alignItems: 'center', justifyContent: 'center', background: '#f4fbf6' }}>
-                <div style={{ textAlign: 'center', color: '#065f46', fontWeight: 600 }}>
+            <div style={{ display: 'flex', minHeight: '100vh', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #ffffff 0%, #eef6ff 38%, #dbeafe 68%, #ffffff 100%)' }}>
+                <div style={{ textAlign: 'center', color: '#30365f', fontWeight: 600 }}>
                     <div style={{ 
                         width: '32px', 
                         height: '32px', 
-                        border: '3px solid #d1fae5', 
-                        borderTopColor: '#059669', 
+                        border: '3px solid #dbeafe', 
+                        borderTopColor: '#b4233a', 
                         borderRadius: '50%', 
                         animation: 'spin 0.8s linear infinite',
                         margin: '0 auto 12px' 

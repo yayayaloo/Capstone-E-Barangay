@@ -46,10 +46,10 @@ export default async function Home() {
                     </label>
 
                     <div className={styles.navLinks}>
-                        <a href="#services">Services</a>
-                        <a href="#about">About</a>
-                        <Link href="/login" className="btn btn-outline">Login</Link>
-                        <Link href="/register" className="btn btn-outline">Sign Up</Link>
+                        <a href="#services" className={styles.navAction}>Services</a>
+                        <a href="#about" className={styles.navAction}>About</a>
+                        <Link href="/login" className={`btn btn-outline ${styles.navAction}`}>Login</Link>
+                        <Link href="/register" className={`btn btn-outline ${styles.navAction}`}>Sign Up</Link>
                     </div>
                 </div>
             </nav>
@@ -328,7 +328,7 @@ export default async function Home() {
                             <p>
                                 E-Barangay makes it easier for residents of Barangay Gordon Heights to access barangay services online. Request documents, manage your resident information, track applications, and get assistance without unnecessary trips to the barangay office.
                             </p>
-                            <div style={{
+                            <div className={styles.aboutHighlights} style={{
                                 display: 'flex',
                                 flexWrap: 'wrap',
                                 justifyContent: 'center',
@@ -337,7 +337,6 @@ export default async function Home() {
                                 marginTop: '1.5rem',
                                 fontSize: '0.95rem',
                                 fontWeight: 600,
-                                color: 'var(--primary-600, #059669)',
                             }}>
                                 <span>Digital Document Services</span>
                                 <span>·</span>

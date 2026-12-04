@@ -22,7 +22,7 @@ export default function GlobalError({
             alignItems: 'center',
             justifyContent: 'center',
             padding: '2rem 1.5rem',
-            background: 'radial-gradient(circle at 15% 20%, #e2f4e8 0%, #edf7f0 35%, #f4fbf6 70%, #ebf5ee 100%)',
+            background: 'radial-gradient(circle at 12% 18%, rgba(147,197,253,.38) 0%, transparent 32%), radial-gradient(circle at 88% 12%, rgba(96,165,250,.28) 0%, transparent 38%), linear-gradient(135deg, #ffffff 0%, #eef6ff 38%, #dbeafe 68%, #ffffff 100%)',
             fontFamily: 'system-ui, -apple-system, sans-serif'
         }}>
             <div style={{
@@ -31,8 +31,8 @@ export default function GlobalError({
                 background: '#ffffff',
                 borderRadius: '20px',
                 padding: '2.5rem 2rem',
-                boxShadow: '0 20px 60px -15px rgba(6, 78, 59, 0.16), 0 4px 20px -2px rgba(0, 0, 0, 0.05)',
-                border: '1px solid rgba(16, 185, 129, 0.15)',
+                boxShadow: '0 20px 60px -15px rgba(48, 54, 95, 0.16), 0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                border: '1px solid rgba(197, 48, 69, 0.15)',
                 textAlign: 'center'
             }}>
                 <div style={{
@@ -79,7 +79,7 @@ export default function GlobalError({
                         style={{
                             width: '100%',
                             padding: '0.85rem 1.5rem',
-                            background: '#059669',
+                            background: '#b4233a',
                             color: '#ffffff',
                             border: 'none',
                             borderRadius: '10px',
@@ -90,7 +90,7 @@ export default function GlobalError({
                             alignItems: 'center',
                             justifyContent: 'center',
                             gap: '0.5rem',
-                            boxShadow: '0 4px 14px rgba(5, 150, 105, 0.25)'
+                            boxShadow: '0 4px 14px rgba(180, 35, 58, 0.25)'
                         }}
                     >
                         <RefreshCw size={16} />

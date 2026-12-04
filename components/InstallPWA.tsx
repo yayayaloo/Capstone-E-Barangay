@@ -78,9 +78,9 @@ export default function InstallPWA() {
                     max-width: 400px;
                     width: calc(100% - 48px);
                     background: rgba(2, 44, 34, 0.92);
-                    border: 1px solid rgba(16, 185, 129, 0.35);
+                    border: 1px solid rgba(197, 48, 69, 0.35);
                     box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.6),
-                                0 0 30px rgba(16, 185, 129, 0.15);
+                                0 0 30px rgba(197, 48, 69, 0.15);
                     backdrop-filter: blur(16px);
                     -webkit-backdrop-filter: blur(16px);
                     border-radius: 16px;
@@ -113,12 +113,12 @@ export default function InstallPWA() {
                     flex-shrink: 0;
                     width: 50px;
                     height: 50px;
-                    background: rgba(16, 185, 129, 0.1);
+                    background: rgba(197, 48, 69, 0.1);
                     border-radius: 12px;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    border: 1px solid rgba(16, 185, 129, 0.2);
+                    border: 1px solid rgba(197, 48, 69, 0.2);
                 }
 
                 .pwa-icon {
@@ -142,7 +142,7 @@ export default function InstallPWA() {
 
                 .pwa-desc {
                     font-size: 0.82rem;
-                    color: #a7f3d0;
+                    color: #bfdbfe;
                     margin: 0;
                     opacity: 0.9;
                     line-height: 1.35;
@@ -173,7 +173,7 @@ export default function InstallPWA() {
                 }
 
                 .pwa-btn-install {
-                    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+                    background: linear-gradient(135deg, #c53045 0%, #b4233a 100%);
                     color: #ffffff;
                     border: none;
                     font-size: 0.85rem;
@@ -181,7 +181,7 @@ export default function InstallPWA() {
                     padding: 8px 18px;
                     border-radius: 10px;
                     cursor: pointer;
-                    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+                    box-shadow: 0 4px 12px rgba(197, 48, 69, 0.35);
                     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
                     display: flex;
                     align-items: center;
@@ -190,8 +190,8 @@ export default function InstallPWA() {
 
                 .pwa-btn-install:hover {
                     transform: translateY(-1px);
-                    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.5);
-                    background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+                    box-shadow: 0 6px 18px rgba(197, 48, 69, 0.5);
+                    background: linear-gradient(135deg, #60a5fa 0%, #b4233a 100%);
                 }
 
                 .pwa-btn-install:active {

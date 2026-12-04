@@ -195,9 +195,9 @@ export default function ForgotPasswordPage() {
 
                     <div className={styles.bottomWaveGraphic}>
                         <svg className={styles.bottomWaveSvg} viewBox="0 0 500 120" preserveAspectRatio="none" fill="none">
-                            <path d="M0,80 C150,120 320,30 500,75 L500,120 L0,120 Z" fill="rgba(16, 185, 129, 0.12)" />
-                            <path d="M0,50 C130,15 300,105 500,40 L500,120 L0,120 Z" fill="rgba(5, 150, 105, 0.18)" />
-                            <path d="M0,70 C160,35 340,110 500,60 L500,120 L0,120 Z" fill="rgba(4, 120, 87, 0.22)" />
+                            <path d="M0,80 C150,120 320,30 500,75 L500,120 L0,120 Z" fill="rgba(197, 48, 69, 0.12)" />
+                            <path d="M0,50 C130,15 300,105 500,40 L500,120 L0,120 Z" fill="rgba(180, 35, 58, 0.18)" />
+                            <path d="M0,70 C160,35 340,110 500,60 L500,120 L0,120 Z" fill="rgba(48, 54, 95, 0.22)" />
                         </svg>
                     </div>
                 </div>
@@ -299,7 +299,7 @@ export default function ForgotPasswordPage() {
                                         style={{ 
                                             background: 'none', 
                                             border: 'none', 
-                                            color: cooldown > 0 ? '#94a3b8' : '#059669', 
+                                            color: cooldown > 0 ? '#94a3b8' : '#b4233a', 
                                             fontWeight: 600, 
                                             cursor: cooldown > 0 ? 'not-allowed' : 'pointer', 
                                             fontSize: '0.83rem',

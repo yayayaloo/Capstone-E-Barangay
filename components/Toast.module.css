@@ -26,7 +26,7 @@
 
 .success {
     border-left: 4px solid var(--success);
-    background: #f0fdf4;
+    background: #eff6ff;
 }
 
 .error {
@@ -36,11 +36,11 @@
 
 .info {
     border-left: 4px solid var(--info);
-    background: #f0fdf4;
+    background: #eff6ff;
 }
 
 .loading {
-    border-left: 4px solid var(--primary-500, #059669);
+    border-left: 4px solid var(--primary-500, #b4233a);
     background: #f8fafc;
 }
 
@@ -48,7 +48,7 @@
     width: 1.1rem;
     height: 1.1rem;
     border: 2px solid rgba(0, 0, 0, 0.1);
-    border-top-color: var(--primary-500, #059669);
+    border-top-color: var(--primary-500, #b4233a);
     border-radius: 50%;
     animation: spin 1s linear infinite;
     display: inline-block;

@@ -1,8 +1,7 @@
 .pageWrapper {
     min-height: 100vh;
-    background: radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.04) 0%, transparent 40%),
-                radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.03) 0%, transparent 40%),
-                #f8fafc;
+    background: var(--page-gradient);
+    background-attachment: fixed;
     color: #1e293b;
     padding-bottom: 4rem;
 }
@@ -79,7 +78,7 @@
 
 .headerSub {
     font-size: 0.75rem;
-    color: #a7f3d0; /* Soft primary light color */
+    color: #bfdbfe; /* Soft primary light color */
     font-weight: 600;
     margin: 0;
     text-transform: uppercase;
@@ -113,7 +112,7 @@
     background: linear-gradient(135deg, var(--primary-100) 0%, var(--primary-50) 100%);
     color: var(--primary-600);
     flex-shrink: 0;
-    box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.02), 0 4px 12px rgba(16, 185, 129, 0.12);
+    box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.02), 0 4px 12px rgba(197, 48, 69, 0.12);
 }
 
 .docBannerInfo {
@@ -147,9 +146,9 @@
 }
 
 .metaFree {
-    background: #d1fae5;
-    color: #065f46;
-    border: 1px solid rgba(16, 185, 129, 0.2);
+    background: #dbeafe;
+    color: #30365f;
+    border: 1px solid rgba(197, 48, 69, 0.2);
 }
 
 .metaPaid {
@@ -258,8 +257,8 @@
 }
 
 .fieldInputValid {
-    border-color: #10b981 !important;
-    background: #f0fdf4 !important;
+    border-color: #c53045 !important;
+    background: #eff6ff !important;
 }
 
 .fieldInputError {
@@ -269,7 +268,7 @@
 
 .fieldHint {
     font-size: 0.75rem;
-    color: #10b981;
+    color: #c53045;
     margin-top: 0.35rem;
     display: flex;
     align-items: center;
@@ -337,8 +336,8 @@
 }
 
 .fileAreaActive {
-    border-color: #10b981;
-    background: #f0fdf4;
+    border-color: #c53045;
+    background: #eff6ff;
 }
 
 .fileIcon {
@@ -402,12 +401,12 @@
     cursor: pointer;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     margin-top: 1.5rem;
-    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+    box-shadow: 0 4px 12px rgba(180, 35, 58, 0.15);
 }
 
 .submitBtn:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(5, 150, 105, 0.25);
+    box-shadow: 0 10px 20px rgba(180, 35, 58, 0.25);
     background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
 }
 
@@ -513,13 +512,13 @@
     text-decoration: none;
     text-align: center;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+    box-shadow: 0 4px 12px rgba(180, 35, 58, 0.15);
 }
 
 .authBtnPrimary:hover {
     background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
     transform: translateY(-2px);
-    box-shadow: 0 8px 16px rgba(5, 150, 105, 0.25);
+    box-shadow: 0 8px 16px rgba(180, 35, 58, 0.25);
     color: #ffffff;
 }
 
@@ -574,7 +573,7 @@
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+    background: linear-gradient(90deg, #c53045 0%, #b4233a 100%);
 }
 
 @keyframes successIn {
@@ -586,13 +585,13 @@
     width: 84px;
     height: 84px;
     border-radius: 50%;
-    background: #d1fae5;
+    background: #dbeafe;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 1.75rem;
     animation: checkBounce 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.1s both;
-    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.2);
+    box-shadow: 0 6px 20px rgba(197, 48, 69, 0.2);
 }
 
 @keyframes checkBounce {
@@ -604,7 +603,7 @@
 .successTitle {
     font-size: 1.5rem;
     font-weight: 800;
-    color: #065f46;
+    color: #30365f;
     margin-bottom: 0.75rem;
     letter-spacing: -0.02em;
 }

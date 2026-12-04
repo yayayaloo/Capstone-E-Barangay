@@ -101,7 +101,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #10b981;
+    background: #c53045;
     animation: pulse 2s ease-in-out infinite;
 }
 
@@ -328,7 +328,7 @@
     padding: 0 0.65rem 0.65rem;
     gap: 0.35rem;
     scrollbar-width: thin;
-    scrollbar-color: rgba(5, 150, 105, 0.22) transparent;
+    scrollbar-color: rgba(180, 35, 58, 0.22) transparent;
 }
 
 .quickChatList::-webkit-scrollbar {
@@ -340,7 +340,7 @@
 }
 
 .quickChatList::-webkit-scrollbar-thumb {
-    background: rgba(5, 150, 105, 0.25);
+    background: rgba(180, 35, 58, 0.25);
     border-radius: 9999px;
 }
 
@@ -371,7 +371,7 @@
     background: var(--primary-50);
     border-color: var(--primary-400);
     color: var(--primary-700);
-    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.14);
+    box-shadow: 0 2px 8px rgba(180, 35, 58, 0.14);
 }
 
 .quickChatButton:active:not(:disabled) {

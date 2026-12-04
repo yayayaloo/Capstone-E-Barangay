@@ -183,12 +183,12 @@ function getFallbackOfflineHtml() {
     <title>E-Barangay - Offline</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Inter', -apple-system, sans-serif; background: #01120e; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 1.5rem; text-align: center; }
-        .card { background: rgba(2, 44, 34, 0.7); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 20px; padding: 3rem 2rem; max-width: 440px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.5); backdrop-filter: blur(12px); }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: #08234b; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 1.5rem; text-align: center; }
+        .card { background: rgba(8, 35, 75, 0.7); border: 1px solid rgba(197, 48, 69, 0.3); border-radius: 20px; padding: 3rem 2rem; max-width: 440px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.5); backdrop-filter: blur(12px); }
         .icon { width: 70px; height: 70px; margin: 0 auto 1.5rem; background: rgba(245, 158, 11, 0.15); border: 2px solid #f59e0b; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #f59e0b; font-size: 2rem; font-weight: bold; }
         h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 0.75rem; color: #fde68a; }
-        p { font-size: 0.95rem; color: #a7f3d0; margin-bottom: 2rem; line-height: 1.5; }
-        .btn { padding: 0.85rem 2.5rem; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 0.2s; }
+        p { font-size: 0.95rem; color: #bfdbfe; margin-bottom: 2rem; line-height: 1.5; }
+        .btn { padding: 0.85rem 2.5rem; background: linear-gradient(135deg, #30365f 0%, #b4233a 100%); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 0.2s; }
         .btn:active { transform: scale(0.98); }
     </style>
 </head>

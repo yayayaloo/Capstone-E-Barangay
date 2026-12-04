@@ -312,7 +312,7 @@ export default function ProfileModal({ profile, onClose, onSubmit }: ProfileModa
                             Change Photo
                         </label>
 
-                        <div style={{ padding: '1rem', background: 'rgba(22, 163, 74, 0.05)', borderRadius: '12px', border: '1px solid rgba(22, 163, 74, 0.1)', width: '100%' }}>
+                        <div style={{ padding: '1rem', background: 'rgba(180, 35, 58, 0.05)', borderRadius: '12px', border: '1px solid rgba(180, 35, 58, 0.1)', width: '100%' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', color: 'var(--primary-600)', fontSize: '0.85rem', fontWeight: 700 }}>
                                 <AlertCircle size={16} /> REQUIRED GUIDELINES:
                             </div>
@@ -453,8 +453,8 @@ export default function ProfileModal({ profile, onClose, onSubmit }: ProfileModa
                                             gap: '0.5rem',
                                             padding: '0.6rem 0.75rem',
                                             borderRadius: '8px',
-                                            border: `1.5px solid ${isSelected ? 'var(--primary-500, #059669)' : 'var(--border-color)'}`,
-                                            background: isSelected ? 'rgba(34, 197, 94, 0.1)' : 'transparent',
+                                            border: `1.5px solid ${isSelected ? 'var(--primary-500, #b4233a)' : 'var(--border-color)'}`,
+                                            background: isSelected ? 'rgba(48, 54, 95, 0.1)' : 'transparent',
                                             cursor: 'pointer',
                                             transition: 'all 0.15s ease',
                                             fontSize: '0.8rem',
@@ -468,8 +468,8 @@ export default function ProfileModal({ profile, onClose, onSubmit }: ProfileModa
                                             width: '16px',
                                             height: '16px',
                                             borderRadius: '4px',
-                                            border: `2px solid ${isSelected ? 'var(--primary-500, #059669)' : 'var(--border-color)'}`,
-                                            background: isSelected ? 'var(--primary-500, #059669)' : 'transparent',
+                                            border: `2px solid ${isSelected ? 'var(--primary-500, #b4233a)' : 'var(--border-color)'}`,
+                                            background: isSelected ? 'var(--primary-500, #b4233a)' : 'transparent',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center',
@@ -502,7 +502,7 @@ export default function ProfileModal({ profile, onClose, onSubmit }: ProfileModa
                                 Identity Verification Document (Valid ID)
                             </label>
                             {idDocumentUrl ? (
-                                <span style={{ fontSize: '0.75rem', color: 'var(--primary-500, #059669)', fontWeight: 600 }}>
+                                <span style={{ fontSize: '0.75rem', color: 'var(--primary-500, #b4233a)', fontWeight: 600 }}>
                                     ✓ Document Uploaded
                                 </span>
                             ) : (
@@ -544,7 +544,7 @@ export default function ProfileModal({ profile, onClose, onSubmit }: ProfileModa
                                 }}
                             />
                             {idDocument && (
-                                <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--primary-500, #059669)' }}>
+                                <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--primary-500, #b4233a)' }}>
                                     Selected: {idDocument.name} ({(idDocument.size / 1024 / 1024).toFixed(2)} MB)
                                 </p>
                             )}
@@ -566,7 +566,7 @@ export default function ProfileModal({ profile, onClose, onSubmit }: ProfileModa
                                 <UserCheck size={16} /> Photo of You Holding Your ID
                             </label>
                             {selfieWithIdUrl ? (
-                                <span style={{ fontSize: '0.75rem', color: 'var(--primary-500, #059669)', fontWeight: 600 }}>
+                                <span style={{ fontSize: '0.75rem', color: 'var(--primary-500, #b4233a)', fontWeight: 600 }}>
                                     ✓ Photo Uploaded
                                 </span>
                             ) : (
@@ -622,7 +622,7 @@ export default function ProfileModal({ profile, onClose, onSubmit }: ProfileModa
                                 }}
                             />
                             {selfieWithId && (
-                                <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--primary-500, #059669)' }}>
+                                <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--primary-500, #b4233a)' }}>
                                     Selected: {selfieWithId.name} ({(selfieWithId.size / 1024 / 1024).toFixed(2)} MB)
                                 </p>
                             )}

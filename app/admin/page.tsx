@@ -2097,7 +2097,7 @@ function AdminDashboardContent() {
                                                                         <button
                                                                             key={idx}
                                                                             className="btn btn-outline"
-                                                                            style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem', color: '#16a34a' }}
+                                                                            style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem', color: '#b4233a' }}
                                                                             onClick={() => viewAttachment(path.trim())}
                                                                         >
                                                                             File {req.attachment_url!.includes(',') ? idx + 1 : ''}
@@ -2129,8 +2129,8 @@ function AdminDashboardContent() {
                                                                         style={{
                                                                             padding: '0.35rem 0.75rem',
                                                                             fontSize: '0.8rem',
-                                                                            backgroundColor: '#10b981',
-                                                                            borderColor: '#10b981',
+                                                                            backgroundColor: '#c53045',
+                                                                            borderColor: '#c53045',
                                                                             color: '#fff',
                                                                             display: 'flex',
                                                                             alignItems: 'center',
@@ -2352,7 +2352,7 @@ function AdminDashboardContent() {
                                                             <button
                                                                 key={idx}
                                                                 className="btn btn-outline"
-                                                                style={{ padding: '0.4rem 0.75rem', fontSize: '0.8rem', color: '#10b981', borderColor: 'rgba(16,185,129,0.3)' }}
+                                                                style={{ padding: '0.4rem 0.75rem', fontSize: '0.8rem', color: '#c53045', borderColor: 'rgba(197, 48, 69,0.3)' }}
                                                                 onClick={() => viewAttachment(path.trim())}
                                                             >
                                                                 View Attachment File {req.attachment_url!.includes(',') ? idx + 1 : ''}
@@ -2379,7 +2379,7 @@ function AdminDashboardContent() {
                                                 <button
                                                     type="button"
                                                     className="btn btn-primary"
-                                                    style={{ backgroundColor: '#10b981', borderColor: '#10b981' }}
+                                                    style={{ backgroundColor: '#c53045', borderColor: '#c53045' }}
                                                     onClick={() => { handleGeneratePdf(req); setSelectedRequest(null); }}
                                                     disabled={generatingPdfId === req.id}
                                                 >
@@ -2471,8 +2471,8 @@ function AdminDashboardContent() {
                                         </div>
 
                                         {/* Profile Header Card */}
-                                        <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', padding: '1.5rem', background: 'rgba(34, 197, 94, 0.06)', borderRadius: '16px', border: '1px solid rgba(34, 197, 94, 0.15)', marginBottom: '1.5rem' }}>
-                                            <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'var(--bg-tertiary)', border: '3px solid rgba(34, 197, 94, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
+                                        <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', padding: '1.5rem', background: 'rgba(48, 54, 95, 0.06)', borderRadius: '16px', border: '1px solid rgba(48, 54, 95, 0.15)', marginBottom: '1.5rem' }}>
+                                            <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'var(--bg-tertiary)', border: '3px solid rgba(48, 54, 95, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
                                                 {res.profile_picture_url ? (
                                                     <img
                                                         src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/resident-profile-pictures/${res.profile_picture_url}`}
@@ -2570,7 +2570,7 @@ function AdminDashboardContent() {
                                         </div>
 
                                         {/* ID Document Section */}
-                                        <div style={{ padding: '1.25rem', background: 'rgba(22, 163, 74, 0.06)', borderRadius: '12px', border: '1px solid rgba(22, 163, 74, 0.15)', marginBottom: '1.5rem' }}>
+                                        <div style={{ padding: '1.25rem', background: 'rgba(180, 35, 58, 0.06)', borderRadius: '12px', border: '1px solid rgba(180, 35, 58, 0.15)', marginBottom: '1.5rem' }}>
                                             <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
                                                 Identity Verification Document
                                             </label>
@@ -2654,7 +2654,7 @@ function AdminDashboardContent() {
                                                 <>
                                                     <button
                                                         className="btn btn-primary"
-                                                        style={{ flex: 1, minWidth: '140px', background: 'linear-gradient(135deg, #22c55e, #16a34a)', borderColor: '#16a34a' }}
+                                                        style={{ flex: 1, minWidth: '140px', background: 'linear-gradient(135deg, #c53045, #b4233a)', borderColor: '#b4233a' }}
                                                         onClick={async () => { await verifyResident(res.id); setSelectedResident(null); fetchDataForTab('residents'); }}
                                                     >
                                                         Verify Resident
@@ -2705,7 +2705,7 @@ function AdminDashboardContent() {
                                     </div>
                                 </div>
 
-                                <div className="glass-card" style={{ marginBottom: '2rem', borderLeft: annCategory === 'emergency_alert' ? '4px solid #ef4444' : annCategory === 'emergency_announcement' ? '4px solid #f59e0b' : annCategory === 'important' ? '4px solid #f97316' : annCategory === 'community_event' ? '4px solid #22c55e' : '4px solid #6b7280' }}>
+                                <div className="glass-card" style={{ marginBottom: '2rem', borderLeft: annCategory === 'emergency_alert' ? '4px solid #ef4444' : annCategory === 'emergency_announcement' ? '4px solid #f59e0b' : annCategory === 'important' ? '4px solid #f97316' : annCategory === 'community_event' ? '4px solid #c53045' : '4px solid #6b7280' }}>
                                     <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                                         Create New Announcement
                                         {annCategory === 'emergency_alert' && (
@@ -2745,7 +2745,7 @@ function AdminDashboardContent() {
                                             value={annContent}
                                             onChange={e => setAnnContent(e.target.value)}
                                             style={{
-                                                borderColor: annCategory === 'emergency_alert' ? 'rgba(239,68,68,0.5)' : annCategory === 'emergency_announcement' ? 'rgba(245,158,11,0.5)' : annCategory === 'important' ? 'rgba(249,115,22,0.5)' : annCategory === 'community_event' ? 'rgba(34, 197, 94,0.5)' : 'rgba(107,114,128,0.4)'
+                                                borderColor: annCategory === 'emergency_alert' ? 'rgba(239,68,68,0.5)' : annCategory === 'emergency_announcement' ? 'rgba(245,158,11,0.5)' : annCategory === 'important' ? 'rgba(249,115,22,0.5)' : annCategory === 'community_event' ? 'rgba(48, 54, 95,0.5)' : 'rgba(107,114,128,0.4)'
                                             }}
                                         />
                                         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
@@ -2771,9 +2771,9 @@ function AdminDashboardContent() {
                                                 onClick={publishAnnouncement}
                                                 disabled={publishing || !annContent.trim() || (annCategory !== 'emergency_alert' && !annTitle.trim())}
                                                 style={{
-                                                    background: annCategory === 'emergency_alert' ? 'linear-gradient(135deg, #dc2626, #b91c1c)' : annCategory === 'emergency_announcement' ? 'linear-gradient(135deg, #d97706, #b45309)' : annCategory === 'important' ? 'linear-gradient(135deg, #ea580c, #c2410c)' : annCategory === 'community_event' ? 'linear-gradient(135deg, #16a34a, #15803d)' : undefined,
-                                                    borderColor: annCategory === 'emergency_alert' ? '#dc2626' : annCategory === 'emergency_announcement' ? '#d97706' : annCategory === 'important' ? '#ea580c' : annCategory === 'community_event' ? '#16a34a' : undefined,
-                                                    boxShadow: annCategory === 'emergency_alert' ? '0 0 16px rgba(239,68,68,0.4)' : annCategory === 'emergency_announcement' ? '0 0 16px rgba(217,119,6,0.3)' : annCategory === 'important' ? '0 0 16px rgba(234,88,12,0.3)' : annCategory === 'community_event' ? '0 0 16px rgba(22, 163, 74,0.3)' : undefined
+                                                    background: annCategory === 'emergency_alert' ? 'linear-gradient(135deg, #dc2626, #b91c1c)' : annCategory === 'emergency_announcement' ? 'linear-gradient(135deg, #d97706, #b45309)' : annCategory === 'important' ? 'linear-gradient(135deg, #ea580c, #c2410c)' : annCategory === 'community_event' ? 'linear-gradient(135deg, #b4233a, #93243a)' : undefined,
+                                                    borderColor: annCategory === 'emergency_alert' ? '#dc2626' : annCategory === 'emergency_announcement' ? '#d97706' : annCategory === 'important' ? '#ea580c' : annCategory === 'community_event' ? '#b4233a' : undefined,
+                                                    boxShadow: annCategory === 'emergency_alert' ? '0 0 16px rgba(239,68,68,0.4)' : annCategory === 'emergency_announcement' ? '0 0 16px rgba(217,119,6,0.3)' : annCategory === 'important' ? '0 0 16px rgba(234,88,12,0.3)' : annCategory === 'community_event' ? '0 0 16px rgba(180, 35, 58,0.3)' : undefined
                                                 }}
                                             >
                                                 {publishing ? 'Publishing...' : annCategory === 'emergency_alert' ? 'Publish Alert' : 'Publish'}
@@ -2842,8 +2842,8 @@ function AdminDashboardContent() {
                                         </div>
                                         {verifying && <div style={{ marginTop: '1rem', textAlign: 'center' }}><LoadingSpinner text="Verifying..." size="sm" /></div>}
                                         {scanResult && !verifying && (
-                                            <div style={{ marginTop: '1rem', padding: '1rem', borderRadius: '8px', background: scanResult.valid ? 'rgba(34, 197, 94, 0.1)' : 'rgba(239, 68, 68, 0.1)', border: `1px solid ${scanResult.valid ? '#22c55e' : '#ef4444'}` }}>
-                                                <h4 style={{ color: scanResult.valid ? '#22c55e' : '#ef4444', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                            <div style={{ marginTop: '1rem', padding: '1rem', borderRadius: '8px', background: scanResult.valid ? 'rgba(48, 54, 95, 0.1)' : 'rgba(239, 68, 68, 0.1)', border: `1px solid ${scanResult.valid ? '#c53045' : '#ef4444'}` }}>
+                                                <h4 style={{ color: scanResult.valid ? '#c53045' : '#ef4444', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                                                     {scanResult.valid ? (scanResult.isResident ? ' VERIFIED RESIDENT' : ' VERIFIED DOCUMENT') : ' INVALID / WARNING'}
                                                 </h4>
                                                 {scanResult.holder && <p><strong>{scanResult.isResident ? 'Name' : 'Holder'}:</strong> {scanResult.holder}</p>}
@@ -3392,7 +3392,7 @@ function AdminDashboardContent() {
                                                         checkNewBusiness: e.target.checked, 
                                                         checkRenewal: e.target.checked ? false : pdfConfigModal.checkRenewal 
                                                     })}
-                                                    style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer', accentColor: '#10b981' }}
+                                                    style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer', accentColor: '#c53045' }}
                                                 />
                                                 <label htmlFor="check-new-business" style={{ fontSize: '0.85rem', cursor: 'pointer', userSelect: 'none', color: 'var(--text-primary, #111827)' }}>New Business</label>
                                             </div>
@@ -3406,7 +3406,7 @@ function AdminDashboardContent() {
                                                         checkRenewal: e.target.checked, 
                                                         checkNewBusiness: e.target.checked ? false : pdfConfigModal.checkNewBusiness 
                                                     })}
-                                                    style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer', accentColor: '#10b981' }}
+                                                    style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer', accentColor: '#c53045' }}
                                                 />
                                                 <label htmlFor="check-renewal" style={{ fontSize: '0.85rem', cursor: 'pointer', userSelect: 'none', color: 'var(--text-primary, #111827)' }}>Renewal</label>
                                             </div>
@@ -3427,7 +3427,7 @@ function AdminDashboardContent() {
                                                         checkCompliant: e.target.checked, 
                                                         checkNonCompliant: e.target.checked ? false : pdfConfigModal.checkNonCompliant 
                                                     })}
-                                                    style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer', accentColor: '#10b981' }}
+                                                    style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer', accentColor: '#c53045' }}
                                                 />
                                                 <label htmlFor="check-compliant" style={{ fontSize: '0.85rem', cursor: 'pointer', userSelect: 'none', color: 'var(--text-primary, #111827)' }}>Compliant</label>
                                             </div>
@@ -3441,7 +3441,7 @@ function AdminDashboardContent() {
                                                         checkNonCompliant: e.target.checked, 
                                                         checkCompliant: e.target.checked ? false : pdfConfigModal.checkCompliant 
                                                     })}
-                                                    style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer', accentColor: '#10b981' }}
+                                                    style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer', accentColor: '#c53045' }}
                                                 />
                                                 <label htmlFor="check-non-compliant" style={{ fontSize: '0.85rem', cursor: 'pointer', userSelect: 'none', color: 'var(--text-primary, #111827)' }}>Non-Compliant</label>
                                             </div>
@@ -3462,7 +3462,7 @@ function AdminDashboardContent() {
                                                         checkNoObjection: e.target.checked, 
                                                         checkNonIssuance: e.target.checked ? false : pdfConfigModal.checkNonIssuance 
                                                     })}
-                                                    style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer', accentColor: '#10b981' }}
+                                                    style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer', accentColor: '#c53045' }}
                                                 />
                                                 <label htmlFor="check-no-objection" style={{ fontSize: '0.85rem', cursor: 'pointer', userSelect: 'none', color: 'var(--text-primary, #111827)' }}>Interposes No Objection</label>
                                             </div>
@@ -3476,7 +3476,7 @@ function AdminDashboardContent() {
                                                         checkNonIssuance: e.target.checked, 
                                                         checkNoObjection: e.target.checked ? false : pdfConfigModal.checkNoObjection 
                                                     })}
-                                                    style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer', accentColor: '#10b981' }}
+                                                    style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer', accentColor: '#c53045' }}
                                                 />
                                                 <label htmlFor="check-non-issuance" style={{ fontSize: '0.85rem', cursor: 'pointer', userSelect: 'none', color: 'var(--text-primary, #111827)' }}>Recommends Non-Issuance</label>
                                             </div>

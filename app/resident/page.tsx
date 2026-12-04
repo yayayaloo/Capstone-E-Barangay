@@ -909,7 +909,7 @@ function ResidentPortalContent() {
                             </div>
                             <div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-                                    <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#064e3b' }}>Account Verification Required</h3>
+                                    <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#30365f' }}>Account Verification Required</h3>
                                     {profile?.is_rejected ? (
                                         <span className={styles.statusBadgeRejected}>Rejected</span>
                                     ) : (
@@ -1288,7 +1288,7 @@ function ResidentPortalContent() {
                                     style={{ 
                                         background: 'transparent', 
                                         border: 'none', 
-                                        color: copiedId ? '#10b981' : 'var(--primary-500, #059669)', 
+                                        color: copiedId ? '#c53045' : 'var(--primary-500, #b4233a)', 
                                         cursor: 'pointer', 
                                         fontSize: '0.75rem', 
                                         display: 'inline-flex', 
@@ -1330,7 +1330,7 @@ function ResidentPortalContent() {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                             <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Verification Status</span>
                             <strong style={{ 
-                                color: profile?.is_verified ? '#10b981' : profile?.is_rejected ? '#ef4444' : '#f59e0b',
+                                color: profile?.is_verified ? '#c53045' : profile?.is_rejected ? '#ef4444' : '#f59e0b',
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '4px',
@@ -1435,9 +1435,9 @@ function ResidentPortalContent() {
                                             borderRadius: '99px',
                                             fontSize: '0.72rem',
                                             fontWeight: 600,
-                                            background: '#ecfdf5',
-                                            color: '#065f46',
-                                            border: '1px solid #a7f3d0',
+                                            background: '#eff6ff',
+                                            color: '#30365f',
+                                            border: '1px solid #bfdbfe',
                                         }}>
                                             {s}
                                         </span>
@@ -1525,7 +1525,7 @@ function ResidentPortalContent() {
                                     {req.status === 'completed' && req.expires_at && (() => {
                                         const isExpired = new Date(req.expires_at).getTime() < Date.now();
                                         return (
-                                            <p className={styles.appDate} style={{ color: isExpired ? '#ef4444' : '#16a34a', fontWeight: isExpired ? 600 : 500, marginTop: '0.2rem' }}>
+                                            <p className={styles.appDate} style={{ color: isExpired ? '#ef4444' : '#b4233a', fontWeight: isExpired ? 600 : 500, marginTop: '0.2rem' }}>
                                                 {isExpired ? 'Expired: ' : 'Valid until: '}{new Date(req.expires_at).toLocaleDateString()}
                                             </p>
                                         );
@@ -1576,7 +1576,7 @@ function ResidentPortalContent() {
                             <div style={{ fontSize: '2rem' }}>{getDocIcon(s.type)}</div>
                             <h4 style={{ fontSize: '0.9rem', margin: 0 }}>{s.type}</h4>
                             <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', margin: 0 }}>{s.desc}</p>
-                            <span style={{ fontSize: '0.7rem', fontWeight: 'bold', color: s.fee === 'Free' ? '#10b981' : 'var(--primary-400)', background: s.fee === 'Free' ? '#10b98115' : 'var(--primary-50, #f0fdf4)', padding: '0.15rem 0.6rem', borderRadius: '999px', marginTop: '0.25rem' }}>
+                            <span style={{ fontSize: '0.7rem', fontWeight: 'bold', color: s.fee === 'Free' ? '#c53045' : 'var(--primary-400)', background: s.fee === 'Free' ? '#c5304515' : 'var(--primary-50, #eff6ff)', padding: '0.15rem 0.6rem', borderRadius: '999px', marginTop: '0.25rem' }}>
                                 {s.fee}
                             </span>
                         </div>
@@ -2086,7 +2086,7 @@ function ResidentPortalContent() {
                             {/* Right Column: Discussion / Chat interface */}
                             <div style={{ display: 'flex', flexDirection: 'column', borderLeft: '1px solid var(--border-color)', paddingLeft: '1.5rem', height: '100%', minHeight: '400px' }}>
                                 <h4 style={{ margin: '0 0 1rem 0', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.95rem', fontWeight: 600 }}>
-                                    <MessageSquare size={18} style={{ color: 'var(--primary-600, #059669)' }} />
+                                    <MessageSquare size={18} style={{ color: 'var(--primary-600, #b4233a)' }} />
                                     Interactive Discussion
                                 </h4>
 
@@ -2128,7 +2128,7 @@ function ResidentPortalContent() {
                                                             borderRadius: '12px', 
                                                             borderBottomRightRadius: isMe ? '0' : '12px',
                                                             borderBottomLeftRadius: !isMe ? '0' : '12px',
-                                                            background: isMe ? 'var(--primary-600, #059669)' : 'var(--bg-primary, #ffffff)',
+                                                            background: isMe ? 'var(--primary-600, #b4233a)' : 'var(--bg-primary, #ffffff)',
                                                             color: isMe ? '#ffffff' : 'var(--text-primary)',
                                                             fontSize: '0.85rem',
                                                             lineHeight: 1.4,
@@ -2231,7 +2231,7 @@ function ResidentPortalContent() {
                             <div style={{ textAlign: 'center' }}>
                                 <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
                                     {scanResult.isValid ? (
-                                        <CheckCircle size={56} color="#10b981" />
+                                        <CheckCircle size={56} color="#c53045" />
                                     ) : (
                                         <AlertCircle size={56} color="#ef4444" />
                                     )}

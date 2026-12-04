@@ -40,7 +40,7 @@ export default function OfflinePage() {
                     min-height: 100vh;
                     padding: 2rem;
                     text-align: center;
-                    background: radial-gradient(circle at center, #022c22 0%, #01120e 100%);
+                    background: radial-gradient(circle at center, #151b36 0%, #01120e 100%);
                     color: #f8fafc;
                     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
                     overflow: hidden;
@@ -54,7 +54,7 @@ export default function OfflinePage() {
                     width: 300px;
                     height: 300px;
                     border-radius: 50%;
-                    background: rgba(16, 185, 129, 0.08);
+                    background: rgba(197, 48, 69, 0.08);
                     filter: blur(80px);
                     z-index: 0;
                 }
@@ -68,13 +68,13 @@ export default function OfflinePage() {
                 }
                 .offline-card {
                     background: rgba(2, 44, 34, 0.45);
-                    border: 1px solid rgba(16, 185, 129, 0.2);
+                    border: 1px solid rgba(197, 48, 69, 0.2);
                     border-radius: 20px;
                     padding: 3.5rem 2.5rem;
                     max-width: 440px;
                     width: 100%;
                     box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 
-                                0 0 50px -10px rgba(16, 185, 129, 0.1);
+                                0 0 50px -10px rgba(197, 48, 69, 0.1);
                     backdrop-filter: blur(16px);
                     -webkit-backdrop-filter: blur(16px);
                     display: flex;
@@ -99,7 +99,7 @@ export default function OfflinePage() {
                     bottom: 0px;
                     right: 0px;
                     background: #ef4444;
-                    border: 3.5px solid #022c22;
+                    border: 3.5px solid #151b36;
                     border-radius: 50%;
                     width: 38px;
                     height: 38px;
@@ -119,7 +119,7 @@ export default function OfflinePage() {
                 }
                 .offline-desc {
                     font-size: 1.05rem;
-                    color: #a7f3d0;
+                    color: #bfdbfe;
                     opacity: 0.85;
                     margin-bottom: 2.5rem;
                     line-height: 1.6;
@@ -127,24 +127,24 @@ export default function OfflinePage() {
                 }
                 .retry-btn {
                     padding: 0.875rem 3rem;
-                    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+                    background: linear-gradient(135deg, #c53045 0%, #b4233a 100%);
                     color: #ffffff;
                     border: none;
                     border-radius: 10px;
                     font-size: 1.05rem;
                     font-weight: 700;
                     cursor: pointer;
-                    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+                    box-shadow: 0 4px 14px rgba(197, 48, 69, 0.3);
                     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
                 }
                 .retry-btn:hover {
                     transform: translateY(-2px);
-                    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.45);
-                    background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+                    box-shadow: 0 8px 20px rgba(197, 48, 69, 0.45);
+                    background: linear-gradient(135deg, #60a5fa 0%, #b4233a 100%);
                 }
                 .retry-btn:active {
                     transform: translateY(0);
-                    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+                    box-shadow: 0 2px 8px rgba(197, 48, 69, 0.3);
                 }
             ` }} />
             

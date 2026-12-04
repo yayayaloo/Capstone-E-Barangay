@@ -199,7 +199,7 @@ export default function RequestModal({ onClose, onSubmit, initialType, profile, 
                                                 </span>
                                             )}
                                             {docEligibility.reason === 'ready' && (
-                                                <span className={styles.cooldownBadge} style={{ background: '#dcfce7', color: '#15803d', borderColor: '#bbf7d0' }} title="Ready for pickup at Barangay Hall">
+                                                <span className={styles.cooldownBadge} style={{ background: '#dbeafe', color: '#93243a', borderColor: '#bfdbfe' }} title="Ready for pickup at Barangay Hall">
                                                     <CheckCircle2 size={11} /> Ready
                                                 </span>
                                             )}
@@ -223,7 +223,7 @@ export default function RequestModal({ onClose, onSubmit, initialType, profile, 
                         <div className={styles.limitationAlert}>
                             <div className={styles.limitationAlertHeader}>
                                 {selectedDocEligibility.reason === 'ready' ? (
-                                    <CheckCircle2 size={18} style={{ color: '#16a34a' }} />
+                                    <CheckCircle2 size={18} style={{ color: '#b4233a' }} />
                                 ) : selectedDocEligibility.reason === 'cooldown' ? (
                                     <ShieldAlert size={18} />
                                 ) : (

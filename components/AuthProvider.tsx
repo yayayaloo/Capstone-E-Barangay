@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, useRef, ReactNode } from 'react'
 import { User, Session, AuthChangeEvent } from '@supabase/supabase-js'
-import { supabase } from '@/lib/supabase'
+import { getSupabaseConfigError, supabase } from '@/lib/supabase'
 import { Profile } from '@/lib/types'
 import { useRouter } from 'next/navigation'
 import { useToast } from '@/components/Toast'
@@ -306,6 +306,11 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
             return { error: 'Please enter a password' }
         }
 
+        const configError = getSupabaseConfigError()
+        if (configError) {
+            return { error: configError }
+        }
+
         try {
             const { data, error } = await supabase.auth.signInWithPassword({
                 email,
@@ -319,6 +324,11 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     const verifyOtp = async (email: string, token: string) => {
+        const configError = getSupabaseConfigError()
+        if (configError) {
+            return { error: configError }
+        }
+
         try {
             const { error } = await supabase.auth.verifyOtp({ email, token, type: 'signup' })
             return { error: error?.message || null }
@@ -328,6 +338,11 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     const resendOtp = async (email: string) => {
+        const configError = getSupabaseConfigError()
+        if (configError) {
+            return { error: configError }
+        }
+
         try {
             const { error } = await supabase.auth.resend({ type: 'signup', email, options: {
                 emailRedirectTo: window.location.origin + '/auth/confirm'
@@ -358,6 +373,11 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
         },
         emailRedirectTo?: string
     ) => {
+        const configError = getSupabaseConfigError()
+        if (configError) {
+            return { error: configError, userId: null, session: null }
+        }
+
         try {
             const { data, error } = await supabase.auth.signUp({
                 email,

@@ -169,11 +169,11 @@ export default function WeeklyPerformanceChart() {
 
     const getMetricColor = (metric: string) => {
         switch (metric) {
-            case 'total': return { main: '#059669', gradient: '#10b981', glow: 'rgba(34, 197, 94,0.3)' }
-            case 'completed': return { main: '#10b981', gradient: '#34d399', glow: 'rgba(16,185,129,0.3)' }
+            case 'total': return { main: '#b4233a', gradient: '#c53045', glow: 'rgba(48, 54, 95,0.3)' }
+            case 'completed': return { main: '#c53045', gradient: '#60a5fa', glow: 'rgba(197, 48, 69,0.3)' }
             case 'pending': return { main: '#f59e0b', gradient: '#fbbf24', glow: 'rgba(245,158,11,0.3)' }
             case 'rejected': return { main: '#ef4444', gradient: '#f87171', glow: 'rgba(239,68,68,0.3)' }
-            default: return { main: '#059669', gradient: '#10b981', glow: 'rgba(34, 197, 94,0.3)' }
+            default: return { main: '#b4233a', gradient: '#c53045', glow: 'rgba(48, 54, 95,0.3)' }
         }
     }
 
@@ -471,16 +471,16 @@ export default function WeeklyPerformanceChart() {
                         Week of {weeklyData[hoveredBar].weekLabel}
                     </div>
                     <div className={styles.tooltipGrid}>
-                        <span className={styles.tooltipDot} style={{ background: '#059669' }}></span>
+                        <span className={styles.tooltipDot} style={{ background: '#b4233a' }}></span>
                         <span>Total</span>
                         <strong>{weeklyData[hoveredBar].total}</strong>
-                        <span className={styles.tooltipDot} style={{ background: '#10b981' }}></span>
+                        <span className={styles.tooltipDot} style={{ background: '#c53045' }}></span>
                         <span>Completed</span>
                         <strong>{weeklyData[hoveredBar].completed}</strong>
                         <span className={styles.tooltipDot} style={{ background: '#f59e0b' }}></span>
                         <span>Pending</span>
                         <strong>{weeklyData[hoveredBar].pending}</strong>
-                        <span className={styles.tooltipDot} style={{ background: '#10b981' }}></span>
+                        <span className={styles.tooltipDot} style={{ background: '#c53045' }}></span>
                         <span>Processing</span>
                         <strong>{weeklyData[hoveredBar].processing}</strong>
                         <span className={styles.tooltipDot} style={{ background: '#ef4444' }}></span>

@@ -242,7 +242,7 @@ function RegisterContent() {
                 <div className={styles.bgBlob2} />
 
                 <div className={styles.slidingCard} style={{ maxWidth: '680px', height: 'auto', padding: '3rem 2.25rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                    <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#ecfdf5', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem', boxShadow: '0 4px 12px rgba(5, 150, 105, 0.15)' }}>
+                    <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#eff6ff', color: '#b4233a', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem', boxShadow: '0 4px 12px rgba(180, 35, 58, 0.15)' }}>
                         <CheckCircle size={36} />
                     </div>
                     <h2 style={{ fontSize: '1.5rem', color: '#111827', fontWeight: 800, marginBottom: '0.4rem', fontFamily: 'var(--font-poppins, sans-serif)' }}>Registration Successful!</h2>
@@ -269,16 +269,16 @@ function RegisterContent() {
                         </div>
 
                         {/* Step 2 */}
-                        <div style={{ display: 'flex', gap: '0.9rem', background: '#ecfdf5', padding: '1rem 1.15rem', borderRadius: '12px', border: '1px solid #a7f3d0' }}>
-                            <div style={{ width: '32px', height: '32px', minWidth: '32px', borderRadius: '50%', background: '#059669', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.85rem' }}>
+                        <div style={{ display: 'flex', gap: '0.9rem', background: '#eff6ff', padding: '1rem 1.15rem', borderRadius: '12px', border: '1px solid #bfdbfe' }}>
+                            <div style={{ width: '32px', height: '32px', minWidth: '32px', borderRadius: '50%', background: '#b4233a', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.85rem' }}>
                                 2
                             </div>
                             <div style={{ flex: 1 }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.2rem' }}>
-                                    <ShieldCheck size={16} style={{ color: '#059669' }} />
-                                    <strong style={{ fontSize: '0.9rem', color: '#065f46' }}>Sign In & Verify Resident Status</strong>
+                                    <ShieldCheck size={16} style={{ color: '#b4233a' }} />
+                                    <strong style={{ fontSize: '0.9rem', color: '#30365f' }}>Sign In & Verify Resident Status</strong>
                                 </div>
-                                <p style={{ fontSize: '0.82rem', color: '#047857', margin: 0, lineHeight: 1.45 }}>
+                                <p style={{ fontSize: '0.82rem', color: '#93243a', margin: 0, lineHeight: 1.45 }}>
                                     Sign in to your resident dashboard and submit your verification details (Valid ID / Proof of Residency) to obtain your official Barangay Resident ID and unlock document requests.
                                 </p>
                             </div>
@@ -305,7 +305,7 @@ function RegisterContent() {
 
             <div className={styles.slidingCard}>
                 {/* ------------------------------------------------------------- */}
-                {/* LEFT PANEL: Deep Green Integrated Showcase (Matching Login)   */}
+                {/* LEFT PANEL: Navy and red brand panel */}
                 {/* ------------------------------------------------------------- */}
                 <div 
                     className={styles.showcasePanel}
@@ -399,15 +399,15 @@ function RegisterContent() {
                         >
                             <path 
                                 d="M0,80 C150,120 320,30 500,75 L500,120 L0,120 Z" 
-                                fill="rgba(16, 185, 129, 0.12)" 
+                                fill="rgba(197, 48, 69, 0.12)" 
                             />
                             <path 
                                 d="M0,50 C130,15 300,105 500,40 L500,120 L0,120 Z" 
-                                fill="rgba(5, 150, 105, 0.18)" 
+                                fill="rgba(180, 35, 58, 0.18)" 
                             />
                             <path 
                                 d="M0,70 C160,35 340,110 500,60 L500,120 L0,120 Z" 
-                                fill="rgba(4, 120, 87, 0.22)" 
+                                fill="rgba(48, 54, 95, 0.22)" 
                             />
                         </svg>
                     </div>
@@ -823,7 +823,7 @@ export default function RegisterPage() {
         <Suspense fallback={
             <div className={styles.pageWrapper}>
                 <div className={styles.slidingCard} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <span className={styles.spinnerIcon} style={{ borderColor: 'rgba(5, 150, 105, 0.2)', borderTopColor: '#059669', width: '2rem', height: '2rem' }} />
+                    <span className={styles.spinnerIcon} style={{ borderColor: 'rgba(180, 35, 58, 0.2)', borderTopColor: '#b4233a', width: '2rem', height: '2rem' }} />
                 </div>
             </div>
         }>
