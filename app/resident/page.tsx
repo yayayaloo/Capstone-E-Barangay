@@ -25,6 +25,7 @@ import {
     ClipboardList, Bot, ShieldCheck, ShieldAlert, CheckCircle, Clock, Copy, ArrowRight, UserCheck, Upload, Download, LogOut, AlertCircle, Check, Paperclip 
 } from 'lucide-react'
 import styles from './resident.module.css'
+import ResidentPrivacyPanel from '@/components/ResidentPrivacyPanel'
 import { saveOfflineSubmission, getOfflineSubmissions, deleteOfflineSubmission, OfflineSubmission } from '@/lib/offlineQueue'
 import { submitDocumentRequest } from '@/app/actions/requestActions'
 
@@ -82,6 +83,7 @@ function ResidentPortalContent() {
         { id: 'requests', label: 'My Requests', icon: <FileText size={19} /> },
         { id: 'complaints', label: 'My Complaints', icon: <MessageSquare size={19} /> },
         { id: 'profile', label: 'My Profile', icon: <UserCheck size={19} /> },
+        { id: 'privacy', label: 'Data Privacy', icon: <ShieldCheck size={19} /> },
     ]
 
     const downloadQRCode = (svgId: string, fileName: string, title: string) => {
@@ -1899,6 +1901,7 @@ function ResidentPortalContent() {
                             {activeTab === 'profile' && renderProfile()}
                             {activeTab === 'requests' && renderRequests()}
                             {activeTab === 'complaints' && renderComplaints()}
+                            {activeTab === 'privacy' && <ResidentPrivacyPanel />}
                         </div>
                     </main>
                 </div>

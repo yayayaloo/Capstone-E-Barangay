@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { FileText, LayoutDashboard, Settings, UserCircle, RefreshCcw, Search, Clock, Activity, CheckCircle, Users, ArrowRight, Printer, AlertTriangle, ChevronRight, X, ShieldAlert, BookOpen, User, Phone, CheckSquare, XSquare, MessageSquare, QrCode, LogOut, Check, Megaphone, Trash2, Camera, UserMinus, Plus, BarChart3, History } from 'lucide-react'
+import { FileText, LayoutDashboard, Settings, UserCircle, RefreshCcw, Search, Clock, Activity, CheckCircle, Users, ArrowRight, Printer, AlertTriangle, ChevronRight, X, ShieldAlert, ShieldCheck, BookOpen, User, Phone, CheckSquare, XSquare, MessageSquare, QrCode, LogOut, Check, Megaphone, Trash2, Camera, UserMinus, Plus, BarChart3, History } from 'lucide-react'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import ProtectedRoute from '@/components/ProtectedRoute'
@@ -20,6 +20,7 @@ const WeeklyPerformanceChart = dynamic(() => import('@/components/WeeklyPerforma
 const SectoralChart = dynamic(() => import('@/components/SectoralChart'), { ssr: false })
 const AgeDemographicChart = dynamic(() => import('@/components/AgeDemographicChart'), { ssr: false })
 import ConfirmDialog from '@/components/ConfirmDialog'
+import DataPrivacyManagement from '@/components/DataPrivacyManagement'
 import styles from './admin.module.css'
 
 const Scanner = dynamic(
@@ -1757,6 +1758,7 @@ function AdminDashboardContent() {
         { id: 'analytics', icon: <BarChart3 size={20} />, label: 'Analytics' },
         { id: 'blotter', icon: <ShieldAlert size={20} />, label: 'Blotter Reports' },
         { id: 'audit', icon: <History size={20} />, label: 'Audit Trail' },
+        { id: 'privacy', icon: <ShieldCheck size={20} />, label: 'Data Privacy Management' },
     ]
 
     return (
@@ -1825,6 +1827,8 @@ function AdminDashboardContent() {
                 {/* Main Content */}
                 <main className={styles.mainContent}>
                     <div className="container">
+                        {activeTab === 'privacy' && <DataPrivacyManagement />}
+
                         {/* ── OVERVIEW ── */}
                         {activeTab === 'overview' && (
                             <div className="animate-fadeIn">

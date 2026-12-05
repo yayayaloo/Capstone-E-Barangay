@@ -658,6 +658,89 @@
     cursor: pointer;
 }
 
+.privacyNoticeCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #059669;
+    border-radius: 12px;
+    background: #f0fdf4;
+    color: #14532d;
+}
+
+.privacyNoticeHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.privacyNoticeHeader > svg {
+    flex: 0 0 auto;
+    color: #047857;
+}
+
+.privacyNoticeHeader h2 {
+    margin: 0;
+    color: #14532d;
+    font-size: 0.98rem;
+}
+
+.privacyNoticeHeader p,
+.privacyNoticeSummary,
+.privacyNoticeStatus,
+.privacyNoticeError {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.privacyNoticeHeader p,
+.privacyNoticeStatus {
+    color: #4b5563;
+}
+
+.privacyNoticeHeader .modalLink {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.privacyNoticeSummary {
+    color: #365b48;
+}
+
+.privacyNoticeError {
+    color: #b91c1c;
+}
+
+.privacyCheckboxRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #d1fae5;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1f2937;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.privacyCheckboxRow input {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    margin: 0.1rem 0 0;
+    accent-color: #059669;
+}
+
+.privacyCheckboxRow strong {
+    color: #047857;
+    font-weight: 600;
+}
+
 .modalLink {
     background: none;
     border: none;
@@ -800,6 +883,10 @@
     padding: 2rem;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     animation: fadeIn 0.25s ease;
+}
+
+.privacyModalContent {
+    max-width: 760px;
 }
 
 .modalHeader {

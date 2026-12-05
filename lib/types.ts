@@ -4,6 +4,41 @@ export type UserRole = 'resident' | 'admin'
 
 export type RequestStatus = 'pending' | 'processing' | 'ready' | 'completed' | 'rejected'
 
+export interface PrivacyNotice {
+    id: string
+    version: string
+    title: string
+    content: string
+    consent_applicable: boolean
+    consent_required: boolean
+    is_published: boolean
+    is_current: boolean
+    created_at: string
+    published_at: string | null
+}
+
+export interface PrivacyConsent {
+    id: string
+    user_id: string
+    notice_version: string
+    notice_acknowledged: boolean
+    consent_given: boolean | null
+    consent_date: string
+    withdrawn_at: string | null
+    created_at: string
+}
+
+export interface PrivacyRequest {
+    id: string
+    user_id: string
+    request_type: 'access' | 'correction'
+    description: string
+    status: 'pending' | 'in_review' | 'completed'
+    admin_response: string | null
+    created_at: string
+    updated_at: string
+}
+
 export type AnnouncementCategory = 'community_event' | 'important' | 'emergency_alert' | 'emergency_announcement' | 'emergency' | 'general'
 
 export interface Profile {
