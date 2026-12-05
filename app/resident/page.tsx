@@ -1266,7 +1266,7 @@ function ResidentPortalContent() {
     )
 
     const renderDigitalId = () => (
-        <section className={styles.profileSection}>
+        <section className={`${styles.profileSection} ${styles.digitalIdPage}`}>
             <section
                 className={`${styles.digitalIdCard} ${showDigitalIdBack ? styles.digitalIdCardBack : ''}`}
                 aria-label={showDigitalIdBack ? 'Back of Digital Resident ID' : 'Front of Digital Resident ID'}
@@ -1280,6 +1280,7 @@ function ResidentPortalContent() {
                                 <h2>Barangay Gordon Heights</h2>
                                 <span>Resident Identification Card</span>
                             </div>
+                            <span className={styles.digitalIdHeaderSpacer} aria-hidden="true" />
                         </header>
                         <div className={styles.digitalIdBody}>
                             <div className={styles.digitalIdPhoto}>
