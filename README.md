@@ -7,9 +7,8 @@ E-Barangay is an installable Progressive Web App (PWA) designed to streamline lo
 ## Features
 
 ### Resident Portal
-* **Document Requests**: Apply online for barangay documents including Barangay Clearance, Permits, digital Barangay IDs, and Certificates of Indigency.
+* **Document Requests**: Apply online for barangay documents including Barangay Clearance, Permits, and Certificates of Indigency.
 * **Request Tracking**: Monitor the live status of submitted requests from the dashboard.
-* **Digital ID & QR Code**: Access an automatically generated digital resident ID with a verification QR code.
 * **Community Board**: View recent announcements and news posted by the barangay administration.
 
 ### Admin Dashboard

@@ -101,7 +101,8 @@ Ipaliwanag nang malinaw ang umiiral na 3-step verification system ng portal:
 
 3. Hakbang 3: Barangay Admin Approval (Pagsusuri ng Admin)
    - Susuriin ng Barangay Administrators ang iyong profile at isinumiteng ID (karaniwang 1–2 araw ng trabaho).
-   - Kapag na-aprubahan (Approved), magiging "Verified" ang iyong status at awtomatikong bibigyan ka ng opisyal na Resident ID Number at Verified Digital QR Pass sa iyong Profile.
+   - Kapag na-aprubahan (Approved), magiging "Verified" ang iyong status at maaari ka nang mag-request ng mga dokumento online at mag-file ng reklamo.
+   - Hindi pa available ang Digital ID habang hinihintay ang pag-apruba ng beneficiary; huwag ipangakong makikita ito sa Profile.
    - Pwede ka nang mag-request ng mga dokumento online at mag-file ng reklamo.
    - Kung na-decline (Rejected), makikita ito sa dashboard; maaari kang mag-upload ng bagong valid ID sa Profile o pumunta sa Barangay Gordon Heights Hall (Block 12 Long Road).
 
