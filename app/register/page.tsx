@@ -145,7 +145,10 @@ function RegisterContent() {
             if (cancelled) return
             if (noticeError) {
                 console.error('Failed to load the current privacy notice:', noticeError)
-                setPrivacyNoticeError('The Data Privacy Notice could not be loaded. Please try again later.')
+                const schemaMissing = noticeError.code === 'PGRST205' || noticeError.code === '42P01'
+                setPrivacyNoticeError(schemaMissing
+                    ? 'Registration is temporarily unavailable because the privacy notice database has not been configured. Please contact the barangay administrator.'
+                    : 'The Data Privacy Notice could not be loaded. Please try again later.')
             } else if (!data) {
                 setPrivacyNoticeError('Registration is temporarily unavailable because no current Data Privacy Notice has been published.')
             } else {
