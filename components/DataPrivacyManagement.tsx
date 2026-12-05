@@ -41,6 +41,10 @@ interface PrivacyAuditRow {
     occurred_at: string
 }
 
+function isPrivacySchemaMissing(error: { code?: string }) {
+    return ['PGRST205', 'PGRST202', '42P01', '42883'].includes(error.code || '')
+}
+
 export default function DataPrivacyManagement() {
     const { profile } = useAuth()
     const { showToast } = useToast()
@@ -58,6 +62,7 @@ export default function DataPrivacyManagement() {
     const [exporting, setExporting] = useState(false)
     const [saving, setSaving] = useState(false)
     const [error, setError] = useState('')
+    const [databaseSetupRequired, setDatabaseSetupRequired] = useState(false)
     const [noticeCounts, setNoticeCounts] = useState<Record<string, number>>({})
     const [requests, setRequests] = useState<PrivacyRequestRow[]>([])
     const [requestStatuses, setRequestStatuses] = useState<Record<string, PrivacyRequest['status']>>({})
@@ -117,7 +122,12 @@ export default function DataPrivacyManagement() {
         const failed = [noticeResult, summaryResult, requestResult, auditResult].find(result => result.error)
         if (failed?.error) {
             console.error('Failed to load privacy management data:', failed.error)
-            setError(failed.error.message)
+            if (isPrivacySchemaMissing(failed.error)) {
+                setDatabaseSetupRequired(true)
+                setError('')
+            } else {
+                setError(failed.error.message)
+            }
             setLoading(false)
             return
         }
@@ -181,7 +191,14 @@ export default function DataPrivacyManagement() {
             }
             const { data, count, error: recordsError } = await makeConsentQuery(residentIds)
                 .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1)
-            if (recordsError) throw new Error(recordsError.message)
+            if (recordsError) {
+                if (isPrivacySchemaMissing(recordsError)) {
+                    setDatabaseSetupRequired(true)
+                    setError('')
+                    return
+                }
+                throw new Error(recordsError.message)
+            }
 
             const rows = (data || []) as PrivacyConsent[]
             const ids = Array.from(new Set(rows.map(row => row.user_id)))
@@ -444,6 +461,18 @@ export default function DataPrivacyManagement() {
                 </div>
             )}
 
+            {databaseSetupRequired ? (
+                <section className={styles.databaseSetupNotice} role="alert" aria-labelledby="privacySetupHeading">
+                    <h2 id="privacySetupHeading">Privacy database setup required</h2>
+                    <p>The privacy tables or database functions are not installed in this Supabase project. This admin page cannot create database objects safely from the browser.</p>
+                    <ol>
+                        <li>Open the project&apos;s Supabase SQL Editor using an authorized database administrator account.</li>
+                        <li>Run <code>supabase/data_privacy_consent.sql</code>. For a new project, run <code>supabase/schema.sql</code> first.</li>
+                        <li>Return here and reload after Supabase updates its schema cache.</li>
+                    </ol>
+                </section>
+            ) : (
+                <>
             <section className={styles.privacyMetricGrid} aria-label="Privacy acknowledgment metrics">
                 <article className={styles.privacyMetricCard}>
                     <span>Total acknowledged notices</span>
@@ -683,6 +712,8 @@ export default function DataPrivacyManagement() {
                     </div>
                 ) : <p className={styles.mutedText}>No privacy audit events have been recorded.</p>}
             </section>
+                </>
+            )}
         </section>
     )
 }
