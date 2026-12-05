@@ -21,7 +21,7 @@ import { supabase } from '@/lib/supabase'
 import { ServiceRequest, Announcement, Profile, Complaint, ComplaintType, ComplaintComment } from '@/lib/types'
 import { QRCodeSVG } from 'qrcode.react'
 import { 
-    FileCheck, FileBadge, Store, Home, Briefcase, HeartHandshake, MessageSquare, Send, FileText, X, CalendarDays,
+    FileCheck, FileBadge, IdCard, Store, Home, Briefcase, HeartHandshake, MessageSquare, Send, FileText, X, CalendarDays,
     ClipboardList, Bot, ShieldCheck, ShieldAlert, CheckCircle, Clock, Copy, ArrowRight, UserCheck, Upload, Download, LogOut, AlertCircle, Check, Paperclip 
 } from 'lucide-react'
 import styles from './resident.module.css'
@@ -95,6 +95,7 @@ function ResidentPortalContent() {
         { id: 'requests', label: 'My Requests', icon: <FileText size={19} /> },
         { id: 'complaints', label: 'My Complaints', icon: <MessageSquare size={19} /> },
         { id: 'profile', label: 'My Profile', icon: <UserCheck size={19} /> },
+        { id: 'digitalId', label: 'Digital ID', icon: <IdCard size={19} /> },
     ]
 
     const downloadQRCode = (svgId: string, fileName: string, title: string) => {
@@ -1264,7 +1265,7 @@ function ResidentPortalContent() {
         </div>
     )
 
-    const renderProfile = () => (
+    const renderDigitalId = () => (
         <section className={styles.profileSection}>
             <section
                 className={`${styles.digitalIdCard} ${showDigitalIdBack ? styles.digitalIdCardBack : ''}`}
@@ -1279,9 +1280,6 @@ function ResidentPortalContent() {
                                 <h2>Barangay Gordon Heights</h2>
                                 <span>Resident Identification Card</span>
                             </div>
-                            <span className={profile?.is_verified ? styles.digitalIdVerified : styles.digitalIdPending}>
-                                {profile?.is_verified ? 'Verified Resident' : 'Pending Verification'}
-                            </span>
                         </header>
                         <div className={styles.digitalIdBody}>
                             <div className={styles.digitalIdPhoto}>
@@ -1297,37 +1295,41 @@ function ResidentPortalContent() {
                                 )}
                             </div>
                             <div className={styles.digitalIdDetails}>
-                                <div className={styles.digitalIdField}>
-                                    <span>Last Name</span>
-                                    <strong>{[profile?.last_name, profile?.suffix].filter(Boolean).join(' ') || 'Not specified'}</strong>
+                                <div className={styles.digitalIdColumn}>
+                                    <div className={styles.digitalIdField}>
+                                        <span>Last Name</span>
+                                        <strong>{[profile?.last_name, profile?.suffix].filter(Boolean).join(' ') || 'Not specified'}</strong>
+                                    </div>
+                                    <div className={styles.digitalIdField}>
+                                        <span>Given Name</span>
+                                        <strong>{profile?.first_name || 'Not specified'}</strong>
+                                    </div>
+                                    <div className={styles.digitalIdField}>
+                                        <span>Middle Name</span>
+                                        <strong>{profile?.middle_name || 'Not specified'}</strong>
+                                    </div>
                                 </div>
-                                <div className={styles.digitalIdField}>
-                                    <span>Given Name</span>
-                                    <strong>{profile?.first_name || 'Not specified'}</strong>
-                                </div>
-                                <div className={styles.digitalIdField}>
-                                    <span>Middle Name</span>
-                                    <strong>{profile?.middle_name || 'Not specified'}</strong>
-                                </div>
-                                <div className={styles.digitalIdField}>
-                                    <span>Resident ID</span>
-                                    <strong>{profile?.resident_id_number || 'Pending issuance'}</strong>
-                                </div>
-                                <div className={styles.digitalIdField}>
-                                    <span>Date of Birth</span>
-                                    <strong>
-                                        {profile?.birthdate
-                                            ? new Date(`${profile.birthdate}T00:00:00`).toLocaleDateString('en-US', {
-                                                month: 'long',
-                                                day: 'numeric',
-                                                year: 'numeric',
-                                            })
-                                            : 'Not specified'}
-                                    </strong>
-                                </div>
-                                <div className={styles.digitalIdField}>
-                                    <span>Address</span>
-                                    <strong>{formatDigitalIdAddress(profile?.address)}</strong>
+                                <div className={styles.digitalIdColumn}>
+                                    <div className={styles.digitalIdField}>
+                                        <span>Date of Birth</span>
+                                        <strong>
+                                            {profile?.birthdate
+                                                ? new Date(`${profile.birthdate}T00:00:00`).toLocaleDateString('en-US', {
+                                                    month: 'long',
+                                                    day: 'numeric',
+                                                    year: 'numeric',
+                                                })
+                                                : 'Not specified'}
+                                        </strong>
+                                    </div>
+                                    <div className={styles.digitalIdField}>
+                                        <span>Resident ID No.</span>
+                                        <strong>{profile?.resident_id_number || 'Pending issuance'}</strong>
+                                    </div>
+                                    <div className={styles.digitalIdField}>
+                                        <span>Address</span>
+                                        <strong>{formatDigitalIdAddress(profile?.address)}</strong>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1352,7 +1354,7 @@ function ResidentPortalContent() {
                                     <QRCodeSVG
                                         id="resident-digital-id-qr"
                                         value={profile.resident_qr_id}
-                                        size={176}
+                                        size={140}
                                         level="H"
                                         includeMargin
                                         aria-label="Resident verification QR code"
@@ -1416,6 +1418,11 @@ function ResidentPortalContent() {
                     </>
                 )}
             </section>
+        </section>
+    )
+
+    const renderProfile = () => (
+        <section className={styles.profileSection}>
             <div className="grid grid-2" style={{ gap: '2rem' }}>
                 <div className={`glass-card ${styles.profileCard}`}>
                     <div className={styles.profileImageContainer}>
@@ -2067,6 +2074,7 @@ function ResidentPortalContent() {
                         <div className="container">
                             {activeTab === 'overview' && renderOverview()}
                             {activeTab === 'profile' && renderProfile()}
+                            {activeTab === 'digitalId' && renderDigitalId()}
                             {activeTab === 'requests' && renderRequests()}
                             {activeTab === 'complaints' && renderComplaints()}
                         </div>
