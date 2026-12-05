@@ -936,6 +936,10 @@
     font-size: 0.7rem;
 }
 
+.digitalIdFrontFooter {
+    justify-content: flex-end;
+}
+
 .digitalIdCardBack {
     border-color: #30365f;
     background: linear-gradient(135deg, #102a50 0%, #30365f 68%, #473149 100%);
@@ -1015,24 +1019,82 @@
     text-transform: uppercase;
 }
 
-.digitalIdBackInfo > strong {
-    color: #fff;
-    font-size: 1.15rem;
-    overflow-wrap: anywhere;
+.digitalIdBackDetails {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 1rem;
 }
 
-.digitalIdBackInfo > p {
-    margin: 0;
-    color: #e3ebf5;
-    font-size: 0.84rem;
-    overflow-wrap: anywhere;
+.digitalIdBackField {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.15rem;
 }
 
-.digitalIdBackInfo .digitalIdBackNotice {
-    margin-top: 0.4rem;
+.digitalIdBackField span {
     color: #c5d5e8;
-    font-size: 0.74rem;
-    line-height: 1.5;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.digitalIdBackField strong {
+    color: #fff;
+    font-size: 0.82rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.digitalIdHotlines {
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.digitalIdHotlines h3 {
+    margin: 0 0 0.4rem;
+    color: #fff;
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.digitalIdHotlineGroups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.digitalIdHotlineGroup {
+    min-width: 0;
+}
+
+.digitalIdHotlineGroup h4 {
+    margin: 0 0 0.25rem;
+    color: #f3c66b;
+    font-size: 0.65rem;
+}
+
+.digitalIdHotlineGroup ul {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.digitalIdHotlineGroup li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.35rem;
+    color: #e3ebf5;
+    font-size: 0.62rem;
+    line-height: 1.25;
+}
+
+.digitalIdHotlineGroup li span:last-child {
+    text-align: right;
 }
 
 .digitalIdCardBack .digitalIdFooter {
@@ -1787,9 +1849,9 @@
 
     .digitalIdBackBody {
         min-height: 0;
-        grid-template-columns: 94px minmax(0, 1fr);
-        gap: 0.65rem;
-        padding: 0.4rem 0;
+        grid-template-columns: 70px minmax(0, 1fr);
+        gap: 0.45rem;
+        padding: 0.25rem 0;
     }
 
     .digitalIdBackHeader {
@@ -1811,37 +1873,70 @@
     }
 
     .digitalIdBackQr {
-        width: 94px;
-        min-height: 94px;
+        width: 68px;
+        min-height: 68px;
         box-sizing: border-box;
         padding: 0.25rem;
     }
 
     .digitalIdBackQr svg {
-        width: 84px;
-        height: 84px;
+        width: 60px;
+        height: 60px;
     }
 
     .digitalIdBackInfo {
-        gap: 0.25rem;
+        gap: 0.15rem;
         text-align: left;
     }
 
     .digitalIdBackInfo > span {
+        font-size: 0.4rem;
+    }
+
+    .digitalIdBackDetails {
+        gap: 0.24rem 0.4rem;
+    }
+
+    .digitalIdBackField {
+        gap: 0.05rem;
+    }
+
+    .digitalIdBackField span {
+        font-size: 0.36rem;
+        letter-spacing: 0.03em;
+    }
+
+    .digitalIdBackField strong {
         font-size: 0.46rem;
+        line-height: 1.1;
     }
 
-    .digitalIdBackInfo > strong {
-        font-size: 0.68rem;
+    .digitalIdHotlines {
+        padding-top: 0.28rem;
     }
 
-    .digitalIdBackInfo > p {
-        font-size: 0.56rem;
+    .digitalIdHotlines h3 {
+        margin-bottom: 0.15rem;
+        font-size: 0.48rem;
     }
 
-    .digitalIdBackInfo .digitalIdBackNotice {
-        margin-top: 0.1rem;
-        font-size: 0.49rem;
+    .digitalIdHotlineGroups {
+        gap: 0.4rem;
+    }
+
+    .digitalIdHotlineGroup h4 {
+        margin-bottom: 0.1rem;
+        font-size: 0.4rem;
+    }
+
+    .digitalIdHotlineGroup ul {
+        gap: 0.08rem;
+    }
+
+    .digitalIdHotlineGroup li {
+        gap: 0.15rem;
+        font-size: 0.37rem;
+        line-height: 1.05;
     }
 
     .emailInfoGroup {

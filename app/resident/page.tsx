@@ -1298,16 +1298,20 @@ function ResidentPortalContent() {
                             </div>
                             <div className={styles.digitalIdDetails}>
                                 <div className={styles.digitalIdField}>
-                                    <span>Full Name</span>
-                                    <strong>{profile?.full_name || 'Name not provided'}</strong>
+                                    <span>Last Name</span>
+                                    <strong>{[profile?.last_name, profile?.suffix].filter(Boolean).join(' ') || 'Not specified'}</strong>
+                                </div>
+                                <div className={styles.digitalIdField}>
+                                    <span>Given Name</span>
+                                    <strong>{profile?.first_name || 'Not specified'}</strong>
+                                </div>
+                                <div className={styles.digitalIdField}>
+                                    <span>Middle Name</span>
+                                    <strong>{profile?.middle_name || 'Not specified'}</strong>
                                 </div>
                                 <div className={styles.digitalIdField}>
                                     <span>Resident ID</span>
                                     <strong>{profile?.resident_id_number || 'Pending issuance'}</strong>
-                                </div>
-                                <div className={styles.digitalIdField}>
-                                    <span>Gender</span>
-                                    <strong>{profile?.gender || 'Not specified'}</strong>
                                 </div>
                                 <div className={styles.digitalIdField}>
                                     <span>Date of Birth</span>
@@ -1325,14 +1329,9 @@ function ResidentPortalContent() {
                                     <span>Address</span>
                                     <strong>{formatDigitalIdAddress(profile?.address)}</strong>
                                 </div>
-                                <div className={styles.digitalIdField}>
-                                    <span>Contact Number</span>
-                                    <strong>{profile?.phone || 'Not specified'}</strong>
-                                </div>
                             </div>
                         </div>
-                        <footer className={styles.digitalIdFooter}>
-                            <span>Olongapo City, Zambales, Philippines</span>
+                        <footer className={`${styles.digitalIdFooter} ${styles.digitalIdFrontFooter}`}>
                             <button type="button" className={styles.digitalIdFlipButton} onClick={() => setShowDigitalIdBack(true)}>
                                 View ID Back
                             </button>
@@ -1344,7 +1343,7 @@ function ResidentPortalContent() {
                             <Image src="/logo.png" alt="" width={48} height={48} />
                             <div>
                                 <span>Barangay Gordon Heights</span>
-                                <strong>Resident ID Verification</strong>
+                                <strong>Resident ID & Emergency Information</strong>
                             </div>
                         </header>
                         <div className={styles.digitalIdBackBody}>
@@ -1359,18 +1358,55 @@ function ResidentPortalContent() {
                                         aria-label="Resident verification QR code"
                                     />
                                 ) : (
-                                    <p>Your verification QR code will appear after your account is verified.</p>
+                                    <p>QR available after verification.</p>
                                 )}
                             </div>
                             <div className={styles.digitalIdBackInfo}>
                                 <span>Scan to verify this resident ID</span>
-                                <strong>{profile?.full_name || 'Barangay Resident'}</strong>
-                                <p>Resident ID: {profile?.resident_id_number || 'Pending issuance'}</p>
-                                <p className={styles.digitalIdBackNotice}>
-                                    This QR code is linked to your resident account. Keep your digital ID secure.
-                                </p>
+                                <div className={styles.digitalIdBackDetails}>
+                                    <div className={styles.digitalIdBackField}>
+                                        <span>Resident ID</span>
+                                        <strong>{profile?.resident_id_number || 'Pending issuance'}</strong>
+                                    </div>
+                                    <div className={styles.digitalIdBackField}>
+                                        <span>Contact No.</span>
+                                        <strong>{profile?.phone || 'Not specified'}</strong>
+                                    </div>
+                                    <div className={styles.digitalIdBackField}>
+                                        <span>Marital Status</span>
+                                        <strong>{profile?.relationship_status || 'Not specified'}</strong>
+                                    </div>
+                                    <div className={styles.digitalIdBackField}>
+                                        <span>Sex</span>
+                                        <strong>{profile?.gender || 'Not specified'}</strong>
+                                    </div>
+                                </div>
                             </div>
                         </div>
+                        <section className={styles.digitalIdHotlines} aria-label="Emergency hotlines">
+                            <h3>Emergency Hotlines</h3>
+                            <div className={styles.digitalIdHotlineGroups}>
+                                <div className={styles.digitalIdHotlineGroup}>
+                                    <h4>Barangay Gordon Heights</h4>
+                                    <ul>
+                                        <li><span>Barangay Hall</span><span>223-5497</span></li>
+                                        <li><span>Brgy. Mobile (Globe)</span><span>0966-463-2688</span></li>
+                                        <li><span>Brgy. Mobile (Smart)</span><span>0920-827-86-18</span></li>
+                                        <li><span>Police Station 5</span><span>222-0402</span></li>
+                                    </ul>
+                                </div>
+                                <div className={styles.digitalIdHotlineGroup}>
+                                    <h4>Olongapo City</h4>
+                                    <ul>
+                                        <li><span>City Rescue</span><span>0998-593-7446 / 0917-306-5966</span></li>
+                                        <li><span>City Police</span><span>223-5731</span></li>
+                                        <li><span>BFP Fire Station</span><span>223-1415</span></li>
+                                        <li><span>Traffic</span><span>611-4818</span></li>
+                                        <li><span>Mayor</span><span>222-2565</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
                         <footer className={styles.digitalIdFooter}>
                             <span>{profile?.is_verified ? 'Verified Resident' : 'Pending Verification'}</span>
                             <button type="button" className={styles.digitalIdFlipButton} onClick={() => setShowDigitalIdBack(false)}>
