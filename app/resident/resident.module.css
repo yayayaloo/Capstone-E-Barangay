@@ -904,6 +904,13 @@
     max-width: 260px;
 }
 
+/* Keep the profile QR available on mobile/PWA, while desktop keeps the QR in the sidebar. */
+@media (min-width: 769px) {
+    .profileQrCard {
+        display: none;
+    }
+}
+
 .profileImageContainer {
     width: 200px;
     height: 200px;
