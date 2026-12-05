@@ -850,6 +850,285 @@
     animation: fadeIn 0.3s ease;
 }
 
+.digitalIdCard {
+    width: min(100%, 980px);
+    margin: 0 auto 2rem;
+    padding: 1.4rem;
+    overflow: hidden;
+    border: 1px solid #d5dfed;
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 88% 18%, rgba(180, 35, 58, 0.08), transparent 22%),
+        linear-gradient(135deg, #fff 0%, #f3f7fc 58%, #fff8f8 100%);
+    box-shadow: 0 16px 38px rgba(8, 35, 75, 0.12);
+}
+
+.digitalIdHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(48, 54, 95, 0.14);
+}
+
+.digitalIdHeader img {
+    flex: 0 0 auto;
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.digitalIdHeader > div {
+    min-width: 0;
+    flex: 1;
+    text-align: center;
+}
+
+.digitalIdHeader p,
+.digitalIdHeader h2,
+.digitalIdHeader span {
+    display: block;
+    margin: 0;
+}
+
+.digitalIdHeader p {
+    color: #64748b;
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
+
+.digitalIdHeader h2 {
+    margin: 0.15rem 0;
+    color: #102a50;
+    font-size: clamp(1rem, 2.4vw, 1.4rem);
+    line-height: 1.2;
+}
+
+.digitalIdHeader > div span {
+    color: #b4233a;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.digitalIdVerified,
+.digitalIdPending {
+    flex: 0 0 auto;
+    padding: 0.4rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.digitalIdVerified {
+    border: 1px solid #a7e0c2;
+    background: #ecfdf3;
+    color: #137547;
+}
+
+.digitalIdPending {
+    border: 1px solid #f4d18c;
+    background: #fff8e6;
+    color: #8a5a00;
+}
+
+.digitalIdBody {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    align-items: center;
+    gap: 1.4rem;
+    padding: 1.25rem 0;
+}
+
+.digitalIdPhoto {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 3px solid #fff;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #30365f, #b4233a);
+    box-shadow: 0 5px 16px rgba(8, 35, 75, 0.18);
+}
+
+.digitalIdPhoto > div {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    color: white;
+    font-size: 4rem;
+    font-weight: 800;
+}
+
+.digitalIdPhoto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.digitalIdDetails {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+}
+
+.digitalIdField {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.digitalIdField span {
+    color: #78869b;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.digitalIdField strong {
+    color: #172b4d;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.digitalIdFooter {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(48, 54, 95, 0.14);
+    color: #64748b;
+    font-size: 0.7rem;
+}
+
+.digitalIdCardBack {
+    border-color: #30365f;
+    background: linear-gradient(135deg, #102a50 0%, #30365f 68%, #473149 100%);
+}
+
+.digitalIdBackHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.digitalIdBackHeader img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    object-fit: contain;
+}
+
+.digitalIdBackHeader div,
+.digitalIdBackInfo {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.digitalIdBackHeader span {
+    color: #d7e3f2;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.digitalIdBackHeader strong {
+    color: #fff;
+    font-size: 1.05rem;
+}
+
+.digitalIdBackBody {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+}
+
+.digitalIdBackQr {
+    display: grid;
+    min-height: 200px;
+    place-items: center;
+    padding: 0.7rem;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.digitalIdBackQr p {
+    max-width: 180px;
+    margin: 0;
+    color: #64748b;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.digitalIdBackInfo {
+    gap: 0.55rem;
+}
+
+.digitalIdBackInfo > span {
+    color: #c5d5e8;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.digitalIdBackInfo > strong {
+    color: #fff;
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
+}
+
+.digitalIdBackInfo > p {
+    margin: 0;
+    color: #e3ebf5;
+    font-size: 0.84rem;
+    overflow-wrap: anywhere;
+}
+
+.digitalIdBackInfo .digitalIdBackNotice {
+    margin-top: 0.4rem;
+    color: #c5d5e8;
+    font-size: 0.74rem;
+    line-height: 1.5;
+}
+
+.digitalIdCardBack .digitalIdFooter {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #d7e3f2;
+}
+
+.digitalIdFlipButton {
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #c5d5e8;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.digitalIdFlipButton:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
 .profileCard {
     display: flex;
     flex-direction: column;
@@ -1547,6 +1826,65 @@
 }
 
 @media (max-width: 640px) {
+    .digitalIdCard {
+        padding: 1rem;
+        border-radius: 16px;
+    }
+
+    .digitalIdHeader {
+        flex-wrap: wrap;
+        gap: 0.6rem;
+    }
+
+    .digitalIdHeader img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .digitalIdHeader > div {
+        text-align: left;
+    }
+
+    .digitalIdVerified,
+    .digitalIdPending {
+        margin-left: auto;
+    }
+
+    .digitalIdBody {
+        grid-template-columns: 105px minmax(0, 1fr);
+        gap: 0.85rem;
+    }
+
+    .digitalIdDetails {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+    }
+
+    .digitalIdField strong {
+        font-size: 0.8rem;
+    }
+
+    .digitalIdFooter {
+        flex-wrap: wrap;
+        font-size: 0.64rem;
+    }
+
+    .digitalIdBackBody {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 1rem;
+    }
+
+    .digitalIdBackQr {
+        width: min(100%, 220px);
+        box-sizing: border-box;
+    }
+
+    .digitalIdBackInfo {
+        width: 100%;
+        text-align: center;
+    }
+
     .emailInfoGroup {
         grid-column: span 1;
     }

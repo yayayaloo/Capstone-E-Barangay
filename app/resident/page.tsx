@@ -39,6 +39,7 @@ function ResidentPortalContent() {
     const { user, profile, signOut, refreshProfile } = useAuth()
     const { showToast, updateToast } = useToast()
     const [activeTab, setActiveTab] = useState('overview')
+    const [showDigitalIdBack, setShowDigitalIdBack] = useState(false)
     const [today, setToday] = useState<Date | null>(null)
     const [copiedId, setCopiedId] = useState(false)
 
@@ -1253,6 +1254,120 @@ function ResidentPortalContent() {
 
     const renderProfile = () => (
         <section className={styles.profileSection}>
+            <section
+                className={`${styles.digitalIdCard} ${showDigitalIdBack ? styles.digitalIdCardBack : ''}`}
+                aria-label={showDigitalIdBack ? 'Back of Digital Resident ID' : 'Front of Digital Resident ID'}
+            >
+                {!showDigitalIdBack ? (
+                    <>
+                        <header className={styles.digitalIdHeader}>
+                            <Image src="/logo.png" alt="Barangay Gordon Heights logo" width={58} height={58} />
+                            <div>
+                                <p>Republic of the Philippines</p>
+                                <h2>Barangay Gordon Heights</h2>
+                                <span>Resident Identification Card</span>
+                            </div>
+                            <span className={profile?.is_verified ? styles.digitalIdVerified : styles.digitalIdPending}>
+                                {profile?.is_verified ? 'Verified Resident' : 'Pending Verification'}
+                            </span>
+                        </header>
+                        <div className={styles.digitalIdBody}>
+                            <div className={styles.digitalIdPhoto}>
+                                <div aria-hidden="true">{profile?.full_name?.trim().charAt(0).toUpperCase() || '?'}</div>
+                                {profile?.profile_picture_url && (
+                                    <img
+                                        src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/resident-profile-pictures/${profile.profile_picture_url}`}
+                                        alt={`${profile.full_name || 'Resident'} profile`}
+                                        onError={(event) => {
+                                            event.currentTarget.style.display = 'none'
+                                        }}
+                                    />
+                                )}
+                            </div>
+                            <div className={styles.digitalIdDetails}>
+                                <div className={styles.digitalIdField}>
+                                    <span>Full Name</span>
+                                    <strong>{profile?.full_name || 'Name not provided'}</strong>
+                                </div>
+                                <div className={styles.digitalIdField}>
+                                    <span>Resident ID</span>
+                                    <strong>{profile?.resident_id_number || 'Pending issuance'}</strong>
+                                </div>
+                                <div className={styles.digitalIdField}>
+                                    <span>Gender</span>
+                                    <strong>{profile?.gender || 'Not specified'}</strong>
+                                </div>
+                                <div className={styles.digitalIdField}>
+                                    <span>Date of Birth</span>
+                                    <strong>
+                                        {profile?.birthdate
+                                            ? new Date(`${profile.birthdate}T00:00:00`).toLocaleDateString('en-US', {
+                                                month: 'long',
+                                                day: 'numeric',
+                                                year: 'numeric',
+                                            })
+                                            : 'Not specified'}
+                                    </strong>
+                                </div>
+                                <div className={styles.digitalIdField}>
+                                    <span>Address</span>
+                                    <strong>{profile?.address || 'Not specified'}</strong>
+                                </div>
+                                <div className={styles.digitalIdField}>
+                                    <span>Contact Number</span>
+                                    <strong>{profile?.phone || 'Not specified'}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <footer className={styles.digitalIdFooter}>
+                            <span>Olongapo City, Philippines</span>
+                            <button type="button" className={styles.digitalIdFlipButton} onClick={() => setShowDigitalIdBack(true)}>
+                                View ID Back
+                            </button>
+                        </footer>
+                    </>
+                ) : (
+                    <>
+                        <header className={styles.digitalIdBackHeader}>
+                            <Image src="/logo.png" alt="" width={48} height={48} />
+                            <div>
+                                <span>Barangay Gordon Heights</span>
+                                <strong>Resident ID Verification</strong>
+                            </div>
+                        </header>
+                        <div className={styles.digitalIdBackBody}>
+                            <div className={styles.digitalIdBackQr}>
+                                {profile?.resident_qr_id ? (
+                                    <QRCodeSVG
+                                        id="resident-digital-id-qr"
+                                        value={profile.resident_qr_id}
+                                        size={176}
+                                        level="H"
+                                        includeMargin
+                                        aria-label="Resident verification QR code"
+                                    />
+                                ) : (
+                                    <p>Your verification QR code will appear after your account is verified.</p>
+                                )}
+                            </div>
+                            <div className={styles.digitalIdBackInfo}>
+                                <span>Scan to verify this resident ID</span>
+                                <strong>{profile?.full_name || 'Barangay Resident'}</strong>
+                                <p>Resident ID: {profile?.resident_id_number || 'Pending issuance'}</p>
+                                <p className={styles.digitalIdBackNotice}>
+                                    This QR code is linked to your resident account. Keep your digital ID secure.
+                                </p>
+                            </div>
+                        </div>
+                        <footer className={styles.digitalIdFooter}>
+                            <span>{profile?.is_verified ? 'Verified Resident' : 'Pending Verification'}</span>
+                            <button type="button" className={styles.digitalIdFlipButton} onClick={() => setShowDigitalIdBack(false)}>
+                                Show ID Front
+                            </button>
+                        </footer>
+                    </>
+                )}
+            </section>
             <div className="grid grid-2" style={{ gap: '2rem' }}>
                 <div className={`glass-card ${styles.profileCard}`}>
                     <div className={styles.profileImageContainer}>
