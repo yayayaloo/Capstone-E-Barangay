@@ -136,8 +136,8 @@ const getFallbackResponse = (message: string, userProfile?: Profile | null, user
 
         if (userProfile?.is_rejected) {
             return tl
-                ? 'Ang iyong nakaraang verification ay **Declined / Rejected** ng Barangay Admin. Upang maayos ito:\n\n1. Pumunta sa iyong **Profile** tab.\n2. I-click ang **"Edit Information & Upload ID"**.\n3. Mag-upload ng bago at malinaw na kopya ng government-issued photo ID (hal. National ID, Driver\'s License, Voter\'s ID).\n4. Mag-upload din ng **malinaw na litrato mo habang hawak ang ID sa tabi ng iyong mukha**.\n5. Maaari ring bisitahin ang Barangay Gordon Heights Hall (Block 12 Long Road) para sa tulong.'
-                : 'Your previous verification was **Declined / Rejected** by Barangay Administrators. To resolve this:\n\n1. Go to your **Profile** tab.\n2. Click **"Edit Information & Upload ID"**.\n3. Upload a new and clear copy of your government-issued ID (e.g., National ID, Driver\'s License, Voter\'s ID).\n4. Upload a **clear photo of yourself holding the ID beside your face**.\n5. You may also visit the Barangay Gordon Heights Hall (Block 12 Long Road) for assistance.'
+                ? 'Ang iyong nakaraang verification ay **Declined** ng Barangay Admin. Upang maayos ito:\n\n1. Pumunta sa iyong **Profile** tab.\n2. I-click ang **"Edit Information & Upload ID"**.\n3. Mag-upload ng bago at malinaw na kopya ng government-issued photo ID (hal. National ID, Driver\'s License, Voter\'s ID).\n4. Mag-upload din ng **malinaw na litrato mo habang hawak ang ID sa tabi ng iyong mukha**.\n5. Maaari ring bisitahin ang Barangay Gordon Heights Hall (Block 12 Long Road) para sa tulong.'
+                : 'Your previous verification was **Declined** by Barangay Administrators. To resolve this:\n\n1. Go to your **Profile** tab.\n2. Click **"Edit Information & Upload ID"**.\n3. Upload a new and clear copy of your government-issued ID (e.g., National ID, Driver\'s License, Voter\'s ID).\n4. Upload a **clear photo of yourself holding the ID beside your face**.\n5. You may also visit the Barangay Gordon Heights Hall (Block 12 Long Road) for assistance.'
         }
 
         return tl

@@ -12,7 +12,7 @@ E-Barangay is an installable Progressive Web App (PWA) designed to streamline lo
 * **Community Board**: View recent announcements and news posted by the barangay administration.
 
 ### Admin Dashboard
-* **Document & Request Management**: Review, approve, print, or reject resident requests.
+* **Document & Request Management**: Review, approve, print, or decline resident requests.
 * **QR Verification Scanner**: Instantly scan and retrieve a document request's status directly from the search bar using a QR scanner.
 * **Announcement Publisher**: Draft and post notices to the resident community board.
 * **Resident Database & Analytics**: View resident counts, age demographics, and sector-based insights.

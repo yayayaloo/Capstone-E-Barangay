@@ -48,6 +48,10 @@ function statusBadge(status: string) {
     return map[status] || 'badge badge-info'
 }
 
+function formatStatusLabel(status: string) {
+    return status === 'rejected' ? 'Declined' : status.charAt(0).toUpperCase() + status.slice(1)
+}
+
 function categoryBadge(cat: string) {
     const map: Record<string, string> = {
         community_event: 'badge badge-info',
@@ -1004,21 +1008,21 @@ function AdminDashboardContent() {
     const rejectResident = (residentId: string) => {
         setConfirmDialog({
             isOpen: true,
-            title: 'Reject Registration',
-            message: 'Are you sure you want to REJECT this resident registration? They will need to re-register or contact the barangay office.',
-            confirmLabel: 'Reject',
+            title: 'Decline Registration',
+            message: 'Are you sure you want to DECLINE this resident registration? They will need to re-register or contact the barangay office.',
+            confirmLabel: 'Decline',
             variant: 'danger',
             onConfirm: async () => {
                 closeConfirmDialog()
                 try {
                     const updatedProfile = await rejectResidentAction(residentId)
                     setResidents(prev => prev.map(r => r.id === residentId ? { ...r, ...updatedProfile } : r))
-                    showToast('Resident registration has been rejected.', 'error')
-                    if (profile?.id) await logAdminAction('REJECT_RESIDENT', `Rejected resident registration ID ${residentId.slice(0, 8)}`, profile.id)
+                    showToast('Resident registration has been declined.', 'error')
+                    if (profile?.id) await logAdminAction('REJECT_RESIDENT', `Declined resident registration ID ${residentId.slice(0, 8)}`, profile.id)
                 } catch (error: any) {
                     fetchDataForTab(activeTab, true)
-                    console.error('Error rejecting resident:', error)
-                    showToast('Failed to reject resident: ' + (error.message || error), 'error')
+                    console.error('Error declining resident:', error)
+                    showToast('Failed to decline resident: ' + (error.message || error), 'error')
                 }
             }
         })
@@ -1044,13 +1048,13 @@ function AdminDashboardContent() {
                 throw error
             }
 
-            showToast('Resident registration has been rejected.', 'error')
+            showToast('Resident registration has been declined.', 'error')
             if (profile?.id) {
-                await logAdminAction('REJECT_RESIDENT', `Rejected resident registration ID ${residentId.slice(0, 8)}`, profile.id);
+                await logAdminAction('REJECT_RESIDENT', `Declined resident registration ID ${residentId.slice(0, 8)}`, profile.id);
             }
         } catch (error: any) {
-            console.error('Error rejecting resident:', error)
-            showToast('Failed to reject resident', 'error')
+            console.error('Error declining resident:', error)
+            showToast('Failed to decline resident', 'error')
         }
     }
 
@@ -1165,7 +1169,7 @@ function AdminDashboardContent() {
                 req.resident_name || 'N/A',
                 cleanDocType(req.document_type) || 'N/A',
                 req.purpose || 'N/A',
-                req.status.charAt(0).toUpperCase() + req.status.slice(1),
+                formatStatusLabel(req.status),
                 new Date(req.created_at).toLocaleDateString()
             ]
             tableRows.push(reqData)
@@ -1932,7 +1936,7 @@ function AdminDashboardContent() {
                                                                 <span className={styles.activityTime}>{fmtDate(req.created_at)}</span>
                                                             </div>
                                                             <span className={statusBadge(req.status)}>
-                                                                {req.status.charAt(0).toUpperCase() + req.status.slice(1)}
+                                                                {formatStatusLabel(req.status)}
                                                             </span>
                                                         </div>
                                                     ))}
@@ -2025,7 +2029,7 @@ function AdminDashboardContent() {
                                         <option value="processing">Processing</option>
                                         <option value="ready">Ready</option>
                                         <option value="completed">Completed</option>
-                                        <option value="rejected">Rejected</option>
+                                        <option value="rejected">Declined</option>
                                     </select>
                                     <span className={styles.searchCount}>{filteredRequests.length} result{filteredRequests.length !== 1 ? 's' : ''}</span>
                                 </div>
@@ -2113,7 +2117,7 @@ function AdminDashboardContent() {
                                                         </td>
                                                         <td style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>{req.purpose}</td>
                                                         <td>{fmtDate(req.created_at)}</td>
-                                                        <td><span className={statusBadge(req.status)}>{req.status.charAt(0).toUpperCase() + req.status.slice(1)}</span></td>
+                                                        <td><span className={statusBadge(req.status)}>{formatStatusLabel(req.status)}</span></td>
                                                         <td>
                                                             <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                                                                 {req.status === 'pending' && (
@@ -2154,7 +2158,14 @@ function AdminDashboardContent() {
                                                                     Details
                                                                 </button>
                                                                 {(req.status === 'pending' || req.status === 'processing') && (
-                                                                    <button type="button" className="btn btn-outline" style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }} onClick={() => setNoteModal({ id: req.id, status: 'rejected' })}>Reject</button>
+                                                                    <button
+                                                                        type="button"
+                                                                        className="btn btn-outline"
+                                                                        style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }}
+                                                                        onClick={() => setNoteModal({ id: req.id, status: 'rejected' })}
+                                                                    >
+                                                                        Decline
+                                                                    </button>
                                                                 )}
                                                             </div>
                                                         </td>
@@ -2243,7 +2254,7 @@ function AdminDashboardContent() {
                                                                                 </div>
                                                                             ) : res.is_rejected ? (
                                                                                 <div style={{ display: 'inline-block', padding: '0.2rem 0.55rem', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 700, background: 'rgba(239,68,68,0.15)', color: '#ef4444', border: '1px solid rgba(239,68,68,0.3)' }}>
-                                                                                    REJECTED
+                                                                                    DECLINED
                                                                                 </div>
                                                                             ) : (
                                                                                 <button
@@ -2337,7 +2348,7 @@ function AdminDashboardContent() {
                                                 <div>
                                                     <span style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)' }}>Current Status</span>
                                                     <span className={statusBadge(req.status)} style={{ display: 'inline-block', marginTop: '0.2rem' }}>
-                                                        {req.status.charAt(0).toUpperCase() + req.status.slice(1)}
+                                                        {formatStatusLabel(req.status)}
                                                     </span>
                                                 </div>
                                             </div>
@@ -2390,7 +2401,7 @@ function AdminDashboardContent() {
                                                 </button>
                                             )}
                                             {(req.status === 'pending' || req.status === 'processing') && (
-                                                <button type="button" className="btn btn-outline" onClick={() => { setNoteModal({ id: req.id, status: 'rejected' }); setSelectedRequest(null); }}>Reject Request</button>
+                                                <button type="button" className="btn btn-outline" onClick={() => { setNoteModal({ id: req.id, status: 'rejected' }); setSelectedRequest(null); }}>Decline Request</button>
                                             )}
                                             <button type="button" className="btn btn-outline" style={{ borderColor: 'var(--border-color)' }} onClick={() => setSelectedRequest(null)}>Close</button>
                                         </div>
@@ -2497,7 +2508,7 @@ function AdminDashboardContent() {
                                                     ID: {res.resident_id_number || res.id?.slice(0, 12).toUpperCase()}
                                                 </p>
                                                 <span className={res.is_verified ? 'badge badge-success' : res.is_rejected ? 'badge badge-error' : 'badge badge-warning'} style={{ fontSize: '0.75rem' }}>
-                                                    {res.is_verified ? 'Verified Resident' : res.is_rejected ? 'Registration Rejected' : 'Pending Verification'}
+                                                    {res.is_verified ? 'Verified Resident' : res.is_rejected ? 'Registration Declined' : 'Pending Verification'}
                                                 </span>
                                             </div>
                                         </div>
@@ -2625,7 +2636,7 @@ function AdminDashboardContent() {
                                             </div>
                                             <div style={{ textAlign: 'center' }}>
                                                 <div style={{ fontSize: '1.25rem', fontWeight: 700, color: res.is_verified ? 'var(--success-500)' : res.is_rejected ? '#ef4444' : 'var(--warning-500)' }}>
-                                                    {res.is_verified ? 'Verified' : res.is_rejected ? 'Rejected' : 'Awaiting Review'}
+                                                    {res.is_verified ? 'Verified' : res.is_rejected ? 'Declined' : 'Awaiting Review'}
                                                 </div>
                                                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>Status</div>
                                             </div>
@@ -2643,7 +2654,7 @@ function AdminDashboardContent() {
                                                                 <p style={{ margin: '0.15rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>{fmtDate(req.created_at)}</p>
                                                             </div>
                                                             <span className={statusBadge(req.status)} style={{ fontSize: '0.7rem' }}>
-                                                                {req.status.charAt(0).toUpperCase() + req.status.slice(1)}
+                                                                {formatStatusLabel(req.status)}
                                                             </span>
                                                         </div>
                                                     ))}
@@ -2667,7 +2678,7 @@ function AdminDashboardContent() {
                                                         style={{ flex: 1, minWidth: '140px', borderColor: '#ef4444', color: '#ef4444' }}
                                                         onClick={async () => { await rejectResident(res.id); setSelectedResident(null); fetchDataForTab('residents'); }}
                                                     >
-                                                        Reject Registration
+                                                        Decline Registration
                                                     </button>
                                                 </>
                                             )}
@@ -2976,8 +2987,8 @@ function AdminDashboardContent() {
                                                     </div>
                                                     <div className={`glass-card ${styles.statCard}`}>
                                                         <div className={styles.statValue}>{rejectedCount}</div>
-                                                        <div className={styles.statLabel}>Rejected</div>
-                                                        <div className={styles.statTrend}>{requests.length > 0 ? Math.round(rejectedCount / requests.length * 100) : 0}% rejection rate</div>
+                                                        <div className={styles.statLabel}>Declined</div>
+                                                        <div className={styles.statTrend}>{requests.length > 0 ? Math.round(rejectedCount / requests.length * 100) : 0}% decline rate</div>
                                                     </div>
                                                 </div>
 
@@ -3008,7 +3019,7 @@ function AdminDashboardContent() {
                                                             return (
                                                                 <div key={status} className={styles.analyticsRow}>
                                                                     <span className={statusBadge(status)} style={{ minWidth: '90px', textAlign: 'center' }}>
-                                                                        {status.charAt(0).toUpperCase() + status.slice(1)}
+                                                                        {formatStatusLabel(status)}
                                                                     </span>
                                                                     <div className={styles.progressBar}>
                                                                         <div className={styles.progressFill} style={{ width: `${pct}%` }} />
@@ -3284,7 +3295,7 @@ function AdminDashboardContent() {
             {noteModal && (
                 <div style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.6)', padding: '1rem' }} onClick={() => setNoteModal(null)}>
                     <div className="glass-card" style={{ maxWidth: '400px', width: '100%', padding: '2rem', background: 'var(--bg-secondary, #1a1a2e)' }} onClick={e => e.stopPropagation()}>
-                        <h3 style={{ marginBottom: '1rem' }}>Reason for {noteModal.status === 'rejected' ? 'Rejection' : 'Update'}</h3>
+                        <h3 style={{ marginBottom: '1rem' }}>Reason for {noteModal.status === 'rejected' ? 'Decline' : 'Update'}</h3>
                         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>Please provide a reason or note for the resident.</p>
 
                         <textarea
@@ -3297,7 +3308,7 @@ function AdminDashboardContent() {
 
                         <div style={{ display: 'flex', gap: '1rem' }}>
                             <button type="button" className="btn btn-outline" style={{ flex: 1 }} onClick={() => setNoteModal(null)}>Cancel</button>
-                            <button type="button" className="btn btn-primary" style={{ flex: 1 }} onClick={() => updateStatus(noteModal.id, noteModal.status, adminNote)}>Confirm Rejection</button>
+                            <button type="button" className="btn btn-primary" style={{ flex: 1 }} onClick={() => updateStatus(noteModal.id, noteModal.status, adminNote)}>Confirm Decline</button>
                         </div>
                     </div>
                 </div>

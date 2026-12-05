@@ -116,7 +116,7 @@ export default function WeeklyPerformanceChart() {
                 const reasons: string[] = []
                 if (curr.completed < prev.completed) reasons.push('fewer completions')
                 if (curr.pending < prev.pending) reasons.push('reduced incoming requests')
-                if (curr.rejected > prev.rejected) reasons.push('increased rejection rate')
+                if (curr.rejected > prev.rejected) reasons.push('more declined requests')
 
                 result.push({
                     type: 'decrease',
@@ -257,7 +257,7 @@ export default function WeeklyPerformanceChart() {
                         onClick={() => setActiveMetric(metric)}
                     >
                         <span className={styles.metricDot} style={{ background: getMetricColor(metric).main }}></span>
-                        {metric.charAt(0).toUpperCase() + metric.slice(1)}
+                        {metric === 'rejected' ? 'Declined' : metric.charAt(0).toUpperCase() + metric.slice(1)}
                     </button>
                 ))}
             </div>
@@ -484,7 +484,7 @@ export default function WeeklyPerformanceChart() {
                         <span>Processing</span>
                         <strong>{weeklyData[hoveredBar].processing}</strong>
                         <span className={styles.tooltipDot} style={{ background: '#ef4444' }}></span>
-                        <span>Rejected</span>
+                        <span>Declined</span>
                         <strong>{weeklyData[hoveredBar].rejected}</strong>
                     </div>
                 </div>

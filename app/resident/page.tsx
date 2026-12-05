@@ -941,7 +941,7 @@ function ResidentPortalContent() {
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
                                     <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#30365f' }}>Account Verification Required</h3>
                                     {profile?.is_rejected ? (
-                                        <span className={styles.statusBadgeRejected}>Rejected</span>
+                                        <span className={styles.statusBadgeRejected}>Declined</span>
                                     ) : (
                                         <span className={styles.statusBadgeNotVerified}>Not Verified</span>
                                     )}
@@ -1295,7 +1295,7 @@ function ResidentPortalContent() {
                         </div>
                     ) : profile?.is_rejected ? (
                         <div className={styles.profileStatusBannerRejected}>
-                            <X size={16} /> Registration Rejected
+                            <X size={16} /> Registration Declined
                         </div>
                     ) : (
                         <div className={styles.profileStatusBannerUnverified}>
@@ -1358,7 +1358,7 @@ function ResidentPortalContent() {
                                 {profile?.is_verified ? (
                                     <><ShieldCheck size={15} /> Verified</>
                                 ) : profile?.is_rejected ? (
-                                    <><X size={15} /> Rejected</>
+                                    <><X size={15} /> Declined</>
                                 ) : (
                                     <><ShieldAlert size={15} /> Not Verified</>
                                 )}
@@ -1380,7 +1380,7 @@ function ResidentPortalContent() {
                                     </span>
                                 ) : profile?.is_rejected ? (
                                     <span className={styles.statusBadgeRejected}>
-                                        <X size={14} /> Rejected
+                                        <X size={14} /> Declined
                                     </span>
                                 ) : (
                                     <span className={styles.statusBadgeNotVerified}>
@@ -1622,7 +1622,7 @@ function ResidentPortalContent() {
             processing: 'Processing',
             ready: 'Ready for Pickup',
             completed: 'Completed',
-            rejected: 'Rejected',
+            rejected: 'Declined',
         }
         return labelMap[status] || status
     }

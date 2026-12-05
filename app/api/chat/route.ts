@@ -104,7 +104,7 @@ Ipaliwanag nang malinaw ang umiiral na 3-step verification system ng portal:
    - Kapag na-aprubahan (Approved), magiging "Verified" ang iyong status at maaari ka nang mag-request ng mga dokumento online at mag-file ng reklamo.
    - Hindi pa available ang Digital ID habang hinihintay ang pag-apruba ng beneficiary; huwag ipangakong makikita ito sa Profile.
    - Pwede ka nang mag-request ng mga dokumento online at mag-file ng reklamo.
-   - Kung na-decline (Rejected), makikita ito sa dashboard; maaari kang mag-upload ng bagong valid ID sa Profile o pumunta sa Barangay Gordon Heights Hall (Block 12 Long Road).
+   - Kung na-decline, makikita ito sa dashboard; maaari kang mag-upload ng bagong valid ID sa Profile o pumunta sa Barangay Gordon Heights Hall (Block 12 Long Road).
 
 PARA MAG-REQUEST NG DOKUMENTO:
 1. Mag-login sa iyong account
@@ -203,7 +203,7 @@ export async function POST(request: NextRequest) {
         if (userContext) {
             contextPrompt += `\n\n=== CURRENT USER INFO ===`
             contextPrompt += `\n- Pangalan: ${userContext.name || 'Residente'}`
-            contextPrompt += `\n- Verification Status: ${userContext.isVerified ? 'Verified Resident na (May Resident ID at QR Pass)' : userContext.isRejected ? 'Declined / Rejected (Kailangang mag-upload muli ng valid ID o bumisita sa Brgy Hall)' : 'Not Verified (Pending review o kailangan pang mag-upload ng valid ID)'}`
+            contextPrompt += `\n- Verification Status: ${userContext.isVerified ? 'Verified Resident na (May Resident ID at QR Pass)' : userContext.isRejected ? 'Declined (Kailangang mag-upload muli ng valid ID o bumisita sa Brgy Hall)' : 'Not Verified (Pending review o kailangan pang mag-upload ng valid ID)'}`
             contextPrompt += `\n- May Na-upload na ID: ${userContext.hasIdUploaded ? 'Oo (may naka-upload nang ID document)' : 'Wala pa (kailangang mag-upload ng valid ID)'}`
             contextPrompt += `\n- May Na-upload na Selfie hawak ang ID: ${userContext.hasSelfieUploaded ? 'Oo (may naka-upload nang photo holding ID)' : 'Wala pa (kailangang mag-upload ng photo holding ID)'}`
             if (userContext.pendingRequests?.length > 0) {
