@@ -35,6 +35,18 @@ function cleanDocType(type: string | undefined | null) {
     return trimmed
 }
 
+function formatDigitalIdAddress(address: string | null | undefined) {
+    const locationParts = ['Olongapo City', 'Zambales', 'Philippines']
+    const addressParts = (address || '')
+        .split(',')
+        .map(part => part.trim())
+        .filter(part => part && !locationParts.some(location => part.toLowerCase() === location.toLowerCase()))
+
+    return addressParts.length
+        ? [...addressParts, ...locationParts].join(', ')
+        : 'Not specified'
+}
+
 function ResidentPortalContent() {
     const { user, profile, signOut, refreshProfile } = useAuth()
     const { showToast, updateToast } = useToast()
@@ -1311,7 +1323,7 @@ function ResidentPortalContent() {
                                 </div>
                                 <div className={styles.digitalIdField}>
                                     <span>Address</span>
-                                    <strong>{profile?.address || 'Not specified'}</strong>
+                                    <strong>{formatDigitalIdAddress(profile?.address)}</strong>
                                 </div>
                                 <div className={styles.digitalIdField}>
                                     <span>Contact Number</span>
@@ -1320,7 +1332,7 @@ function ResidentPortalContent() {
                             </div>
                         </div>
                         <footer className={styles.digitalIdFooter}>
-                            <span>Olongapo City, Philippines</span>
+                            <span>Olongapo City, Zambales, Philippines</span>
                             <button type="button" className={styles.digitalIdFlipButton} onClick={() => setShowDigitalIdBack(true)}>
                                 View ID Back
                             </button>
@@ -1417,42 +1429,6 @@ function ResidentPortalContent() {
                     <p style={{ color: 'var(--text-muted)', fontFamily: 'monospace', marginBottom: '1.25rem', fontSize: '0.85rem' }}>
                         RESIDENT PASS | {profile?.resident_id_number || 'Pending Official ID'}
                     </p>
-
-                    <section className={styles.profileQrCard} aria-label="Resident digital ID QR code">
-                        <div>
-                            <h3>My Digital ID QR</h3>
-                            <p>Show this code to verify your resident account.</p>
-                        </div>
-                        {profile?.resident_qr_id ? (
-                            <>
-                                <div className={styles.residentQrFrame}>
-                                    <QRCodeSVG
-                                        id="resident-profile-tab-qr"
-                                        value={profile.resident_qr_id}
-                                        size={180}
-                                        level="H"
-                                        includeMargin
-                                        aria-label="Resident Digital ID QR code"
-                                    />
-                                </div>
-                                {profile.resident_id_number && (
-                                    <p className={styles.profileQrId}>Resident ID: {profile.resident_id_number}</p>
-                                )}
-                                <button
-                                    type="button"
-                                    className={styles.qrDownloadButton}
-                                    onClick={() => downloadQRCode('resident-profile-tab-qr', 'resident-qr', 'Resident Digital ID')}
-                                >
-                                    <Download size={15} aria-hidden="true" />
-                                    Download QR
-                                </button>
-                            </>
-                        ) : (
-                            <p className={styles.profileQrPending}>
-                                Your QR code will appear after your account is verified.
-                            </p>
-                        )}
-                    </section>
 
                     <div style={{ width: '100%', borderTop: '1px solid var(--border-color)', paddingTop: '1.25rem' }}>
                         {/* User ID / Account ID with Copy Button */}
@@ -2019,32 +1995,6 @@ function ResidentPortalContent() {
                             </button>
                         ))}
                     </nav>
-
-                    <section className={styles.residentQrPanel} aria-label="Resident digital ID QR code">
-                        <h2>Resident QR Code</h2>
-                        {profile.resident_qr_id ? (
-                            <>
-                                <div className={styles.residentQrFrame}>
-                                    <QRCodeSVG id="resident-profile-qr" value={profile.resident_qr_id} size={144} level="H" includeMargin />
-                                </div>
-                                <p>
-                                    {profile.resident_id_number
-                                        ? `Resident ID: ${profile.resident_id_number}`
-                                        : 'Your digital resident pass'}
-                                </p>
-                                <button
-                                    type="button"
-                                    className={styles.qrDownloadButton}
-                                    onClick={() => downloadQRCode('resident-profile-qr', 'resident-qr', 'Resident Digital ID')}
-                                >
-                                    <Download size={15} aria-hidden="true" />
-                                    Download QR
-                                </button>
-                            </>
-                        ) : (
-                            <p className={styles.residentQrPending}>Your QR code will appear after your account is verified.</p>
-                        )}
-                    </section>
 
                     <div className={styles.residentSidebarFooter}>
                         <button type="button" className={styles.residentSignOut} onClick={signOut} aria-label="Sign out" title="Sign out">

@@ -202,76 +202,6 @@
     display: inline-block;
 }
 
-.residentQrPanel {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.6rem;
-    max-height: 360px;
-    margin-top: 0.85rem;
-    padding: 0.85rem 0.65rem;
-    overflow: hidden;
-    border: 1px solid rgba(59, 130, 246, 0.14);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.78);
-    box-shadow: 0 6px 20px rgba(8, 35, 75, 0.06);
-    opacity: 1;
-    transition: max-height 0.24s ease, opacity 0.16s ease, margin 0.24s ease, padding 0.24s ease;
-}
-
-.residentQrPanel h2 {
-    margin: 0;
-    color: #102a50;
-    font-size: 0.82rem;
-    text-align: center;
-}
-
-.residentQrPanel p {
-    margin: 0;
-    color: #667892;
-    font-size: 0.68rem;
-    line-height: 1.4;
-    text-align: center;
-}
-
-.residentQrFrame {
-    display: grid;
-    place-items: center;
-    padding: 0.6rem;
-    border: 1px solid #dce8f7;
-    border-radius: 14px;
-    background: linear-gradient(145deg, #f5f9ff, #ffffff);
-    box-shadow: 0 4px 14px rgba(8, 35, 75, 0.09);
-}
-
-.residentQrPending {
-    padding: 0.75rem 0.35rem;
-}
-
-.qrDownloadButton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    width: 100%;
-    min-height: 38px;
-    padding: 0.5rem 0.75rem;
-    border: 0;
-    border-radius: 9999px;
-    background: linear-gradient(135deg, #b4233a, #30365f);
-    color: #ffffff;
-    cursor: pointer;
-    font: inherit;
-    font-size: 0.78rem;
-    font-weight: 700;
-    transition: filter 0.18s ease, transform 0.18s ease;
-}
-
-.qrDownloadButton:hover {
-    filter: brightness(1.08);
-    transform: translateY(-1px);
-}
-
 .residentSidebarFooter {
     margin-top: auto;
     padding-top: 0.9rem;
@@ -340,16 +270,6 @@
     background: #b4233a;
     content: "";
     transform: translateY(-50%);
-}
-
-.residentSidebar:not(:hover):not(:focus-within) .residentQrPanel {
-    max-height: 0;
-    margin: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    border-width: 0;
-    opacity: 0;
-    pointer-events: none;
 }
 
 .residentSidebar:not(:hover):not(:focus-within) .residentSidebarFooter {
@@ -856,10 +776,12 @@
     padding: 1.4rem;
     overflow: hidden;
     border: 1px solid #d5dfed;
+    border-top: 4px solid #b4233a;
     border-radius: 20px;
     background:
-        radial-gradient(circle at 88% 18%, rgba(180, 35, 58, 0.08), transparent 22%),
-        linear-gradient(135deg, #fff 0%, #f3f7fc 58%, #fff8f8 100%);
+        radial-gradient(circle at 8% 12%, rgba(245, 158, 11, 0.14), transparent 24%),
+        radial-gradient(circle at 90% 82%, rgba(180, 35, 58, 0.12), transparent 28%),
+        linear-gradient(135deg, #fffdfa 0%, #eff6ff 48%, #fff1f2 100%);
     box-shadow: 0 16px 38px rgba(8, 35, 75, 0.12);
 }
 
@@ -875,6 +797,10 @@
     flex: 0 0 auto;
     width: 58px;
     height: 58px;
+    padding: 0.2rem;
+    border: 1px solid rgba(48, 54, 95, 0.12);
+    border-radius: 50%;
+    background: #fff;
     object-fit: contain;
 }
 
@@ -950,8 +876,8 @@
     overflow: hidden;
     border: 3px solid #fff;
     border-radius: 12px;
-    background: linear-gradient(135deg, #30365f, #b4233a);
-    box-shadow: 0 5px 16px rgba(8, 35, 75, 0.18);
+    background: linear-gradient(145deg, #f3b53f, #b4233a 52%, #30365f);
+    box-shadow: 0 5px 16px rgba(8, 35, 75, 0.2), 0 0 0 1px rgba(180, 35, 58, 0.18);
 }
 
 .digitalIdPhoto > div {
@@ -1135,59 +1061,6 @@
     align-items: center;
     padding: 3rem 2rem;
     position: relative;
-}
-
-.profileQrCard {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    align-self: stretch;
-    gap: 0.75rem;
-    width: 100%;
-    margin: 0.25rem 0 1.25rem;
-    padding: 1.1rem;
-    box-sizing: border-box;
-    border: 1px solid rgba(59, 130, 246, 0.16);
-    border-radius: 16px;
-    background: linear-gradient(145deg, #f3f8ff, #ffffff 70%, #fff8f8);
-}
-
-.profileQrCard > div:first-child {
-    align-self: stretch;
-    text-align: center;
-}
-
-.profileQrCard h3 {
-    margin: 0 0 0.25rem;
-    color: #102a50;
-    font-size: 0.95rem;
-}
-
-.profileQrCard p {
-    margin: 0;
-    color: #667892;
-    font-size: 0.78rem;
-    line-height: 1.45;
-    text-align: center;
-}
-
-.profileQrCard .residentQrFrame {
-    padding: 0.45rem;
-}
-
-.profileQrId {
-    font-weight: 600;
-}
-
-.profileQrPending {
-    max-width: 260px;
-}
-
-/* Keep the profile QR available on mobile/PWA, while desktop keeps the QR in the sidebar. */
-@media (min-width: 769px) {
-    .profileQrCard {
-        display: none;
-    }
 }
 
 .profileImageContainer {
@@ -1827,62 +1700,148 @@
 
 @media (max-width: 640px) {
     .digitalIdCard {
-        padding: 1rem;
-        border-radius: 16px;
+        box-sizing: border-box;
+        display: flex;
+        aspect-ratio: 1.586 / 1;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem;
+        border-radius: 12px;
     }
 
     .digitalIdHeader {
-        flex-wrap: wrap;
-        gap: 0.6rem;
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr) auto;
+        gap: 0.4rem;
+        padding-bottom: 0.35rem;
     }
 
     .digitalIdHeader img {
-        width: 46px;
-        height: 46px;
+        width: 30px;
+        height: 30px;
     }
 
     .digitalIdHeader > div {
-        text-align: left;
+        text-align: center;
+    }
+
+    .digitalIdHeader p {
+        font-size: 0.43rem;
+        letter-spacing: 0.06em;
+    }
+
+    .digitalIdHeader h2 {
+        margin: 0.08rem 0;
+        font-size: 0.78rem;
+    }
+
+    .digitalIdHeader > div span {
+        font-size: 0.48rem;
+        letter-spacing: 0.04em;
     }
 
     .digitalIdVerified,
     .digitalIdPending {
-        margin-left: auto;
+        max-width: 66px;
+        padding: 0.22rem 0.32rem;
+        font-size: 0.45rem;
     }
 
     .digitalIdBody {
-        grid-template-columns: 105px minmax(0, 1fr);
-        gap: 0.85rem;
+        min-height: 0;
+        grid-template-columns: 62px minmax(0, 1fr);
+        gap: 0.45rem;
+        padding: 0.4rem 0;
     }
 
     .digitalIdDetails {
-        grid-template-columns: 1fr;
-        gap: 0.65rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.38rem 0.5rem;
+    }
+
+    .digitalIdField {
+        gap: 0.08rem;
+    }
+
+    .digitalIdField span {
+        font-size: 0.43rem;
+        letter-spacing: 0.06em;
     }
 
     .digitalIdField strong {
-        font-size: 0.8rem;
+        font-size: 0.6rem;
+        line-height: 1.2;
     }
 
     .digitalIdFooter {
-        flex-wrap: wrap;
-        font-size: 0.64rem;
+        align-items: center;
+        padding-top: 0.3rem;
+        font-size: 0.48rem;
+    }
+
+    .digitalIdFlipButton {
+        padding: 0.2rem 0.42rem;
+        font-size: 0.5rem;
+        white-space: nowrap;
     }
 
     .digitalIdBackBody {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: 1rem;
+        min-height: 0;
+        grid-template-columns: 94px minmax(0, 1fr);
+        gap: 0.65rem;
+        padding: 0.4rem 0;
+    }
+
+    .digitalIdBackHeader {
+        gap: 0.45rem;
+        padding-bottom: 0.35rem;
+    }
+
+    .digitalIdBackHeader img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .digitalIdBackHeader span {
+        font-size: 0.45rem;
+    }
+
+    .digitalIdBackHeader strong {
+        font-size: 0.68rem;
     }
 
     .digitalIdBackQr {
-        width: min(100%, 220px);
+        width: 94px;
+        min-height: 94px;
         box-sizing: border-box;
+        padding: 0.25rem;
+    }
+
+    .digitalIdBackQr svg {
+        width: 84px;
+        height: 84px;
     }
 
     .digitalIdBackInfo {
-        width: 100%;
-        text-align: center;
+        gap: 0.25rem;
+        text-align: left;
+    }
+
+    .digitalIdBackInfo > span {
+        font-size: 0.46rem;
+    }
+
+    .digitalIdBackInfo > strong {
+        font-size: 0.68rem;
+    }
+
+    .digitalIdBackInfo > p {
+        font-size: 0.56rem;
+    }
+
+    .digitalIdBackInfo .digitalIdBackNotice {
+        margin-top: 0.1rem;
+        font-size: 0.49rem;
     }
 
     .emailInfoGroup {
