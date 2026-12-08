@@ -21,10 +21,11 @@ import { supabase } from '@/lib/supabase'
 import { ServiceRequest, Announcement, Profile, Complaint, ComplaintType, ComplaintComment } from '@/lib/types'
 import { QRCodeSVG } from 'qrcode.react'
 import { 
-    FileCheck, FileBadge, IdCard, Store, Home, Briefcase, HeartHandshake, MessageSquare, Send, FileText, X, CalendarDays,
+    FileCheck, FileBadge, Store, Home, Briefcase, HeartHandshake, MessageSquare, Send, FileText, X, CalendarDays,
     ClipboardList, Bot, ShieldCheck, ShieldAlert, CheckCircle, Clock, Copy, ArrowRight, UserCheck, Upload, Download, LogOut, AlertCircle, Check, Paperclip 
 } from 'lucide-react'
 import styles from './resident.module.css'
+import ResidentPrivacyPanel from '@/components/ResidentPrivacyPanel'
 import { saveOfflineSubmission, getOfflineSubmissions, deleteOfflineSubmission, OfflineSubmission } from '@/lib/offlineQueue'
 import { submitDocumentRequest } from '@/app/actions/requestActions'
 
@@ -35,23 +36,10 @@ function cleanDocType(type: string | undefined | null) {
     return trimmed
 }
 
-function formatDigitalIdAddress(address: string | null | undefined) {
-    const locationParts = ['Olongapo City', 'Zambales', 'Philippines']
-    const addressParts = (address || '')
-        .split(',')
-        .map(part => part.trim())
-        .filter(part => part && !locationParts.some(location => part.toLowerCase() === location.toLowerCase()))
-
-    return addressParts.length
-        ? [...addressParts, ...locationParts].join(', ')
-        : 'Not specified'
-}
-
 function ResidentPortalContent() {
     const { user, profile, signOut, refreshProfile } = useAuth()
     const { showToast, updateToast } = useToast()
     const [activeTab, setActiveTab] = useState('overview')
-    const [showDigitalIdBack, setShowDigitalIdBack] = useState(false)
     const [today, setToday] = useState<Date | null>(null)
     const [copiedId, setCopiedId] = useState(false)
 
@@ -95,7 +83,7 @@ function ResidentPortalContent() {
         { id: 'requests', label: 'My Requests', icon: <FileText size={19} /> },
         { id: 'complaints', label: 'My Complaints', icon: <MessageSquare size={19} /> },
         { id: 'profile', label: 'My Profile', icon: <UserCheck size={19} /> },
-        { id: 'digitalId', label: 'Digital ID', icon: <IdCard size={19} /> },
+        { id: 'privacy', label: 'Data Privacy', icon: <ShieldCheck size={19} /> },
     ]
 
     const downloadQRCode = (svgId: string, fileName: string, title: string) => {
@@ -106,7 +94,11 @@ function ResidentPortalContent() {
         }
 
         const serializer = new XMLSerializer()
-        const qrMarkup = Array.from(svg.childNodes)
+        const coloredQr = svg.cloneNode(true) as SVGSVGElement
+        coloredQr.querySelectorAll('path[fill="#000000"]').forEach(path => {
+            path.setAttribute('fill', 'url(#brand-accent)')
+        })
+        const qrMarkup = Array.from(coloredQr.childNodes)
             .map(node => serializer.serializeToString(node))
             .join('')
         const viewBox = svg.getAttribute('viewBox') || '0 0 144 144'
@@ -131,7 +123,7 @@ function ResidentPortalContent() {
             <text x="500" y="286" text-anchor="middle" fill="#65758b" font-family="Arial, sans-serif" font-size="17">Scan to verify securely</text>
             <rect x="220" y="320" width="560" height="560" rx="30" fill="#f8fbff" stroke="#dbe7f6" stroke-width="2"/>
             <svg x="280" y="380" width="440" height="440" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges">${qrMarkup}</svg>
-            <text x="500" y="910" text-anchor="middle" fill="#8090a5" font-family="Arial, sans-serif" font-size="16">Barangay Gordon Heights • Official Digital Pass</text>
+            <text x="500" y="910" text-anchor="middle" fill="#8090a5" font-family="Arial, sans-serif" font-size="16">Barangay Gordon Heights • Document Verification QR</text>
         </svg>`
         const downloadUrl = URL.createObjectURL(new Blob([imageMarkup], {
             type: 'image/svg+xml;charset=utf-8'
@@ -951,7 +943,7 @@ function ResidentPortalContent() {
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
                                     <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: '#30365f' }}>Account Verification Required</h3>
                                     {profile?.is_rejected ? (
-                                        <span className={styles.statusBadgeRejected}>Rejected</span>
+                                        <span className={styles.statusBadgeRejected}>Declined</span>
                                     ) : (
                                         <span className={styles.statusBadgeNotVerified}>Not Verified</span>
                                     )}
@@ -1040,7 +1032,7 @@ function ResidentPortalContent() {
                             <div className={styles.stepNumberBadge}>3</div>
                             <div className={styles.stepContent}>
                                 <h4>Barangay Admin Approval</h4>
-                                <p>Administrators will review your credentials and issue your official <strong>Resident ID Number</strong> and Verified Digital QR Pass.</p>
+                                <p>Administrators will review your credentials. Once your account is approved, you can request documents and file complaints through the portal.</p>
                                 <div className={styles.stepFooter}>
                                     <span className={profile?.is_rejected ? styles.pillPending : styles.pillInfo}>
                                         {profile?.is_rejected ? (
@@ -1265,163 +1257,6 @@ function ResidentPortalContent() {
         </div>
     )
 
-    const renderDigitalId = () => (
-        <section className={`${styles.profileSection} ${styles.digitalIdPage}`}>
-            <section
-                className={`${styles.digitalIdCard} ${showDigitalIdBack ? styles.digitalIdCardBack : ''}`}
-                aria-label={showDigitalIdBack ? 'Back of Digital Resident ID' : 'Front of Digital Resident ID'}
-            >
-                {!showDigitalIdBack ? (
-                    <>
-                        <header className={styles.digitalIdHeader}>
-                            <Image src="/logo.png" alt="Barangay Gordon Heights logo" width={58} height={58} />
-                            <div>
-                                <p>Republic of the Philippines</p>
-                                <h2>Barangay Gordon Heights</h2>
-                                <span>Resident Identification Card</span>
-                            </div>
-                            <span className={styles.digitalIdHeaderSpacer} aria-hidden="true" />
-                        </header>
-                        <div className={styles.digitalIdBody}>
-                            <div className={styles.digitalIdPhoto}>
-                                <div aria-hidden="true">{profile?.full_name?.trim().charAt(0).toUpperCase() || '?'}</div>
-                                {profile?.profile_picture_url && (
-                                    <img
-                                        src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/resident-profile-pictures/${profile.profile_picture_url}`}
-                                        alt={`${profile.full_name || 'Resident'} profile`}
-                                        onError={(event) => {
-                                            event.currentTarget.style.display = 'none'
-                                        }}
-                                    />
-                                )}
-                            </div>
-                            <div className={styles.digitalIdDetails}>
-                                <div className={styles.digitalIdColumn}>
-                                    <div className={styles.digitalIdField}>
-                                        <span>Last Name</span>
-                                        <strong>{[profile?.last_name, profile?.suffix].filter(Boolean).join(' ') || 'Not specified'}</strong>
-                                    </div>
-                                    <div className={styles.digitalIdField}>
-                                        <span>Given Name</span>
-                                        <strong>{profile?.first_name || 'Not specified'}</strong>
-                                    </div>
-                                    <div className={styles.digitalIdField}>
-                                        <span>Middle Name</span>
-                                        <strong>{profile?.middle_name || 'Not specified'}</strong>
-                                    </div>
-                                </div>
-                                <div className={styles.digitalIdColumn}>
-                                    <div className={styles.digitalIdField}>
-                                        <span>Date of Birth</span>
-                                        <strong>
-                                            {profile?.birthdate
-                                                ? new Date(`${profile.birthdate}T00:00:00`).toLocaleDateString('en-US', {
-                                                    month: 'long',
-                                                    day: 'numeric',
-                                                    year: 'numeric',
-                                                })
-                                                : 'Not specified'}
-                                        </strong>
-                                    </div>
-                                    <div className={styles.digitalIdField}>
-                                        <span>Resident ID No.</span>
-                                        <strong>{profile?.resident_id_number || 'Pending issuance'}</strong>
-                                    </div>
-                                    <div className={styles.digitalIdField}>
-                                        <span>Address</span>
-                                        <strong>{formatDigitalIdAddress(profile?.address)}</strong>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <footer className={`${styles.digitalIdFooter} ${styles.digitalIdFrontFooter}`}>
-                            <button type="button" className={styles.digitalIdFlipButton} onClick={() => setShowDigitalIdBack(true)}>
-                                View ID Back
-                            </button>
-                        </footer>
-                    </>
-                ) : (
-                    <>
-                        <header className={styles.digitalIdBackHeader}>
-                            <Image src="/logo.png" alt="" width={48} height={48} />
-                            <div>
-                                <span>Barangay Gordon Heights</span>
-                                <strong>Resident ID & Emergency Information</strong>
-                            </div>
-                        </header>
-                        <div className={styles.digitalIdBackBody}>
-                            <div className={styles.digitalIdBackQr}>
-                                {profile?.resident_qr_id ? (
-                                    <QRCodeSVG
-                                        id="resident-digital-id-qr"
-                                        value={profile.resident_qr_id}
-                                        size={140}
-                                        level="H"
-                                        includeMargin
-                                        aria-label="Resident verification QR code"
-                                    />
-                                ) : (
-                                    <p>QR available after verification.</p>
-                                )}
-                            </div>
-                            <div className={styles.digitalIdBackInfo}>
-                                <span>Scan to verify this resident ID</span>
-                                <div className={styles.digitalIdBackDetails}>
-                                    <div className={styles.digitalIdBackField}>
-                                        <span>Resident ID</span>
-                                        <strong>{profile?.resident_id_number || 'Pending issuance'}</strong>
-                                    </div>
-                                    <div className={styles.digitalIdBackField}>
-                                        <span>Contact No.</span>
-                                        <strong>{profile?.phone || 'Not specified'}</strong>
-                                    </div>
-                                    <div className={styles.digitalIdBackField}>
-                                        <span>Marital Status</span>
-                                        <strong>{profile?.relationship_status || 'Not specified'}</strong>
-                                    </div>
-                                    <div className={styles.digitalIdBackField}>
-                                        <span>Sex</span>
-                                        <strong>{profile?.gender || 'Not specified'}</strong>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <section className={styles.digitalIdHotlines} aria-label="Emergency hotlines">
-                            <h3>Emergency Hotlines</h3>
-                            <div className={styles.digitalIdHotlineGroups}>
-                                <div className={styles.digitalIdHotlineGroup}>
-                                    <h4>Barangay Gordon Heights</h4>
-                                    <ul>
-                                        <li><span>Barangay Hall</span><span>223-5497</span></li>
-                                        <li><span>Brgy. Mobile (Globe)</span><span>0966-463-2688</span></li>
-                                        <li><span>Brgy. Mobile (Smart)</span><span>0920-827-86-18</span></li>
-                                        <li><span>Police Station 5</span><span>222-0402</span></li>
-                                    </ul>
-                                </div>
-                                <div className={styles.digitalIdHotlineGroup}>
-                                    <h4>Olongapo City</h4>
-                                    <ul>
-                                        <li><span>City Rescue</span><span>0998-593-7446 / 0917-306-5966</span></li>
-                                        <li><span>City Police</span><span>223-5731</span></li>
-                                        <li><span>BFP Fire Station</span><span>223-1415</span></li>
-                                        <li><span>Traffic</span><span>611-4818</span></li>
-                                        <li><span>Mayor</span><span>222-2565</span></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </section>
-                        <footer className={styles.digitalIdFooter}>
-                            <span>{profile?.is_verified ? 'Verified Resident' : 'Pending Verification'}</span>
-                            <button type="button" className={styles.digitalIdFlipButton} onClick={() => setShowDigitalIdBack(false)}>
-                                Show ID Front
-                            </button>
-                        </footer>
-                    </>
-                )}
-            </section>
-        </section>
-    )
-
     const renderProfile = () => (
         <section className={styles.profileSection}>
             <div className="grid grid-2" style={{ gap: '2rem' }}>
@@ -1462,17 +1297,13 @@ function ResidentPortalContent() {
                         </div>
                     ) : profile?.is_rejected ? (
                         <div className={styles.profileStatusBannerRejected}>
-                            <X size={16} /> Registration Rejected
+                            <X size={16} /> Registration Declined
                         </div>
                     ) : (
                         <div className={styles.profileStatusBannerUnverified}>
                             <ShieldAlert size={16} /> Not Verified
                         </div>
                     )}
-
-                    <p style={{ color: 'var(--text-muted)', fontFamily: 'monospace', marginBottom: '1.25rem', fontSize: '0.85rem' }}>
-                        RESIDENT PASS | {profile?.resident_id_number || 'Pending Official ID'}
-                    </p>
 
                     <div style={{ width: '100%', borderTop: '1px solid var(--border-color)', paddingTop: '1.25rem' }}>
                         {/* User ID / Account ID with Copy Button */}
@@ -1517,13 +1348,6 @@ function ResidentPortalContent() {
                             <strong>{new Date(profile?.created_at || '').toLocaleDateString()}</strong>
                         </div>
 
-                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.85rem' }}>
-                            <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Official Resident ID</span>
-                            <strong style={{ fontSize: '0.85rem', color: profile?.resident_id_number ? 'var(--text-primary)' : 'var(--text-muted)' }}>
-                                {profile?.resident_id_number || 'Pending Verification'}
-                            </strong>
-                        </div>
-
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                             <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Verification Status</span>
                             <strong style={{ 
@@ -1536,7 +1360,7 @@ function ResidentPortalContent() {
                                 {profile?.is_verified ? (
                                     <><ShieldCheck size={15} /> Verified</>
                                 ) : profile?.is_rejected ? (
-                                    <><X size={15} /> Rejected</>
+                                    <><X size={15} /> Declined</>
                                 ) : (
                                     <><ShieldAlert size={15} /> Not Verified</>
                                 )}
@@ -1558,7 +1382,7 @@ function ResidentPortalContent() {
                                     </span>
                                 ) : profile?.is_rejected ? (
                                     <span className={styles.statusBadgeRejected}>
-                                        <X size={14} /> Rejected
+                                        <X size={14} /> Declined
                                     </span>
                                 ) : (
                                     <span className={styles.statusBadgeNotVerified}>
@@ -1665,7 +1489,7 @@ function ResidentPortalContent() {
                             <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                                 {profile?.is_rejected 
                                     ? 'Your registration was declined. Click below to review your information and upload your valid ID and a selfie holding your ID, or visit the Barangay Gordon Heights Hall.'
-                                    : 'Click the button below to upload your government-issued ID and a photo of you holding your ID beside your face (or submit proof of residency at the Barangay Hall). Once approved by an Administrator, your official Resident ID and Verified Digital Pass will be issued.'}
+                                    : 'Click the button below to upload your government-issued ID and a photo of you holding your ID beside your face (or submit proof of residency at the Barangay Hall). Administrators will review your submission and approve your account.'}
                             </p>
                         </div>
                     )}
@@ -1800,7 +1624,7 @@ function ResidentPortalContent() {
             processing: 'Processing',
             ready: 'Ready for Pickup',
             completed: 'Completed',
-            rejected: 'Rejected',
+            rejected: 'Declined',
         }
         return labelMap[status] || status
     }
@@ -2075,9 +1899,9 @@ function ResidentPortalContent() {
                         <div className="container">
                             {activeTab === 'overview' && renderOverview()}
                             {activeTab === 'profile' && renderProfile()}
-                            {activeTab === 'digitalId' && renderDigitalId()}
                             {activeTab === 'requests' && renderRequests()}
                             {activeTab === 'complaints' && renderComplaints()}
+                            {activeTab === 'privacy' && <ResidentPrivacyPanel />}
                         </div>
                     </main>
                 </div>

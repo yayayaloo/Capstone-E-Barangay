@@ -7,16 +7,22 @@ E-Barangay is an installable Progressive Web App (PWA) designed to streamline lo
 ## Features
 
 ### Resident Portal
-* **Document Requests**: Apply online for barangay documents including Barangay Clearance, Permits, digital Barangay IDs, and Certificates of Indigency.
+* **Document Requests**: Apply online for barangay documents including Barangay Clearance, Permits, and Certificates of Indigency.
 * **Request Tracking**: Monitor the live status of submitted requests from the dashboard.
-* **Digital ID & QR Code**: Access an automatically generated digital resident ID with a verification QR code.
 * **Community Board**: View recent announcements and news posted by the barangay administration.
 
 ### Admin Dashboard
-* **Document & Request Management**: Review, approve, print, or reject resident requests.
+* **Document & Request Management**: Review, approve, print, or decline resident requests.
 * **QR Verification Scanner**: Instantly scan and retrieve a document request's status directly from the search bar using a QR scanner.
 * **Announcement Publisher**: Draft and post notices to the resident community board.
 * **Resident Database & Analytics**: View resident counts, age demographics, and sector-based insights.
+* **Data Privacy Management**: Publish versioned privacy notices, review acknowledgments and consent history, process resident rights requests, and export authorized reports.
+
+### Data Privacy Consent Module
+* Resident registration requires acknowledgment of the currently published Data Privacy Notice; consent is requested and required only when configured as an applicable lawful basis.
+* Residents can review their privacy history, submit access or correction requests, and withdraw applicable consent.
+* Administrators can publish immutable notice versions, review acknowledgment and withdrawal records, respond to rights requests, and download CSV reports.
+* Privacy records are protected with Supabase RLS and administrator-checked database functions. The frontend uses only the Supabase anon key.
 
 ### Intelligent Chatbot Assistant
 * Powered by Gemini AI with a robust local bilingual (English/Tagalog) fallback system.
@@ -60,6 +66,12 @@ E-Barangay is an installable Progressive Web App (PWA) designed to streamline lo
    NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
    GEMINI_API_KEY=your_gemini_api_key
    ```
+
+### Supabase database setup
+
+For a new Supabase project, run `supabase/schema.sql` first. Then run `supabase/data_privacy_consent.sql` in the Supabase SQL Editor to create the privacy tables, RLS policies, audit functions, and initial notice version. Existing deployments should apply the privacy SQL after confirming their base schema includes `public.profiles` and `public.is_admin()`.
+
+The initial notice includes the barangay's existing contact details and must be reviewed by its designated privacy contact before publication. Update the notice through the admin dashboard by creating and publishing a new version; published versions remain available as historical records. No service-role key is required or should be added to frontend environment variables.
 
 ### Running the Application
 
