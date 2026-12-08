@@ -124,6 +124,7 @@ function AdminDashboardContent() {
     const [auditResidents, setAuditResidents] = useState<Pick<Profile, 'id' | 'full_name'>[]>([])
     const [auditActorFilter, setAuditActorFilter] = useState<AuditActorFilter>('all')
     const [auditResidentFilter, setAuditResidentFilter] = useState('')
+    const [auditResidentSearch, setAuditResidentSearch] = useState('')
     const [residentSearch, setResidentSearch] = useState('')
     const [requestSearch, setRequestSearch] = useState('')
     const [isSearchScannerOpen, setIsSearchScannerOpen] = useState(false)
@@ -1257,6 +1258,9 @@ function AdminDashboardContent() {
     const filteredAuditLogs = auditLogs.filter(log => (
         (auditActorFilter === 'all' || log.actor_role === auditActorFilter) &&
         (auditActorFilter !== 'resident' || !auditResidentFilter || log.performed_by === auditResidentFilter)
+    ))
+    const filteredAuditResidents = auditResidents.filter(resident => (
+        resident.full_name.toLowerCase().includes(auditResidentSearch.trim().toLowerCase())
     ))
     const selectedAuditResident = auditResidents.find(resident => resident.id === auditResidentFilter)
     const auditFilterLabel = auditActorFilter === 'all'
@@ -3295,17 +3299,34 @@ function AdminDashboardContent() {
                                             <option value="resident">Resident Logs</option>
                                         </select>
                                         {auditActorFilter === 'resident' && (
-                                            <select
-                                                aria-label="Filter resident audit logs by resident"
-                                                className={styles.filterSelect}
-                                                value={auditResidentFilter}
-                                                onChange={event => setAuditResidentFilter(event.target.value)}
-                                            >
-                                                <option value="">All Residents</option>
-                                                {auditResidents.map(resident => (
-                                                    <option key={resident.id} value={resident.id}>{resident.full_name}</option>
-                                                ))}
-                                            </select>
+                                            <>
+                                                <input
+                                                    type="search"
+                                                    aria-label="Search residents"
+                                                    className={styles.searchInput}
+                                                    style={{ width: '220px', minWidth: '180px', flex: '0 1 220px' }}
+                                                    placeholder="Search residents..."
+                                                    value={auditResidentSearch}
+                                                    onChange={event => {
+                                                        setAuditResidentSearch(event.target.value)
+                                                        setAuditResidentFilter('')
+                                                    }}
+                                                />
+                                                <select
+                                                    aria-label="Filter resident audit logs by resident"
+                                                    className={styles.filterSelect}
+                                                    value={auditResidentFilter}
+                                                    onChange={event => setAuditResidentFilter(event.target.value)}
+                                                >
+                                                    <option value="">All Residents</option>
+                                                    {filteredAuditResidents.map(resident => (
+                                                        <option key={resident.id} value={resident.id}>{resident.full_name}</option>
+                                                    ))}
+                                                    {filteredAuditResidents.length === 0 && (
+                                                        <option value="" disabled>No matching residents</option>
+                                                    )}
+                                                </select>
+                                            </>
                                         )}
                                         <button
                                             className="btn btn-primary"
