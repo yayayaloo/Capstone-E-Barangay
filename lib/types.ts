@@ -81,7 +81,8 @@ export interface AuditLog {
     performed_by: string
     created_at: string
     // Joined fields
-    admin_name?: string
+    actor_name?: string
+    actor_role?: string
 }
 
 export type BlotterStatus = 'Pending' | 'Ongoing' | 'Resolved' | 'Referred'

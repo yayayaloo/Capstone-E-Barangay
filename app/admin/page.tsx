@@ -99,6 +99,8 @@ const DOCUMENTS = [
     { slug: 'indigency', name: 'Certificate of Indigency', fee: 'Free', reqs: 'Valid ID' },
 ]
 
+type AuditActorFilter = 'all' | 'admin' | 'staff' | 'resident'
+
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 function AdminDashboardContent() {
@@ -114,6 +116,9 @@ function AdminDashboardContent() {
     const [residents, setResidents] = useState<Profile[]>([])
     const [announcements, setAnnouncements] = useState<Announcement[]>([])
     const [auditLogs, setAuditLogs] = useState<AuditLog[]>([])
+    const [auditResidents, setAuditResidents] = useState<Pick<Profile, 'id' | 'full_name'>[]>([])
+    const [auditActorFilter, setAuditActorFilter] = useState<AuditActorFilter>('all')
+    const [auditResidentFilter, setAuditResidentFilter] = useState('')
     const [residentSearch, setResidentSearch] = useState('')
     const [requestSearch, setRequestSearch] = useState('')
     const [isSearchScannerOpen, setIsSearchScannerOpen] = useState(false)
@@ -296,11 +301,19 @@ function AdminDashboardContent() {
                 const { data } = await supabase.from('announcements').select('*').order('published_at', { ascending: false }).limit(50)
                 setAnnouncements(data as Announcement[])
             } else if (tab === 'audit') {
-                const { data } = await supabase.from('audit_logs').select('*, profiles!inner(full_name)').order('created_at', { ascending: false }).limit(100)
-                const mappedAudit = (data || []).map((log: any) => ({
-                    ...log, admin_name: log.profiles?.full_name || 'Admin User'
+                const [auditResult, residentResult] = await Promise.all([
+                    supabase.from('audit_logs').select('*, profiles!inner(full_name, role)').order('created_at', { ascending: false }).limit(100),
+                    supabase.from('profiles').select('id, full_name').eq('role', 'resident').order('full_name', { ascending: true })
+                ])
+                if (auditResult.error) throw auditResult.error
+                if (residentResult.error) throw residentResult.error
+                const mappedAudit = (auditResult.data || []).map((log: any) => ({
+                    ...log,
+                    actor_name: log.profiles?.full_name || 'Unknown User',
+                    actor_role: log.profiles?.role || 'unknown'
                 }))
                 setAuditLogs(mappedAudit as AuditLog[])
+                setAuditResidents(residentResult.data || [])
             } else if (tab === 'blotter') {
                 const [blotterRes, complaintsRes] = await Promise.all([
                     supabase.from('blotter_reports').select('*').eq('is_archived', showArchivedBlotters).order('created_at', { ascending: false }).limit(blotterLimit),
@@ -1187,7 +1200,7 @@ function AdminDashboardContent() {
         showToast('PDF Export generated successfully', 'success')
     }
 
-    const exportAuditToPDF = async (data: AuditLog[], filename: string) => {
+    const exportAuditToPDF = async (data: AuditLog[], filename: string, filterLabel: string) => {
         if (data.length === 0) return
 
         const jsPDF = (await import('jspdf')).default;
@@ -1201,18 +1214,19 @@ function AdminDashboardContent() {
 
         doc.setFontSize(12)
         doc.setTextColor(100, 100, 100)
-        doc.text('System Audit Trail', 14, 30)
+        doc.text(`System Audit Trail - ${filterLabel}`, 14, 30)
         doc.setFontSize(10)
         doc.text(`Generated on: ${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString()}`, 14, 36)
 
         // Map data to tidy rows
-        const tableColumn = ["Date & Time", "Admin", "Action", "Description"]
+        const tableColumn = ["Date & Time", "Performed By", "Role", "Action", "Description"]
         const tableRows: any[] = []
 
         data.forEach(log => {
             const logData = [
                 new Date(log.created_at).toLocaleString(),
-                log.admin_name || 'Admin User',
+                log.actor_name || 'Unknown User',
+                log.actor_role ? `${log.actor_role.charAt(0).toUpperCase()}${log.actor_role.slice(1)}` : 'Unknown',
                 log.action,
                 log.description
             ]
@@ -1234,6 +1248,22 @@ function AdminDashboardContent() {
         doc.save(`${filename}_${new Date().toISOString().split('T')[0]}.pdf`)
         showToast('PDF Export generated successfully', 'success')
     }
+
+    const filteredAuditLogs = auditLogs.filter(log => (
+        (auditActorFilter === 'all' || log.actor_role === auditActorFilter) &&
+        (auditActorFilter !== 'resident' || !auditResidentFilter || log.performed_by === auditResidentFilter)
+    ))
+    const selectedAuditResident = auditResidents.find(resident => resident.id === auditResidentFilter)
+    const auditFilterLabel = auditActorFilter === 'all'
+        ? 'All Logs'
+        : `${auditActorFilter.charAt(0).toUpperCase()}${auditActorFilter.slice(1)} Logs`
+    const auditExportName = [
+        'Audit',
+        auditActorFilter,
+        auditActorFilter === 'resident' && selectedAuditResident
+            ? selectedAuditResident.full_name.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '')
+            : ''
+    ].filter(Boolean).join('_')
 
     const handlePrintAllQR = async () => {
         const jsPDF = (await import('jspdf')).default;
@@ -3235,10 +3265,39 @@ function AdminDashboardContent() {
                                 <div className={styles.pageHeader}>
                                     <div>
                                         <h1>System Audit Trail</h1>
-                                        <p className={styles.pageSubtitle}>Log of all administrative actions in the E-Barangay system.</p>
+                                        <p className={styles.pageSubtitle}>Review recorded activity by actor type, or filter resident logs by individual.</p>
                                     </div>
-                                    <div style={{ display: 'flex', gap: '0.75rem' }}>
-                                        <button className="btn btn-primary" style={{ gap: '0.5rem' }} onClick={() => exportAuditToPDF(auditLogs, 'Audit_Logs')}>
+                                    <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                                        <select
+                                            aria-label="Filter audit logs by user type"
+                                            className={styles.filterSelect}
+                                            value={auditActorFilter}
+                                            onChange={event => setAuditActorFilter(event.target.value as AuditActorFilter)}
+                                        >
+                                            <option value="all">All Logs</option>
+                                            <option value="admin">Admin Logs</option>
+                                            <option value="staff">Staff Logs</option>
+                                            <option value="resident">Resident Logs</option>
+                                        </select>
+                                        {auditActorFilter === 'resident' && (
+                                            <select
+                                                aria-label="Filter resident audit logs by resident"
+                                                className={styles.filterSelect}
+                                                value={auditResidentFilter}
+                                                onChange={event => setAuditResidentFilter(event.target.value)}
+                                            >
+                                                <option value="">All Residents</option>
+                                                {auditResidents.map(resident => (
+                                                    <option key={resident.id} value={resident.id}>{resident.full_name}</option>
+                                                ))}
+                                            </select>
+                                        )}
+                                        <button
+                                            className="btn btn-primary"
+                                            style={{ gap: '0.5rem' }}
+                                            disabled={filteredAuditLogs.length === 0}
+                                            onClick={() => exportAuditToPDF(filteredAuditLogs, auditExportName, auditFilterLabel)}
+                                        >
                                             Export Logs PDF
                                         </button>
                                     </div>
@@ -3250,25 +3309,27 @@ function AdminDashboardContent() {
                                             <thead>
                                                 <tr>
                                                     <th>Date &amp; Time</th>
-                                                    <th>Admin</th>
+                                                    <th>Performed By</th>
+                                                    <th>Role</th>
                                                     <th>Action</th>
                                                     <th>Description</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                {auditLogs.map(log => (
+                                                {filteredAuditLogs.map(log => (
                                                     <tr key={log.id}>
                                                         <td style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
                                                             {new Date(log.created_at).toLocaleString()}
                                                         </td>
-                                                        <td><strong>{log.admin_name}</strong></td>
+                                                        <td><strong>{log.actor_name}</strong></td>
+                                                        <td>{log.actor_role ? `${log.actor_role.charAt(0).toUpperCase()}${log.actor_role.slice(1)}` : 'Unknown'}</td>
                                                         <td><span className="badge badge-info" style={{ fontSize: '0.7rem' }}>{log.action}</span></td>
                                                         <td style={{ color: 'var(--text-muted)' }}>{log.description}</td>
                                                     </tr>
                                                 ))}
-                                                {auditLogs.length === 0 && (
+                                                {filteredAuditLogs.length === 0 && (
                                                     <tr>
-                                                        <td colSpan={4} className={styles.emptyMessage}>No audit logs found.</td>
+                                                        <td colSpan={5} className={styles.emptyMessage}>No matching audit logs found.</td>
                                                     </tr>
                                                 )}
                                             </tbody>
