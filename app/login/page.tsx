@@ -204,6 +204,11 @@ function LoginContent() {
                 ? redirectUrl
                 : (role === 'admin' ? '/admin' : '/resident')
 
+            if (role === 'admin') {
+                window.location.href = destination
+                return
+            }
+
             setPendingDestination(destination)
             setShowPrivacyNotice(true)
             setLoading(false)
