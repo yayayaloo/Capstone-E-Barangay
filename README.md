@@ -69,9 +69,9 @@ E-Barangay is an installable Progressive Web App (PWA) designed to streamline lo
 
 ### Supabase database setup
 
-For a new Supabase project, run `supabase/schema.sql` first. Then run `supabase/data_privacy_consent.sql` in the Supabase SQL Editor to create the privacy tables, RLS policies, audit functions, and initial notice version. Existing deployments should apply the privacy SQL after confirming their base schema includes `public.profiles` and `public.is_admin()`.
+For a new Supabase project, run `supabase/schema.sql` first, then run `supabase/privacy_requests.sql` in the Supabase SQL Editor. This creates the resident privacy-rights request table, row-level security policies, audit logging, and admin response functions. Existing deployments should run the same migration after confirming their base schema includes `public.profiles` and `public.is_admin()`. If an existing deployment still has the legacy signup privacy trigger, also run `supabase/disable_signup_privacy_gate.sql`.
 
-The initial notice includes the barangay's existing contact details and must be reviewed by its designated privacy contact before publication. Update the notice through the admin dashboard by creating and publishing a new version; published versions remain available as historical records. No service-role key is required or should be added to frontend environment variables.
+The post-login Data Privacy Notice is defined in the application and does not require notice content to be entered or published in Supabase. No service-role key is required or should be added to frontend environment variables.
 
 ### Running the Application
 

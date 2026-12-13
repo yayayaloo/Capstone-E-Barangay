@@ -14,6 +14,7 @@ export default function ResidentPrivacyPanel() {
     const [requests, setRequests] = useState<PrivacyRequest[]>([])
     const [loading, setLoading] = useState(true)
     const [submitting, setSubmitting] = useState(false)
+    const [requestServiceReady, setRequestServiceReady] = useState(false)
     const [error, setError] = useState('')
     const [requestType, setRequestType] = useState<'access' | 'correction'>('access')
     const [requestDescription, setRequestDescription] = useState('')
@@ -26,6 +27,7 @@ export default function ResidentPrivacyPanel() {
 
         setLoading(true)
         setError('')
+        setRequestServiceReady(false)
         const { data, error: requestError } = await supabase
             .from('privacy_requests')
             .select('*')
@@ -34,9 +36,14 @@ export default function ResidentPrivacyPanel() {
 
         if (requestError) {
             console.error('Failed to load privacy rights requests:', requestError)
-            setError('Privacy rights requests could not be loaded. Please try again.')
+            const schemaMissing = requestError.code === 'PGRST205' || requestError.code === '42P01'
+            setError(schemaMissing
+                ? 'Privacy request service is not configured yet. Please contact the barangay administrator.'
+                : 'Privacy rights requests could not be loaded. Please try again.')
+            setRequests([])
         } else {
             setRequests((data || []) as PrivacyRequest[])
+            setRequestServiceReady(true)
         }
         setLoading(false)
     }, [profile?.id])
@@ -47,7 +54,7 @@ export default function ResidentPrivacyPanel() {
 
     const submitPrivacyRequest = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault()
-        if (!profile?.id || requestDescription.trim().length < 10) {
+        if (!profile?.id || !requestServiceReady || requestDescription.trim().length < 10) {
             setError('Please provide at least 10 characters describing your request.')
             return
         }
@@ -105,7 +112,7 @@ export default function ResidentPrivacyPanel() {
                         id="privacyRequestType"
                         value={requestType}
                         onChange={event => setRequestType(event.target.value as 'access' | 'correction')}
-                        disabled={submitting}
+                        disabled={submitting || !requestServiceReady}
                     >
                         <option value="access">Access my personal information</option>
                         <option value="correction">Request a correction</option>
@@ -121,10 +128,10 @@ export default function ResidentPrivacyPanel() {
                         placeholder={requestType === 'access'
                             ? 'Describe the information or date range you would like to access.'
                             : 'Identify the information you believe is inaccurate and the correction requested.'}
-                        disabled={submitting}
+                        disabled={submitting || !requestServiceReady}
                         required
                     />
-                    <button type="submit" className={styles.primaryButton} disabled={submitting || requestDescription.trim().length < 10}>
+                    <button type="submit" className={styles.primaryButton} disabled={submitting || !requestServiceReady || requestDescription.trim().length < 10}>
                         <Send size={16} aria-hidden="true" />
                         {submitting ? 'Submitting…' : 'Submit request'}
                     </button>

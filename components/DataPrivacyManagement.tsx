@@ -44,7 +44,10 @@ export default function DataPrivacyManagement() {
 
         if (requestError) {
             console.error('Failed to load privacy rights requests:', requestError)
-            setError(requestError.message)
+            const schemaMissing = requestError.code === 'PGRST205' || requestError.code === '42P01'
+            setError(schemaMissing
+                ? 'Privacy request storage is not configured. Apply the privacy request database migration in Supabase.'
+                : requestError.message)
             setRequests([])
             setLoading(false)
             return
@@ -76,7 +79,7 @@ export default function DataPrivacyManagement() {
         setRequests(requestData.map(request => ({ ...request, resident: residents.get(request.user_id) })))
 
         const { error: auditError } = await supabase.rpc('log_privacy_admin_activity', {
-            p_action: 'privacy_requests_viewed',
+            p_action: 'privacy_records_viewed',
             p_details: { request_count: requestData.length },
         })
         if (auditError) {
@@ -178,6 +181,8 @@ export default function DataPrivacyManagement() {
                             </article>
                         ))}
                     </div>
+                ) : error ? (
+                    <p className={styles.mutedText}>Requests could not be checked. Resolve the error above, then reload this page.</p>
                 ) : (
                     <p className={styles.mutedText}>No resident access or correction requests have been submitted.</p>
                 )}

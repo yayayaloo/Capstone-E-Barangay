@@ -289,6 +289,31 @@
     margin: 0;
 }
 
+.auditHeaderActions {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem);
+    gap: 0.5rem;
+    align-content: start;
+    justify-items: stretch;
+    flex: 0 0 15rem;
+    margin-left: auto;
+}
+
+.auditHeaderActions .filterSelect,
+.auditHeaderActions .searchInput {
+    width: 100%;
+    min-width: 0;
+}
+
+.auditHeaderActions .searchInput {
+    flex: initial;
+}
+
+.auditHeaderActions .auditExportButton {
+    justify-self: end;
+    white-space: nowrap;
+}
+
 .dateBadge {
     background: var(--bg-primary);
     border: 1px solid var(--border-color);
@@ -1035,6 +1060,12 @@
     .pageHeader {
         flex-direction: column;
         align-items: stretch;
+    }
+
+    .auditHeaderActions {
+        align-self: flex-end;
+        width: min(100%, 15rem);
+        flex-basis: auto;
     }
 
     .dateBadge {

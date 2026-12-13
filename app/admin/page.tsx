@@ -3287,10 +3287,10 @@ function AdminDashboardContent() {
                                         <h1>System Audit Trail</h1>
                                         <p className={styles.pageSubtitle}>Review recorded activity by actor type, or filter resident logs by individual.</p>
                                     </div>
-                                    <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                                    <div className={styles.auditHeaderActions}>
                                         <select
                                             aria-label="Filter audit logs by user type"
-                                            className={styles.filterSelect}
+                                            className={`${styles.filterSelect} ${styles.auditActorSelect}`}
                                             value={auditActorFilter}
                                             onChange={event => setAuditActorFilter(event.target.value as AuditActorFilter)}
                                         >
@@ -3304,8 +3304,7 @@ function AdminDashboardContent() {
                                                 <input
                                                     type="search"
                                                     aria-label="Search residents"
-                                                    className={styles.searchInput}
-                                                    style={{ width: '220px', minWidth: '180px', flex: '0 1 220px' }}
+                                                    className={`${styles.searchInput} ${styles.auditResidentSearch}`}
                                                     placeholder="Search residents..."
                                                     value={auditResidentSearch}
                                                     onChange={event => {
@@ -3315,7 +3314,7 @@ function AdminDashboardContent() {
                                                 />
                                                 <select
                                                     aria-label="Filter resident audit logs by resident"
-                                                    className={styles.filterSelect}
+                                                    className={`${styles.filterSelect} ${styles.auditResidentSelect}`}
                                                     value={auditResidentFilter}
                                                     onChange={event => setAuditResidentFilter(event.target.value)}
                                                 >
@@ -3330,8 +3329,7 @@ function AdminDashboardContent() {
                                             </>
                                         )}
                                         <button
-                                            className="btn btn-primary"
-                                            style={{ gap: '0.5rem' }}
+                                            className={`btn btn-primary ${styles.auditExportButton}`}
                                             disabled={filteredAuditLogs.length === 0}
                                             onClick={() => exportAuditToPDF(filteredAuditLogs, auditExportName, auditFilterLabel)}
                                         >
