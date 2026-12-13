@@ -179,71 +179,8 @@ CREATE TRIGGER audit_privacy_notice_draft_changes
     WHEN (NEW.is_published = false)
     EXECUTE FUNCTION public.audit_privacy_notice_draft_change();
 
-CREATE OR REPLACE FUNCTION public.record_signup_privacy_consent()
-RETURNS TRIGGER AS $$
-DECLARE
-    v_notice public.privacy_notices%ROWTYPE;
-    v_acknowledged TEXT;
-    v_consent_text TEXT;
-    v_consent_given BOOLEAN;
-BEGIN
-    v_acknowledged := NEW.raw_user_meta_data->>'privacy_notice_acknowledged';
-    IF v_acknowledged IS DISTINCT FROM 'true' THEN
-        RAISE EXCEPTION 'Privacy notice acknowledgment is required to register.';
-    END IF;
-
-    SELECT *
-    INTO v_notice
-    FROM public.privacy_notices
-    WHERE version = NEW.raw_user_meta_data->>'privacy_notice_version'
-      AND is_published = true
-      AND is_current = true;
-
-    IF NOT FOUND THEN
-        RAISE EXCEPTION 'The current privacy notice changed. Reload the registration page and try again.';
-    END IF;
-
-    v_consent_text := NEW.raw_user_meta_data->>'privacy_consent_given';
-    IF v_notice.consent_applicable AND (
-        v_consent_text IS NULL OR v_consent_text NOT IN ('true', 'false')
-    ) THEN
-        RAISE EXCEPTION 'Please record your optional privacy consent decision.';
-    END IF;
-    IF v_notice.consent_required AND v_consent_text IS DISTINCT FROM 'true' THEN
-        RAISE EXCEPTION 'Consent is required for this processing purpose.';
-    END IF;
-
-    IF v_notice.consent_applicable THEN
-        v_consent_given := v_consent_text::BOOLEAN;
-    ELSE
-        v_consent_given := NULL;
-    END IF;
-
-    INSERT INTO public.privacy_consents (
-        user_id, notice_version, notice_acknowledged, consent_given
-    )
-    VALUES (NEW.id, v_notice.version, true, v_consent_given);
-
-    INSERT INTO public.privacy_audit_logs (user_id, actor_id, action, details)
-    VALUES (
-        NEW.id,
-        NEW.id,
-        'registration_privacy_acknowledged',
-        jsonb_build_object(
-            'notice_version', v_notice.version,
-            'consent_given', v_consent_given
-        )
-    );
-
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, auth, pg_temp;
-
-REVOKE ALL ON FUNCTION public.record_signup_privacy_consent() FROM PUBLIC, anon, authenticated;
 DROP TRIGGER IF EXISTS zz_record_signup_privacy_consent ON auth.users;
-CREATE TRIGGER zz_record_signup_privacy_consent
-    AFTER INSERT ON auth.users
-    FOR EACH ROW EXECUTE FUNCTION public.record_signup_privacy_consent();
+DROP FUNCTION IF EXISTS public.record_signup_privacy_consent();
 
 CREATE OR REPLACE FUNCTION public.acknowledge_current_privacy_notice(
     p_notice_version TEXT,

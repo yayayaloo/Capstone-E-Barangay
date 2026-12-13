@@ -1792,7 +1792,7 @@ function AdminDashboardContent() {
         { id: 'analytics', icon: <BarChart3 size={20} />, label: 'Analytics' },
         { id: 'blotter', icon: <ShieldAlert size={20} />, label: 'Blotter Reports' },
         { id: 'audit', icon: <History size={20} />, label: 'Audit Trail' },
-        { id: 'privacy', icon: <ShieldCheck size={20} />, label: 'Data Privacy Management' },
+        { id: 'privacy', icon: <ShieldCheck size={20} />, label: 'Privacy Requests' },
     ]
 
     return (
@@ -1861,6 +1861,7 @@ function AdminDashboardContent() {
                 {/* Main Content */}
                 <main className={styles.mainContent}>
                     <div className="container">
+
                         {activeTab === 'privacy' && <DataPrivacyManagement />}
 
                         {/* ── OVERVIEW ── */}

@@ -70,6 +70,8 @@ function LoginContent() {
     const [loading, setLoading] = useState(false)
     const [unconfirmedEmail, setUnconfirmedEmail] = useState('')
     const [resending, setResending] = useState(false)
+    const [showPrivacyNotice, setShowPrivacyNotice] = useState(false)
+    const [pendingDestination, setPendingDestination] = useState('')
     
     // Carousel State
     const [activeSlide, setActiveSlide] = useState(0)
@@ -202,7 +204,9 @@ function LoginContent() {
                 ? redirectUrl
                 : (role === 'admin' ? '/admin' : '/resident')
 
-            window.location.href = destination
+            setPendingDestination(destination)
+            setShowPrivacyNotice(true)
+            setLoading(false)
         }
     }
 
@@ -476,6 +480,59 @@ function LoginContent() {
                         </p>
                     </div>
                 </div>
+
+                {showPrivacyNotice && (
+                    <div className={styles.privacyNoticeOverlay}>
+                        <section
+                            className={styles.privacyNoticeDialog}
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="privacyNoticeTitle"
+                            aria-describedby="privacyNoticeDescription"
+                        >
+                            <header className={styles.privacyNoticeHeader}>
+                                <Info size={22} aria-hidden="true" />
+                                <h2 id="privacyNoticeTitle">E-Barangay Data Privacy Notice</h2>
+                            </header>
+                            <div className={styles.privacyNoticeBody} id="privacyNoticeDescription">
+                                <p>
+                                    Barangay Gordon Heights respects your privacy and handles personal information in accordance with the Data Privacy Act of 2012 (Republic Act No. 10173).
+                                </p>
+                                <h3>Information we handle</h3>
+                                <p>
+                                    Depending on how you use the system, this may include your name, contact details, address, birthdate, resident identification documents, demographic or sector information, and details of service requests, complaints, or other submissions.
+                                </p>
+                                <h3>Why it is used</h3>
+                                <p>
+                                    Information is used to create and verify resident accounts, confirm eligibility, process barangay certificates and service requests, respond to complaints, communicate service updates, maintain system security, and meet official recordkeeping obligations.
+                                </p>
+                                <h3>Access, protection, and retention</h3>
+                                <p>
+                                    Access is limited to authorized barangay personnel and service providers who need the information to support these purposes. The barangay applies safeguards appropriate to the system and keeps records only as long as needed for service, legal, and official recordkeeping requirements.
+                                </p>
+                                <h3>Your choices and rights</h3>
+                                <p>
+                                    Subject to applicable law and official retention requirements, you may ask to access or correct your information, object to or request limitation of certain processing, and raise a concern with the barangay or the National Privacy Commission. Contact Barangay Gordon Heights through its official office for privacy questions or requests.
+                                </p>
+                                <p className={styles.privacyNoticeReminder}>
+                                    By selecting Agree, you confirm that you have read this notice. This acknowledgment is not a request for optional consent; where consent is the lawful basis for a specific activity, it will be requested separately.
+                                </p>
+                            </div>
+                            <footer className={styles.privacyNoticeFooter}>
+                                <button
+                                    type="button"
+                                    className={styles.privacyNoticeAgree}
+                                    onClick={() => {
+                                        setShowPrivacyNotice(false)
+                                        window.location.href = pendingDestination
+                                    }}
+                                >
+                                    Agree
+                                </button>
+                            </footer>
+                        </section>
+                    </div>
+                )}
             </div>
         </div>
     )

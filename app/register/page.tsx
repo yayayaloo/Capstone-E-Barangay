@@ -11,7 +11,6 @@ import {
 } from 'lucide-react'
 import { useAuth } from '@/components/AuthProvider'
 import { supabase } from '@/lib/supabase'
-import { PrivacyNotice } from '@/lib/types'
 import styles from './register.module.css'
 
 const SLIDES = [
@@ -101,12 +100,6 @@ function RegisterContent() {
     const [showSectors, setShowSectors] = useState(false)
     const [agreedToTerms, setAgreedToTerms] = useState(false)
     const [showTermsModal, setShowTermsModal] = useState(false)
-    const [showPrivacyModal, setShowPrivacyModal] = useState(false)
-    const [privacyNotice, setPrivacyNotice] = useState<PrivacyNotice | null>(null)
-    const [privacyNoticeLoading, setPrivacyNoticeLoading] = useState(true)
-    const [privacyNoticeError, setPrivacyNoticeError] = useState('')
-    const [privacyNoticeAcknowledged, setPrivacyNoticeAcknowledged] = useState(false)
-    const [privacyConsentGiven, setPrivacyConsentGiven] = useState(false)
     const [error, setError] = useState('')
     const [loading, setLoading] = useState(false)
     const [success, setSuccess] = useState(false)
@@ -130,38 +123,6 @@ function RegisterContent() {
         }, 6000)
         return () => clearInterval(timer)
     }, [isPaused])
-
-    useEffect(() => {
-        let cancelled = false
-
-        const loadPrivacyNotice = async () => {
-            const { data, error: noticeError } = await supabase
-                .from('privacy_notices')
-                .select('*')
-                .eq('is_current', true)
-                .eq('is_published', true)
-                .maybeSingle()
-
-            if (cancelled) return
-            if (noticeError) {
-                console.error('Failed to load the current privacy notice:', noticeError)
-                const schemaMissing = noticeError.code === 'PGRST205' || noticeError.code === '42P01'
-                setPrivacyNoticeError(schemaMissing
-                    ? 'Registration is temporarily unavailable because the privacy notice database has not been configured. Please contact the barangay administrator.'
-                    : 'The Data Privacy Notice could not be loaded. Please try again later.')
-            } else if (!data) {
-                setPrivacyNoticeError('Registration is temporarily unavailable because no current Data Privacy Notice has been published.')
-            } else {
-                setPrivacyNotice(data as PrivacyNotice)
-            }
-            setPrivacyNoticeLoading(false)
-        }
-
-        void loadPrivacyNotice()
-        return () => {
-            cancelled = true
-        }
-    }, [])
 
     // Password criteria validations
     const hasMinLength = password.length >= 8
@@ -233,21 +194,6 @@ function RegisterContent() {
             return
         }
 
-        if (!privacyNotice || privacyNoticeLoading || privacyNoticeError) {
-            setError(privacyNoticeError || 'The current Data Privacy Notice is still loading. Please wait and try again.')
-            return
-        }
-
-        if (!privacyNoticeAcknowledged) {
-            setError('Please acknowledge that you have read and understood the Data Privacy Notice.')
-            return
-        }
-
-        if (privacyNotice.consent_required && !privacyConsentGiven) {
-            setError('Please provide the required consent to continue.')
-            return
-        }
-
         setLoading(true)
 
         // Prevent duplicate accounts
@@ -275,10 +221,7 @@ function RegisterContent() {
             address: address || undefined,
             phone: phone || undefined,
             birthdate: birthdate || undefined,
-            sectors: sectors,
-            privacyNoticeVersion: privacyNotice.version,
-            privacyNoticeAcknowledged: true,
-            privacyConsentGiven: privacyNotice.consent_applicable ? privacyConsentGiven : null
+            sectors: sectors
         }, `${window.location.origin}/auth/confirm`)
 
         if (signUpError) {
@@ -775,64 +718,6 @@ function RegisterContent() {
                                 )}
                             </div>
 
-                            <section className={styles.privacyNoticeCard} aria-labelledby="registrationPrivacyHeading">
-                                <div className={styles.privacyNoticeHeader}>
-                                    <ShieldCheck size={20} aria-hidden="true" />
-                                    <div>
-                                        <h2 id="registrationPrivacyHeading">Data Privacy Notice</h2>
-                                        <p>{privacyNotice ? `Version ${privacyNotice.version}` : 'Required before registration'}</p>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        className={styles.modalLink}
-                                        onClick={() => setShowPrivacyModal(true)}
-                                        disabled={!privacyNotice}
-                                    >
-                                        Read notice
-                                    </button>
-                                </div>
-                                {privacyNoticeLoading ? (
-                                    <p className={styles.privacyNoticeStatus}>Loading the current privacy notice…</p>
-                                ) : privacyNotice ? (
-                                    <p className={styles.privacyNoticeSummary}>
-                                        Review how the barangay collects, uses, protects, and retains your information under the Data Privacy Act of 2012 (RA 10173).
-                                    </p>
-                                ) : (
-                                    <p className={styles.privacyNoticeError} role="alert">
-                                        {privacyNoticeError}
-                                    </p>
-                                )}
-
-                                <label className={styles.privacyCheckboxRow} htmlFor="privacyNoticeAcknowledged">
-                                    <input
-                                        id="privacyNoticeAcknowledged"
-                                        type="checkbox"
-                                        checked={privacyNoticeAcknowledged}
-                                        onChange={event => setPrivacyNoticeAcknowledged(event.target.checked)}
-                                        required
-                                        disabled={loading || !privacyNotice}
-                                    />
-                                    <span>I have read and understood the Data Privacy Notice.</span>
-                                </label>
-
-                                {privacyNotice?.consent_applicable && (
-                                    <label className={styles.privacyCheckboxRow} htmlFor="privacyConsentGiven">
-                                        <input
-                                            id="privacyConsentGiven"
-                                            type="checkbox"
-                                            checked={privacyConsentGiven}
-                                            onChange={event => setPrivacyConsentGiven(event.target.checked)}
-                                            required={privacyNotice.consent_required}
-                                            disabled={loading}
-                                        />
-                                        <span>
-                                            I voluntarily consent to the processing of my personal information for the purposes where consent is the applicable lawful basis.
-                                            {!privacyNotice.consent_required && <strong> Optional — declining will not prevent registration.</strong>}
-                                        </span>
-                                    </label>
-                                )}
-                            </section>
-
                             {/* Terms and Conditions Agreement */}
                             <div className={styles.termsRow}>
                                 <input
@@ -851,7 +736,7 @@ function RegisterContent() {
                             <button
                                 type="submit"
                                 className={styles.createButton}
-                                disabled={loading || privacyNoticeLoading || !privacyNotice}
+                                disabled={loading}
                             >
                                 {loading ? (
                                     <>
@@ -906,20 +791,6 @@ function RegisterContent() {
                 </div>
             )}
 
-            {/* Privacy Modal */}
-            {showPrivacyModal && (
-                <div className={styles.modalOverlay} onClick={() => setShowPrivacyModal(false)}>
-                    <div className={`${styles.modalContent} ${styles.privacyModalContent}`} onClick={e => e.stopPropagation()}>
-                        <div className={styles.modalHeader}>
-                            <h3>{privacyNotice?.title || 'Data Privacy Notice'}</h3>
-                            <button type="button" onClick={() => setShowPrivacyModal(false)} className={styles.closeButton}>&times;</button>
-                        </div>
-                        <div className={styles.modalBody} style={{ whiteSpace: 'pre-wrap' }}>
-                            {privacyNotice?.content || privacyNoticeError || 'The current Data Privacy Notice is unavailable.'}
-                        </div>
-                    </div>
-                </div>
-            )}
         </div>
     )
 }

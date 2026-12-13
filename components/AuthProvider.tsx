@@ -33,9 +33,6 @@ interface AuthContextType {
             id_document_url?: string
             selfie_with_id_url?: string
             sectors?: string[]
-            privacyNoticeVersion: string
-            privacyNoticeAcknowledged: boolean
-            privacyConsentGiven: boolean | null
         },
         emailRedirectTo?: string
     ) => Promise<{ error: string | null; userId: string | null; session: Session | null }>
@@ -373,9 +370,6 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
             id_document_url?: string
             selfie_with_id_url?: string
             sectors?: string[]
-            privacyNoticeVersion: string
-            privacyNoticeAcknowledged: boolean
-            privacyConsentGiven: boolean | null
         },
         emailRedirectTo?: string
     ) => {
@@ -404,9 +398,6 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
                         id_document_url: metadata.id_document_url || null,
                         selfie_with_id_url: metadata.selfie_with_id_url || null,
                         sectors: metadata.sectors || [],
-                        privacy_notice_version: metadata.privacyNoticeVersion,
-                        privacy_notice_acknowledged: metadata.privacyNoticeAcknowledged,
-                        privacy_consent_given: metadata.privacyConsentGiven,
                         role: 'resident', // By default new signups are residents
                     }
                 }
